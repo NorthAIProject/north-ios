@@ -31,15 +31,60 @@ struct BodyMapView: View {
     @State private var dragOffset: Float = 0
     @State private var dragStart: Float = 0
     @State private var lastDrag: Date = .distantPast
+    /// The loaded figure with its camera and lights, kept while the 3D view
+    /// itself is gone, so coming back does not load them again.
+    @State private var stage: [Entity] = []
+    @State private var appeared = false
+    @State private var nearViewport = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorScheme) private var colorScheme
 
+    /// How far outside the scroll view the figure is already drawn, so it is
+    /// there before it scrolls in.
+    private static let drawMargin: CGFloat = 300
+
     var body: some View {
+        // A visited tab stays alive and Today's scroll view keeps every card,
+        // and a RealityView draws every frame even when nothing in it moves:
+        // pausing the sway is not enough, the view has to go. A ZStack and not
+        // a Group, whose onDisappear would fire at every swap.
+        ZStack {
+            if appeared, nearViewport, !stage.isEmpty {
+                figure
+            } else {
+                Color.clear
+            }
+        }
+        .task {
+            guard stage.isEmpty else { return }
+            let loaded = await BodyFigure.stage()
+            // Cut short, it can lack its light; the next appearance loads it.
+            if !Task.isCancelled { stage = loaded }
+        }
+        .onAppear { appeared = true }
+        .onDisappear { appeared = false }
+        .onGeometryChange(for: Bool.self) { proxy in
+            guard let visible = proxy.bounds(of: .scrollView) else { return true }
+            return visible.insetBy(dx: 0, dy: -Self.drawMargin).intersects(CGRect(origin: .zero, size: proxy.size))
+        } action: { nearViewport = $0 }
+        .accessibilityElement()
+        .accessibilityLabel("Body")
+        .accessibilityValue(ramp == .soreness ? BodyMapText.soreSummary(heat) : BodyMapText.summary(heat))
+        .accessibilityActions {
+            // The figure is one element to VoiceOver, so each muscle a tap
+            // could reach is an action on it.
+            if let onSelect {
+                ForEach(BodyMapText.names.keys.sorted { BodyMapText.name($0) < BodyMapText.name($1) }, id: \.self) { key in
+                    Button(BodyMapText.name(key)) { onSelect(key) }
+                }
+            }
+        }
+    }
+
+    private var figure: some View {
         TimelineView(.animation(minimumInterval: 1 / 30, paused: reduceMotion)) { context in
             RealityView { content in
-                guard let figure = await BodyFigure.load() else { return }
-                content.add(figure)
-                await BodyFigure.addCameraAndLights(to: &content, around: figure)
+                for entity in stage { content.add(entity) }
             } update: { content in
                 guard let figure = content.entities.first(where: { $0.name == BodyFigure.rootName }) else { return }
                 figure.orientation = simd_quatf(angle: yaw(at: context.date), axis: [0, 1, 0])
@@ -61,18 +106,6 @@ struct BodyMapView: View {
                 .targetedToAnyEntity()
                 .onEnded { value in onSelect?(value.entity.name) }
         )
-        .accessibilityElement()
-        .accessibilityLabel("Body")
-        .accessibilityValue(ramp == .soreness ? BodyMapText.soreSummary(heat) : BodyMapText.summary(heat))
-        .accessibilityActions {
-            // The figure is one element to VoiceOver, so each muscle a tap
-            // could reach is an action on it.
-            if let onSelect {
-                ForEach(BodyMapText.names.keys.sorted { BodyMapText.name($0) < BodyMapText.name($1) }, id: \.self) { key in
-                    Button(BodyMapText.name(key)) { onSelect(key) }
-                }
-            }
-        }
     }
 
     /// Faces the front (or the back, when back muscles are the hottest) and sways slowly about it, except for reduced motion or for a
@@ -158,12 +191,20 @@ enum BodyFigure {
         return root
     }
 
-    @MainActor static func addCameraAndLights(to content: inout RealityViewCameraContent, around figure: Entity) async {
+    /// A figure of its own with everything that shows it: camera, lights and
+    /// the shadow under its feet. Empty without a figure.
+    @MainActor static func stage() async -> [Entity] {
+        guard let figure = await load() else { return [] }
+        return await [figure] + cameraAndLights(around: figure)
+    }
+
+    @MainActor private static func cameraAndLights(around figure: Entity) async -> [Entity] {
+        var stage: [Entity] = []
         let camera = PerspectiveCamera()
         camera.camera.fieldOfViewInDegrees = 30
         let distance = height * 1.04 / 2 / tan(Float.pi / 12)
         camera.look(at: [0, height * 0.5, 0], from: [0, height * 0.52, distance], relativeTo: nil)
-        content.add(camera)
+        stage.append(camera)
 
         // The web viewer's studio rig, rendered by scripts/bodymap into
         // BodyStudio.png: the same light on both platforms.
@@ -175,7 +216,7 @@ enum BodyFigure {
             // the exponent brings it back to the web's level, environment
             // intensity included.
             light.components.set(ImageBasedLightComponent(source: .single(environment), intensityExponent: 2.0))
-            content.add(light)
+            stage.append(light)
             for model in models(in: figure) {
                 model.components.set(ImageBasedLightReceiverComponent(imageBasedLight: light))
             }
@@ -190,10 +231,11 @@ enum BodyFigure {
             light.light.color = color
             light.light.intensity = intensity
             light.look(at: [0, height * 0.5, 0], from: from, relativeTo: nil)
-            content.add(light)
+            stage.append(light)
         }
 
-        if let shadow = await contactShadow() { content.add(shadow) }
+        if let shadow = await contactShadow() { stage.append(shadow) }
+        return stage
     }
 
     /// A soft disc under the feet, so the figure stands on something: a
