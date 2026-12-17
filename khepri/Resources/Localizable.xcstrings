@@ -133,6 +133,292 @@
         }
       }
     },
+    "1. Open Settings → Connectors." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Abre Ajustes → Conectores."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Abra Configurações → Conectores."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Abre Definições → Conectores."
+          }
+        }
+      }
+    },
+    "2. Choose Add custom connector." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Elige Añadir conector personalizado."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Escolha Adicionar conector personalizado."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Escolhe Adicionar conector personalizado."
+          }
+        }
+      }
+    },
+    "3. Paste the connector URL." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. Pega la URL del conector."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. Cole a URL do conector."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. Cola o URL do conector."
+          }
+        }
+      }
+    },
+    "4. Sign in to Khepri and approve. No key needed." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4. Inicia sesión en Khepri y aprueba. No hace falta clave."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4. Faça login no Khepri e aprove. Não precisa de chave."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4. Inicia sessão no Khepri e aprova. Não precisas de chave."
+          }
+        }
+      }
+    },
+    "Claude or ChatGPT: sign in" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude o ChatGPT: inicia sesión"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude ou ChatGPT: faça login"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude ou ChatGPT: inicia sessão"
+          }
+        }
+      }
+    },
+    "Connect your AI assistant" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecta tu asistente de IA"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecte seu assistente de IA"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liga o teu assistente de IA"
+          }
+        }
+      }
+    },
+    "Copy Message" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar mensaje"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar mensagem"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar mensagem"
+          }
+        }
+      }
+    },
+    "Copy URL" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar URL"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar URL"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar URL"
+          }
+        }
+      }
+    },
+    "Create a Key" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crear una clave"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criar uma chave"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criar uma chave"
+          }
+        }
+      }
+    },
+    "Create a key, then send your assistant this message. Paste your key only into your assistant's secure credential prompt, never into a chat." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crea una clave y luego envía este mensaje a tu asistente. Pega tu clave solo en la solicitud segura de credenciales de tu asistente, nunca en un chat."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crie uma chave e depois envie esta mensagem ao seu assistente. Cole sua chave apenas no pedido seguro de credenciais do seu assistente, nunca em um chat."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cria uma chave e depois envia esta mensagem ao teu assistente. Cola a tua chave apenas no pedido seguro de credenciais do teu assistente, nunca numa conversa."
+          }
+        }
+      }
+    },
+    "Muse, or an assistant with a secure credential prompt" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muse, o un asistente con solicitud segura de credenciales"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muse, ou um assistente com pedido seguro de credenciais"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muse, ou um assistente com pedido seguro de credenciais"
+          }
+        }
+      }
+    },
+    "Send setup to my computer" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviar la configuración a mi ordenador"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviar a configuração para meu computador"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviar a configuração para o meu computador"
+          }
+        }
+      }
+    },
+    "Works with MCP-compatible AI assistants. Optional; revoke a connection here anytime." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funciona con asistentes de IA compatibles con MCP. Es opcional; revoca una conexión aquí cuando quieras."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funciona com assistentes de IA compatíveis com MCP. É opcional; revogue uma conexão aqui a qualquer momento."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funciona com assistentes de IA compatíveis com MCP. É opcional; revoga uma ligação aqui a qualquer momento."
+          }
+        }
+      }
+    },
     "–" : {
       "localizations" : {
         "es" : {

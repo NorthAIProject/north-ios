@@ -158,6 +158,7 @@ struct AgentConnections: View {
     @State private var list: SettingsModel.ConnectionList?
     @State private var error: String?
     @State private var adding = false
+    @State private var addingKind: SettingsModel.CreateConnectionRequest.KindPayload = .claudeCode
     @State private var created: SettingsModel.CreatedConnection?
 
     var body: some View {
@@ -180,8 +181,17 @@ struct AgentConnections: View {
                     Text("Agents act on your behalf with the same tools the coach has. Revoke one to cut it off at once.")
                 }
                 Section {
-                    Button("Connect an Agent", systemImage: "plus") { adding = true }
+                    Button("Connect an Agent", systemImage: "plus") {
+                        addingKind = .claudeCode
+                        adding = true
+                    }
                     NavigationLink("Activity") { ActivityList(service: service) }
+                }
+                ConnectAssistantSections(
+                    setup: AssistantSetup(connectorURL: list.connectorUrl, serverMessage: list.museMessage)
+                ) {
+                    addingKind = .other
+                    adding = true
                 }
             } else if error == nil {
                 ProgressView()
@@ -191,7 +201,7 @@ struct AgentConnections: View {
         .navigationTitle("Agents")
         .task { await load() }
         .sheet(isPresented: $adding) {
-            NewConnectionSheet(service: service) { issued in
+            NewConnectionSheet(service: service, initialKind: addingKind) { issued in
                 created = issued
                 Task { await load() }
             }
@@ -224,6 +234,61 @@ struct AgentConnections: View {
     }
 }
 
+/// Connecting an AI assistant without a config file: the connector URL for
+/// assistants that sign in, and a message for one that builds the connector
+/// itself and asks for the key through its secure credential prompt.
+private struct ConnectAssistantSections: View {
+    let setup: AssistantSetup
+    let createKey: () -> Void
+    @State private var copiedURL = false
+    @State private var copiedMessage = false
+
+    var body: some View {
+        Section {
+            Text(setup.connectorURL)
+                .font(.northMono(.footnote))
+                .textSelection(.enabled)
+            Button(
+                copiedURL ? String(localized: "Copied") : String(localized: "Copy URL"),
+                systemImage: copiedURL ? "checkmark" : "doc.on.doc"
+            ) {
+                UIPasteboard.general.string = setup.connectorURL
+                copiedURL = true
+            }
+        } header: {
+            Text("Connect your AI assistant")
+        } footer: {
+            Text("Works with MCP-compatible AI assistants. Optional; revoke a connection here anytime.")
+        }
+        Section("Claude or ChatGPT: sign in") {
+            Text("1. Open Settings → Connectors.")
+            Text("2. Choose Add custom connector.")
+            Text("3. Paste the connector URL.")
+            Text("4. Sign in to Khepri and approve. No key needed.")
+        }
+        Section {
+            Button("Create a Key", systemImage: "key", action: createKey)
+            Text(setup.message)
+                .font(.northMono(.caption))
+                .textSelection(.enabled)
+            Button(
+                copiedMessage ? String(localized: "Copied") : String(localized: "Copy Message"),
+                systemImage: copiedMessage ? "checkmark" : "doc.on.doc"
+            ) {
+                UIPasteboard.general.string = setup.message
+                copiedMessage = true
+            }
+            ShareLink("Send setup to my computer", item: setup.shareText)
+        } header: {
+            Text("Muse, or an assistant with a secure credential prompt")
+        } footer: {
+            Text(
+                "Create a key, then send your assistant this message. Paste your key only into your assistant's secure credential prompt, never into a chat."
+            )
+        }
+    }
+}
+
 private struct CreatedToken: Identifiable {
     let value: SettingsModel.CreatedConnection
     var id: String { value.connection.id }
@@ -233,9 +298,19 @@ private struct NewConnectionSheet: View {
     let service: SettingsServicing
     let onCreated: (SettingsModel.CreatedConnection) -> Void
     @State private var name = ""
-    @State private var kind: SettingsModel.CreateConnectionRequest.KindPayload = .claudeCode
+    @State private var kind: SettingsModel.CreateConnectionRequest.KindPayload
     @State private var error: String?
     @Environment(\.dismiss) private var dismiss
+
+    init(
+        service: SettingsServicing,
+        initialKind: SettingsModel.CreateConnectionRequest.KindPayload = .claudeCode,
+        onCreated: @escaping (SettingsModel.CreatedConnection) -> Void
+    ) {
+        self.service = service
+        self.onCreated = onCreated
+        _kind = State(initialValue: initialKind)
+    }
 
     var body: some View {
         NavigationStack {

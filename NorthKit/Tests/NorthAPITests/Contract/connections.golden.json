@@ -9,5 +9,6 @@
       "lastUsedAt": "2026-09-24T07:15:00Z"
     }
   ],
-  "connectorUrl": "https://kheprios.com/mcp"
+  "connectorUrl": "https://kheprios.com/mcp",
+  "museMessage": "Create a custom connector named Khepri. It is a remote MCP server using streamable HTTP at https://kheprios.com/mcp. …"
 }
