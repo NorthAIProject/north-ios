@@ -31,4 +31,9 @@ struct AssistantSetupTests {
         #expect(setup.shareText == setup.message)
         #expect(!setup.shareText.contains("nk_"))
     }
+
+    /// The guide opened from Settings says it came from the app (App Store 3.1.1).
+    @Test func guideLinkSaysItCameFromTheApp() {
+        #expect(AppEnvironment.connectGuideURL.absoluteString == "https://kheprios.com/connect?from=app")
+    }
 }

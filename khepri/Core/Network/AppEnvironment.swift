@@ -30,5 +30,7 @@ public enum AppEnvironment {
     public static let privacyURL = URL(string: "https://kheprios.com/privacy")!
 
     /// The public guide to connecting an AI assistant over MCP (web `/connect`).
-    public static let connectGuideURL = URL(string: "https://kheprios.com/connect")!
+    /// `from=app` marks a visit from the app, like every app guide link: a guide
+    /// page shows no pricing link when opened that way (App Store 3.1.1).
+    public static let connectGuideURL = URL(string: "https://kheprios.com/connect?from=app")!
 }
