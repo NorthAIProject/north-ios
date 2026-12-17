@@ -157,8 +157,7 @@ struct AgentConnections: View {
     let service: SettingsServicing
     @State private var list: SettingsModel.ConnectionList?
     @State private var error: String?
-    @State private var adding = false
-    @State private var addingKind: SettingsModel.CreateConnectionRequest.KindPayload = .claudeCode
+    @State private var adding: NewConnection?
     @State private var created: SettingsModel.CreatedConnection?
 
     var body: some View {
@@ -182,16 +181,14 @@ struct AgentConnections: View {
                 }
                 Section {
                     Button("Connect an Agent", systemImage: "plus") {
-                        addingKind = .claudeCode
-                        adding = true
+                        adding = NewConnection(kind: .claudeCode)
                     }
                     NavigationLink("Activity") { ActivityList(service: service) }
                 }
                 ConnectAssistantSections(
                     setup: AssistantSetup(connectorURL: list.connectorUrl, serverMessage: list.museMessage)
                 ) {
-                    addingKind = .other
-                    adding = true
+                    adding = NewConnection(kind: .other)
                 }
             } else if error == nil {
                 ProgressView()
@@ -200,8 +197,8 @@ struct AgentConnections: View {
         }
         .navigationTitle("Agents")
         .task { await load() }
-        .sheet(isPresented: $adding) {
-            NewConnectionSheet(service: service, initialKind: addingKind) { issued in
+        .sheet(item: $adding) { request in
+            NewConnectionSheet(service: service, initialKind: request.kind) { issued in
                 created = issued
                 Task { await load() }
             }
@@ -287,6 +284,12 @@ private struct ConnectAssistantSections: View {
             )
         }
     }
+}
+
+/// The sheet's item, so it opens with the agent kind its button chose.
+private struct NewConnection: Identifiable {
+    let kind: SettingsModel.CreateConnectionRequest.KindPayload
+    var id: String { kind.rawValue }
 }
 
 private struct CreatedToken: Identifiable {
