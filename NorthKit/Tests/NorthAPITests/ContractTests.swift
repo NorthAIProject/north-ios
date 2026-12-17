@@ -196,6 +196,7 @@ struct ContractTests {
         let ai = try decode(Schemas.AISettings.self, "ai-settings")
         #expect(ai.current?.keyHint == "…9f2c")
         #expect(try decode(Schemas.ConnectionList.self, "connections").connections.first?.kind == .claudeCode)
+        #expect(try decode(Schemas.ConnectionList.self, "connections").museMessage?.hasPrefix("Create a custom connector named Khepri.") == true)
         #expect(try decode(Schemas.CreatedConnection.self, "connection-created").token.hasPrefix("nk_"))
         #expect(try decode(Schemas.ActivityList.self, "activity").executions.first?.outcome == .executed)
         #expect(try decode(Schemas.TelegramSettings.self, "telegram").linked)
