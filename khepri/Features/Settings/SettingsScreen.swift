@@ -46,8 +46,18 @@ struct SettingsScreen: View {
                         Label("Strava", systemImage: "figure.run")
                     }
                     NavigationLink { AgentConnections(service: service) } label: {
-                        Label("Agents", systemImage: "point.3.connected.trianglepath.dotted")
+                        Label {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Connect your AI assistant")
+                                Text("Ask your AI assistant about your goals, check-ins and training.")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                        } icon: {
+                            Image(systemName: "point.3.connected.trianglepath.dotted")
+                        }
                     }
+                    .accessibilityIdentifier("settings.assistant")
                     NavigationLink { TelegramSettings(service: service) } label: {
                         Label("Telegram", systemImage: "paperplane")
                     }

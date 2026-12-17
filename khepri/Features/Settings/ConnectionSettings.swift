@@ -162,6 +162,7 @@ struct AgentConnections: View {
 
     var body: some View {
         Form {
+            AssistantExamples()
             if let list {
                 Section {
                     if list.connections.isEmpty {
@@ -195,7 +196,7 @@ struct AgentConnections: View {
             }
             if let error { ErrorRow(error) }
         }
-        .navigationTitle("Agents")
+        .navigationTitle("AI Assistants")
         .task { await load() }
         .sheet(item: $adding) { request in
             NewConnectionSheet(service: service, initialKind: request.kind) { issued in
@@ -227,6 +228,30 @@ struct AgentConnections: View {
             await load()
         } catch {
             self.error = error.localizedDescription
+        }
+    }
+}
+
+/// What a connected assistant can answer, before how to connect one. Each
+/// question is served by a real tool in north-client's MCP catalog
+/// (`internal/mcpserver/testdata/tools.golden.json`): mood by `list_check_ins`,
+/// goals by `search_goals`, training by `get_fitness_summary`. Check that
+/// file before adding one. No assistant is named here (App Store copy).
+private struct AssistantExamples: View {
+    var body: some View {
+        Section("What can it do?") {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Once connected, ask it things like:")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                Text("“How has my mood been this week?”")
+                Text("“How am I doing on my goals?”")
+                Text("“How much have I trained lately?”")
+            }
+            .padding(.vertical, 2)
+            Link(destination: AppEnvironment.connectGuideURL) {
+                Label("Learn More", systemImage: "arrow.up.right.square")
+            }
         }
     }
 }

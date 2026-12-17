@@ -28,4 +28,7 @@ public enum AppEnvironment {
     public static let discordURL = URL(string: "https://discord.gg/FHHhFUk9e")!
 
     public static let privacyURL = URL(string: "https://kheprios.com/privacy")!
+
+    /// The public guide to connecting an AI assistant over MCP (web `/connect`).
+    public static let connectGuideURL = URL(string: "https://kheprios.com/connect")!
 }

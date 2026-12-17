@@ -37,7 +37,7 @@ final class SettingsUITests: XCTestCase {
         app.navigationBars.buttons.element(boundBy: 0).tap()
 
         // An agent connection shows its token once.
-        tap(app.buttons["Agents"])
+        tap(app.buttons["settings.assistant"])
         tap(app.buttons["Connect an Agent"])
         type(app.textFields["Name, e.g. Work laptop"], "Laptop")
         tap(app.buttons["Create"])
