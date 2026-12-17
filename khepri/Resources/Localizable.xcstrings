@@ -221,6 +221,50 @@
         }
       }
     },
+    "AI Assistants" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asistentes de IA"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assistentes de IA"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assistentes de IA"
+          }
+        }
+      }
+    },
+    "Ask your AI assistant about your goals, check-ins and training." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pregunta a tu asistente de IA por tus objetivos, registros y entrenamientos."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pergunte ao seu assistente de IA sobre seus objetivos, registros e treinos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pergunta ao teu assistente de IA pelos teus objetivos, registos e treinos."
+          }
+        }
+      }
+    },
     "Claude or ChatGPT: sign in" : {
       "localizations" : {
         "es" : {
@@ -353,6 +397,28 @@
         }
       }
     },
+    "Learn More" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Más información"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saiba mais"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saber mais"
+          }
+        }
+      }
+    },
     "Muse, or an assistant with a secure credential prompt" : {
       "localizations" : {
         "es" : {
@@ -375,6 +441,28 @@
         }
       }
     },
+    "Once connected, ask it things like:" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una vez conectado, pregúntale cosas como:"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depois de conectado, pergunte coisas como:"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depois de ligado, pergunta-lhe coisas como:"
+          }
+        }
+      }
+    },
     "Send setup to my computer" : {
       "localizations" : {
         "es" : {
@@ -393,6 +481,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enviar a configuração para o meu computador"
+          }
+        }
+      }
+    },
+    "What can it do?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Qué puede hacer?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que ele pode fazer?"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que pode fazer?"
           }
         }
       }
@@ -4134,6 +4244,72 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "×%1$lld · %2$lld kcal"
+          }
+        }
+      }
+    },
+    "“How am I doing on my goals?”" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“¿Cómo voy con mis objetivos?”"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Como estou indo nos meus objetivos?”"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Como estou a ir nos meus objetivos?”"
+          }
+        }
+      }
+    },
+    "“How has my mood been this week?”" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“¿Cómo ha estado mi ánimo esta semana?”"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Como esteve meu humor esta semana?”"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Como tem estado o meu humor esta semana?”"
+          }
+        }
+      }
+    },
+    "“How much have I trained lately?”" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“¿Cuánto he entrenado últimamente?”"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Quanto eu treinei ultimamente?”"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Quanto tenho treinado ultimamente?”"
           }
         }
       }
