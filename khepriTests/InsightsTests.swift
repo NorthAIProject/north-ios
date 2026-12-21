@@ -7,7 +7,7 @@ private struct FakeInsights: InsightsServicing {
     var healthError: Error?
 
     func summary(range: String?) async throws -> InsightsSummary {
-        let json = #"{"range":{"key":"week","label":"Last 7 days","options":[]},"scores":[],"pinned":[],"highlights":[],"onTrack":0,"judged":0,"empty":true}"#
+        let json = #"{"range":{"key":"week","label":"Last 7 days","options":[]},"scores":[],"pinned":[],"highlights":[],"onTrack":0,"judged":0,"empty":true,"days":[]}"#
         return try JSONDecoder().decode(InsightsSummary.self, from: Data(json.utf8))
     }
 

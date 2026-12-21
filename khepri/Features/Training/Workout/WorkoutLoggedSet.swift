@@ -20,7 +20,8 @@ extension WorkoutSession {
         var counts: Bool { kind.counts }
         /// Weight times reps. A warm-up has none, as on the server.
         var volumeKg: Double { counts ? weightKg * Double(reps) : 0 }
-        var e1rmKg: Double { LiftMath.e1rm(weightKg: weightKg, reps: reps) }
+        /// Nil when the set gives no estimate; see `LiftMath.estimatedMax`.
+        var estimatedMaxKg: Double? { LiftMath.estimatedMax(weightKg: weightKg, reps: reps, rir: rir, kind: kind) }
 
         var serverID: String? { if case .saved(let id) = upload { id } else { nil } }
 
@@ -39,6 +40,13 @@ extension WorkoutSession {
                 clientId: id.uuidString)
         }
     }
+}
+
+extension LiftSet {
+    /// The set's estimated max by the same rule as a set on the phone, from
+    /// what was logged. Never the server's `e1rmKg`: that one is plain Epley,
+    /// without the reps in reserve, so it does not compare with this.
+    var estimatedMaxKg: Double? { LiftMath.estimatedMax(weightKg: weightKg, reps: reps, rir: rir, kind: setKind) }
 }
 
 /// Whether the server has a set.

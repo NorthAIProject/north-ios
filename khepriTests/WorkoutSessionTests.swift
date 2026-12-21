@@ -261,7 +261,7 @@ final class FakeActivity: ActivityServicing, @unchecked Sendable {
     }
 
     func overview() async throws -> Components.Schemas.ActivityOverview {
-        .init(active: open, recent: [], kinds: [])
+        .init(todayCalories: 0, active: open, recent: [], kinds: [])
     }
 
     func log(_ request: Components.Schemas.LogActivityRequest) async throws -> ActivitySession {

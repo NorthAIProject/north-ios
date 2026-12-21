@@ -140,7 +140,7 @@ private final class FakeCalculator: CalculatorServicing, @unchecked Sendable {
 
     func calculator() async throws -> Calculator {
         Calculator(
-            biometrics: weightKg == nil ? nil : .init(weightKg: weightKg!, heightCm: 180, dateOfBirth: "1996-01-01", sex: "male"),
+            biometrics: weightKg == nil ? nil : .init(weightKg: weightKg!, heightCm: 180, dateOfBirth: "1996-01-01", sex: "male", ageYears: 30),
             options: .init(activityLevels: [], goals: [], macroSplits: [])
         )
     }

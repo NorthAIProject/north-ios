@@ -45,9 +45,7 @@ struct LiftingSections: View {
         }
     }
 
-    private func weight(_ kg: Double) -> String {
-        "\(LiftMath.display(kg, imperial: imperial).formatted(.number.precision(.fractionLength(0...1)))) \(imperial ? "lb" : "kg")"
-    }
+    private func weight(_ kg: Double) -> String { LiftMath.weight(kg, imperial: imperial) }
 
     @ViewBuilder
     private func content(_ stats: LiftStats) -> some View {
@@ -72,6 +70,12 @@ struct LiftingSections: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
+            NavigationLink {
+                TrainingStatsScreen()
+            } label: {
+                Label("Training Stats", systemImage: "chart.bar.xaxis")
+            }
+            .accessibilityIdentifier("lifting-training-stats")
         }
 
         if !stats.records.isEmpty {
@@ -118,7 +122,8 @@ struct LiftingSections: View {
                         }
                         Spacer()
                         VStack(alignment: .trailing, spacing: 2) {
-                            Text(weight(exercise.bestE1rmKg)).font(.subheadline.monospacedDigit())
+                            EstimatedMaxText(kg: exercise.bestE1rmKg, imperial: imperial)
+                                .font(.subheadline.monospacedDigit())
                             Text("est. 1RM").font(.caption2).foregroundStyle(.secondary)
                         }
                     }
@@ -158,24 +163,48 @@ struct LiftingSections: View {
     }
 }
 
+/// An estimated max from the server, or a dash: it sends 0 when no set gives
+/// an estimate, and "0 kg" would read as a measurement.
+struct EstimatedMaxText: View {
+    let kg: Double
+    let imperial: Bool
+
+    var body: some View {
+        if kg > 0 {
+            Text(LiftMath.weight(kg, imperial: imperial))
+        } else {
+            Text(verbatim: "–").accessibilityLabel("No estimate")
+        }
+    }
+}
+
+/// How an estimated max is worked out, under every chart of one.
+struct EstimatedMaxNote: View {
+    var body: some View {
+        Text("The best set of each day, estimated from its weight and reps. Reps you had left count, up to 4. Sets of more than 12 reps give no estimate.")
+    }
+}
+
 /// One exercise over the window: its estimated max day by day.
 struct LiftExerciseDetail: View {
     let exercise: Components.Schemas.LiftExerciseStats
     let imperial: Bool
 
-    private func weight(_ kg: Double) -> String {
-        "\(LiftMath.display(kg, imperial: imperial).formatted(.number.precision(.fractionLength(0...1)))) \(imperial ? "lb" : "kg")"
-    }
+    private func weight(_ kg: Double) -> String { LiftMath.weight(kg, imperial: imperial) }
 
     var body: some View {
         List {
             Section {
-                LabeledContent("Estimated 1RM", value: weight(exercise.bestE1rmKg))
+                LabeledContent("Estimated 1RM") {
+                    EstimatedMaxText(kg: exercise.bestE1rmKg, imperial: imperial)
+                }
                 LabeledContent("Heaviest set", value: weight(exercise.bestWeightKg))
                 LabeledContent("Sets", value: "\(exercise.sets)")
                 LabeledContent("Reps", value: "\(exercise.reps)")
                 LabeledContent("Volume", value: weight(exercise.volumeKg))
                 LabeledContent("Last trained", value: exercise.lastOn)
+            } footer: {
+                if exercise.bestE1rmKg <= 0 { EstimatedMaxNote() }
             }
             if exercise.trend.count > 1 {
                 Section {
@@ -194,7 +223,7 @@ struct LiftExerciseDetail: View {
                 } header: {
                     Text("Estimated 1RM")
                 } footer: {
-                    Text("The best set of each day, by Epley's formula: weight × (1 + reps ÷ 30).")
+                    EstimatedMaxNote()
                 }
             }
         }
