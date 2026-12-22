@@ -21,6 +21,7 @@ struct DayView: View {
     @State private var adjusting: IndexedExercise?
     @State private var viewing: ExerciseSlugRoute?
     @State private var workout: WorkoutSession?
+    @State private var markingDone: WeekSession?
     @Environment(AppRouter.self) private var router
 
     /// A new start time begins at the one the other days use most, so a
@@ -43,6 +44,12 @@ struct DayView: View {
         return plan.days[dayIndex]
     }
 
+    /// This day in the week being trained, when the week has it.
+    private var scheduled: WeekSession? {
+        guard let plan = sourcePlan, let day else { return nil }
+        return store.scheduled(planID: plan.id, dayIndex: dayIndex, weekday: scheduledWeekday ?? day.weekday)
+    }
+
     var body: some View {
         if let day {
             List {
@@ -63,6 +70,18 @@ struct DayView: View {
                     .disabled(day.exercises.isEmpty)
                     .listRowInsets(EdgeInsets())
                     .listRowBackground(Color.clear)
+                }
+
+                if let scheduled {
+                    if scheduled.completed {
+                        Section { Label("Completed", systemImage: "checkmark.circle.fill") }
+                    } else if scheduled.canMarkDone(now: .now, timeZone: AppTimeZone.current) {
+                        Section {
+                            Button("Mark as Done", systemImage: "checkmark.circle") { markingDone = scheduled }
+                        } footer: {
+                            Text("Already trained this? Mark it done without starting a workout.")
+                        }
+                    }
                 }
 
                 if isEditable {
@@ -154,6 +173,12 @@ struct DayView: View {
                     Task { await store.setPrescription(day: dayIndex, index: item.index, sets: sets, reps: reps, restSeconds: rest) }
                 }
             }
+            .sheet(item: $markingDone) { session in
+                MarkDoneSheet(session: session) {
+                    await store.load()
+                    router.dataChanged()
+                }
+            }
             .sheet(item: $viewing) { route in ExerciseSheet(slug: route.slug) }
             .fullScreenCover(item: $workout) { session in WorkoutSessionView(session: session) }
             // The reminder's Start Workout button.
@@ -176,6 +201,11 @@ extension DayView {
         let weekday = scheduledWeekday ?? day.weekday
         workout = .live(title: "\(WeekdayName.display(weekday)) · \(day.focus)", day: day, planWeekday: weekday)
     }
+}
+
+extension WeekSession: @retroactive Identifiable {
+    /// A week has one session per date.
+    public var id: String { date }
 }
 
 private enum PickerPurpose: Identifiable, Hashable {
