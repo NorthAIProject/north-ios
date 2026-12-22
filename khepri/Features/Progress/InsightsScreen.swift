@@ -44,6 +44,9 @@ struct InsightsScreen: View {
                 .navigationDestination(for: ConsistencyRoute.self) { _ in
                     ConsistencyPage(service: store.service)
                 }
+                .navigationDestination(for: TrainingStatsRoute.self) { _ in
+                    TrainingStatsScreen()
+                }
                 .refreshable { await store.load() }
         }
         .task(id: store.range) { await store.load() }
@@ -163,6 +166,10 @@ private struct SummaryList: View {
             }
 
             Section("More") {
+                NavigationLink(value: TrainingStatsRoute()) {
+                    Label("Training Stats", systemImage: "chart.bar.xaxis")
+                }
+                .accessibilityIdentifier("insights-training-stats")
                 // Insights look back; Horizon is the same logs looking ahead.
                 Button {
                     router.open(.horizon)

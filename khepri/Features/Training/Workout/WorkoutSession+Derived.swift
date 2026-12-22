@@ -99,16 +99,19 @@ extension WorkoutSession {
     var volumeKg: Double { logged.reduce(0) { $0 + $1.volumeKg } }
 
     /// Exercises whose best set today beat every set of the last workout, by
-    /// estimated max. Warm-ups never count.
+    /// estimated max. Both sides are worked out here by the one rule. Sets
+    /// that give no estimate (warm-ups, more than twelve reps) never count.
     var improvements: [LoggedSet] {
-        var best: [String: LoggedSet] = [:]
-        for set in logged where set.weightKg > 0 && set.counts {
-            if set.e1rmKg > (best[set.exerciseKey]?.e1rmKg ?? 0) { best[set.exerciseKey] = set }
+        var best: [String: (set: LoggedSet, max: Double)] = [:]
+        for set in logged {
+            guard let estimate = set.estimatedMaxKg else { continue }
+            if estimate > (best[set.exerciseKey]?.max ?? 0) { best[set.exerciseKey] = (set, estimate) }
         }
-        return best.values.filter { set in
-            let previous = lastWorkSets(set.exerciseKey).map(\.e1rmKg).max() ?? 0
-            return previous > 0 && set.e1rmKg > previous + 0.05
+        return best.values.filter { today in
+            guard let previous = lastWorkSets(today.set.exerciseKey).compactMap(\.estimatedMaxKg).max() else { return false }
+            return today.max > previous + 0.05
         }
+        .map(\.set)
         .sorted { $0.exerciseName < $1.exerciseName }
     }
 }

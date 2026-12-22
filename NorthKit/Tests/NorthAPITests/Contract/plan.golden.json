@@ -19,12 +19,14 @@
           "formCues": "Knees track over toes.",
           "catalogSlug": "goblet-squat",
           "hasArt": true,
+          "illustrationSlug": "goblet-squat",
           "primaryMuscles": [
             "quads"
           ],
           "secondaryMuscles": [
             "glutes"
-          ]
+          ],
+          "stabilizerMuscles": []
         }
       ],
       "completedThisWeek": true,
@@ -42,6 +44,7 @@
     "Thursday has no exercises."
   ],
   "source": "edited",
+  "origin": "edited",
   "createdAt": "2026-09-24T07:15:00Z",
   "weekVolume": "hold",
   "active": true

@@ -10,6 +10,9 @@ struct HorizonLiftDetailScreen: View {
     /// The lift's key from the forecast.
     let key: String
     let name: String
+    /// False when the lift's Training Stats page opened this one, so the two
+    /// do not stack up on each other.
+    var linksToStats = true
     var service: any HorizonServicing = HorizonService()
 
     @State private var detail: HorizonLiftDetail?
@@ -18,7 +21,7 @@ struct HorizonLiftDetailScreen: View {
     var body: some View {
         Group {
             if let detail {
-                HorizonLiftDetailView(detail: detail, today: .now)
+                HorizonLiftDetailView(detail: detail, today: .now, statsKey: linksToStats ? key : nil)
             } else if let failure {
                 ContentUnavailableView {
                     Label("Could Not Load", systemImage: "exclamationmark.triangle")
@@ -53,6 +56,8 @@ struct HorizonLiftDetailScreen: View {
 struct HorizonLiftDetailView: View {
     let detail: HorizonLiftDetail
     let today: Date
+    /// The lift's key in Training Stats; nil leaves the link out.
+    var statsKey: String?
 
     private var series: HorizonSeries { detail.series }
     private static let number = FloatingPointFormatStyle<Double>.number.precision(.fractionLength(1))
@@ -79,6 +84,8 @@ struct HorizonLiftDetailView: View {
                     }
                 }
                 .horizonCard()
+
+                if let statsKey { statsLink(statsKey) }
 
                 if let note = detail.formNote {
                     VStack(alignment: .leading, spacing: 8) {
@@ -124,6 +131,24 @@ struct HorizonLiftDetailView: View {
             }
             .padding(16)
         }
+    }
+
+    /// The same lift looking back: its history, records and rep records.
+    private func statsLink(_ key: String) -> some View {
+        NavigationLink {
+            TrainingStatsLiftScreen(key: key, name: series.name, linksToHorizon: false)
+        } label: {
+            HStack {
+                Label("Where This Lift Has Been", systemImage: "chart.bar.xaxis")
+                Spacer()
+                Image(systemName: "chevron.right").foregroundStyle(.secondary).accessibilityHidden(true)
+            }
+            .font(.north(.subheadline))
+            .frame(minHeight: 44)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("horizon-lift-stats")
     }
 
     /// What was logged last, then the furthest range: never one number for

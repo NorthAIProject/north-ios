@@ -13,7 +13,7 @@ struct InsightsDomainView: View {
     var body: some View {
         Group {
             switch domain {
-            case .body: DomainLoader(range: range, load: service.body) { BodyPage(model: $0) }
+            case .body: DomainLoader(range: range, load: service.body) { BodyPage(model: $0, range: range) }
             case .mind: DomainLoader(range: range, load: service.mind) { MindPage(model: $0) }
             case .progress: DomainLoader(range: range, load: service.progress) { ProgressPage(model: $0) }
             case .training: DomainLoader(range: range, load: service.training) { TrainingPage(model: $0, range: range) }
@@ -68,6 +68,7 @@ private struct DomainLoader<Model: Sendable, Page: View>: View {
 
 private struct BodyPage: View {
     let model: InsightsBody
+    let range: String
 
     var body: some View {
         List {
@@ -85,6 +86,7 @@ private struct BodyPage: View {
             }
             ChartSection(title: "Water (ml)", chart: model.water, hasData: model.hasWater)
             ChartSection(title: "Hours Slept", chart: model.sleep, hasData: model.hasSleep, style: .line)
+            BodyTrendSections(range: range)
             if model.hasHabits {
                 Section {
                     ForEach(model.habits, id: \.name) { habit in

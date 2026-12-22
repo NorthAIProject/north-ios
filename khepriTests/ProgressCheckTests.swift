@@ -77,9 +77,9 @@ struct ProgressCheckHistoryTests {
     @Test func lastPhotosTakeTheNewestPerPose() {
         let list = ProgressChecks(
             checks: [
-                check("new", on: "2026-10-08", photos: [.init(pose: "front", url: "https://x/new-front")]),
+                check("new", on: "2026-10-08", photos: [.init(pose: "front", url: "https://x/new-front", mediaId: "new-front")]),
                 check("old", on: "2026-10-01", photos: [
-                    .init(pose: "front", url: "https://x/old-front"), .init(pose: "side", url: "https://x/old-side")
+                    .init(pose: "front", url: "https://x/old-front", mediaId: "old-front"), .init(pose: "side", url: "https://x/old-side", mediaId: "old-side")
                 ])
             ],
             schedule: .init(due: false),

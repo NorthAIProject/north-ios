@@ -639,10 +639,70 @@ struct ContractTests {
                             "awards", "unseen", "feed-badge", "profiles-profile-awards",
                             "awards-monthly", "unseen-monthly", "feed-monthly", "profiles-profile-monthly",
                             "first_week_active", "first_week_none", "first_week_finished",
-                            "check-in-saved", "check-in-saved-edit", "reply"]
+                            "check-in-saved", "check-in-saved-edit", "reply",
+                            "trainingstats_strength", "trainingstats_strength_needs_data", "trainingstats_rep_records",
+                            "trainingstats_balance", "trainingstats_balance_needs_data",
+                            "trainingstats_plan", "trainingstats_plan_no_plan",
+                            "trainingstats_body", "trainingstats_body_needs_data",
+                            "trainingstats_changes", "trainingstats_changes_needs_data",
+                            "overview", "overview-version", "fitness-hub", "fitness-activities", "strava-connect-result",
+                            "insights-sleep-page", "insights-sleep-page-empty", "insights-cardio-page", "insights-patterns-page",
+                            "lift_import_partial", "media-link", "nutrition-log-meal-options"]
         let names = try FileManager.default.contentsOfDirectory(at: contractDirectory, includingPropertiesForKeys: nil)
             .map { $0.lastPathComponent.replacingOccurrences(of: ".golden.json", with: "") }
         #expect(Set(names) == covered, "add a decode test for each new golden file")
+    }
+
+    /// Training stats, ready and short of data. A week with nothing planned, a
+    /// lift with no trend yet and a missing rate all have to survive decoding.
+    @Test func trainingStats() throws {
+        let strength = try decode(Schemas.TrainingStatsStrength.self, "trainingstats_strength")
+        #expect(strength.lifts.map(\.status) == ["progressing", "plateau", "insufficient"])
+        #expect(strength.lifts[0].points.last?.pr == true && strength.lifts[0].points.last?.e1rmKg == 140)
+        #expect(strength.lifts[2].slug == nil && strength.lifts[2].slopePctPerWeek == nil)
+        #expect(strength.revisions.map(\.kind) == ["edited"])
+        let early = try decode(Schemas.TrainingStatsStrength.self, "trainingstats_strength_needs_data")
+        #expect(early.lifts.first?.state == "needs_data" && early.lifts.first?.needs.first?.want == 6)
+        let records = try decode(Schemas.TrainingStatsRepRecords.self, "trainingstats_rep_records")
+        #expect(records.rows.map(\.reps) == [1, 5, 8] && records.rows.first?.weightKg == 132.5)
+
+        let balance = try decode(Schemas.TrainingStatsBalance.self, "trainingstats_balance")
+        #expect(balance.weeks.count == 4 && balance.weeks[0].muscles[0].plannedLow == 3.2)
+        #expect(balance.pairs.map(\.key) == ["push_pull", "upper_lower"] && balance.load.position == "above")
+        let unbalanced = try decode(Schemas.TrainingStatsBalance.self, "trainingstats_balance_needs_data")
+        #expect(unbalanced.state == "needs_data" && unbalanced.load.needs.first?.code == "load_days")
+
+        let plan = try decode(Schemas.TrainingStatsPlan.self, "trainingstats_plan")
+        #expect(plan.weeksOnTarget == 5 && plan.weeksCounted == 6 && plan.weeks.first?.planned == 0)
+        let unplanned = try decode(Schemas.TrainingStatsPlan.self, "trainingstats_plan_no_plan")
+        #expect(!unplanned.hasPlan && unplanned.sessionsPct == nil && unplanned.weeks.isEmpty)
+
+        let body = try decode(Schemas.TrainingStatsBody.self, "trainingstats_body")
+        #expect(body.weight.ratePerWeekKg == -0.31 && body.weight.raw.count == body.weight.trend.count)
+        #expect(body.measurements.map(\.key) == ["waist", "hips", "arm"])
+        let unweighed = try decode(Schemas.TrainingStatsBody.self, "trainingstats_body_needs_data")
+        #expect(unweighed.weight.ratePerWeekKg == nil && unweighed.measurements.isEmpty)
+
+        let changes = try decode(Schemas.TrainingStatsChanges.self, "trainingstats_changes")
+        #expect(changes.items.count == 5 && changes.items.first?.direction == "up")
+        #expect(try decode(Schemas.TrainingStatsChanges.self, "trainingstats_changes_needs_data").items.isEmpty)
+    }
+
+    /// Pages the web reads and this app does not yet; decoded all the same,
+    /// so the spec and the server stay honest with each other.
+    @Test func webPages() throws {
+        _ = try decode(Schemas.OverviewResponse.self, "overview")
+        #expect(try !decode(Schemas.OverviewVersion.self, "overview-version").checkInVersion.isEmpty)
+        #expect(try decode(Schemas.FitnessHub.self, "fitness-hub").week.minutes == 45)
+        #expect(try decode(Schemas.FitnessActivities.self, "fitness-activities").strava.connected)
+        #expect(try decode(Schemas.StravaConnectResult.self, "strava-connect-result").result == "connected")
+        #expect(try decode(Schemas.InsightsSleep.self, "insights-sleep-page").hasData)
+        #expect(try !decode(Schemas.InsightsSleep.self, "insights-sleep-page-empty").hasData)
+        #expect(try decode(Schemas.InsightsCardio.self, "insights-cardio-page").hasData)
+        #expect(try decode(Schemas.InsightsPatterns.self, "insights-patterns-page").days == 30)
+        #expect(try decode(Schemas.LiftImportPartial.self, "lift_import_partial").imported.sets == 24)
+        #expect(try decode(Schemas.MediaLink.self, "media-link").kind == "image")
+        #expect(try decode(Schemas.LoggableMealList.self, "nutrition-log-meal-options").options.count == 1)
     }
 
     private var contractDirectory: URL {

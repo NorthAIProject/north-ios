@@ -40,8 +40,9 @@ struct WorkoutRecapModel: Equatable {
         /// Heaviest set by estimated max. Nil for a bodyweight movement.
         let bestWeightKg: Double?
         let bestReps: Int
+        /// 0 when no set gives an estimate, as the server sends it.
         let e1rmKg: Double
-        /// Nil the first time this movement is logged.
+        /// Nil when there is no estimate now or last time to compare.
         let changeKg: Double?
         let volumeKg: Double
         let previousVolumeKg: Double?
@@ -105,19 +106,28 @@ struct WorkoutRecapModel: Equatable {
             let sets = grouped[key] ?? []
             let name = sets.last?.exerciseName ?? key
             let volume = sets.reduce(0) { $0 + $1.volumeKg }
-            let best = sets.filter { $0.weightKg > 0 }.max { $0.e1rmKg < $1.e1rmKg }
+            let best = heaviest(sets)
             var previous: Double?
             var change: Double?
             if let last = session.lastTime[key]?.filter(\.setKind.counts), !last.isEmpty {
                 previous = last.reduce(0) { $0 + $1.weightKg * Double($1.reps) }
-                if let best, let prevMax = last.map(\.e1rmKg).max(), prevMax > 0 {
-                    change = best.e1rmKg - prevMax
+                if let now = best?.estimatedMaxKg, let before = last.compactMap(\.estimatedMaxKg).max() {
+                    change = now - before
                 }
             }
             return Exercise(name: name, sets: sets.count, bestWeightKg: best?.weightKg, bestReps: best?.reps ?? 0,
-                            e1rmKg: best?.e1rmKg ?? 0, changeKg: change, volumeKg: volume, previousVolumeKg: previous)
+                            e1rmKg: best?.estimatedMaxKg ?? 0, changeKg: change, volumeKg: volume, previousVolumeKg: previous)
         }
         return WorkoutRecapModel(sentence: localSentence(session), exercises: exercises)
+    }
+
+    /// The set with the highest estimated max, the first of equals. When every
+    /// set is past the reps an estimate is made from, the highest by plain
+    /// Epley, so the row still names a best set. The server picks the same way.
+    private static func heaviest(_ sets: [WorkoutSession.LoggedSet]) -> WorkoutSession.LoggedSet? {
+        let loaded = sets.filter { $0.weightKg > 0 }
+        return loaded.filter { $0.estimatedMaxKg != nil }.max { ($0.estimatedMaxKg ?? 0) < ($1.estimatedMaxKg ?? 0) }
+            ?? loaded.max { LiftMath.e1rm(weightKg: $0.weightKg, reps: $0.reps) < LiftMath.e1rm(weightKg: $1.weightKg, reps: $1.reps) }
     }
 
     /// A name short enough to live in its own column. The full name is in
