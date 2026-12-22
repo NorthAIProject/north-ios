@@ -85,6 +85,24 @@ struct TrainingStoreTests {
         #expect(store.notice?.contains("another device") == true)
     }
 
+    /// A day opened from the week names the version it was opened on. After an
+    /// edit it must show the edit, not read the old version back.
+    @Test func aDayOpenedBeforeAnEditShowsTheEdit() async {
+        let service = FakeTraining()
+        let store = TrainingStore(service: service, timeZone: { .gmt }, reschedule: { _, _, _ in })
+        await store.load()
+
+        await store.setStartTime(day: 0, to: "07:00")
+        #expect(store.detail(for: "v1")?.id == "v2")
+        #expect(store.detail(for: "v1")?.days.first?.startTime == "07:00")
+        await store.loadDetail("v1")
+        #expect(service.read == ["v1"], "the replaced version is not read again")
+
+        service.superseded = true
+        await store.setStartTime(day: 0, to: "08:00")
+        #expect(store.detail(for: "v1")?.id == "newest", "through every version since")
+    }
+
     @Test func noPlansMeansEmptyAndNoReminders() async {
         let service = FakeTraining()
         service.hasPlan = false
@@ -108,7 +126,11 @@ final class FakeTraining: TrainingServicing, @unchecked Sendable {
     func plans() async throws -> [PlanSummary] {
         hasPlan ? [PlanSummary(id: "v1", name: "Base", weeksTotal: 4, days: [], source: "ai", createdAt: .now)] : []
     }
-    func plan(_ id: String) async throws -> PlanDetail { Self.plan(id) }
+    private(set) var read: [String] = []
+    func plan(_ id: String) async throws -> PlanDetail {
+        read.append(id)
+        return Self.plan(id)
+    }
     func latestIntake() async throws -> TrainingIntake? { nil }
     func createPlan(_ intake: TrainingIntake) async throws -> PlanDetail { Self.plan("new") }
     func setStartTime(plan: String, day: Int, to time: String?) async throws -> PlanEditResult {
@@ -221,5 +243,39 @@ struct DayStatusTests {
     @Test func noNextDayMeansNothingToOpen() {
         let plan = WorkoutReminderTests.plan([("Monday", nil)])
         #expect(plan.nextDayIndex == nil)
+    }
+}
+
+struct MarkDoneTests {
+    private let lisbon = TimeZone(identifier: "Europe/Lisbon")!
+    /// Tuesday 6 October 2026, 11:00 in Lisbon.
+    private let tuesday = ISO8601DateFormatter().date(from: "2026-10-06T10:00:00Z")!
+
+    @Test func yesterdayIsLoggedOnItsOwnDay() throws {
+        let monday = WeekReminderTests.session("2026-10-05", "Monday", start: nil)
+        #expect(monday.canMarkDone(now: tuesday, timeZone: lisbon))
+        let request = try #require(monday.doneRequest(minutes: 45, now: tuesday, timeZone: lisbon))
+        #expect(request.activityCode == "strength_training")
+        #expect(request.durationMinutes == 45)
+        #expect(request.startedAt == ISO8601DateFormatter().date(from: "2026-10-05T11:00:00Z"), "noon in the account's time zone")
+
+        let timed = WeekReminderTests.session("2026-10-05", "Monday", start: "18:30")
+        #expect(timed.doneRequest(minutes: 45, now: tuesday, timeZone: lisbon)?.startedAt
+            == ISO8601DateFormatter().date(from: "2026-10-05T17:30:00Z"))
+    }
+
+    @Test func todayHasJustEndedAndNeverBeginsYesterday() throws {
+        let today = WeekReminderTests.session("2026-10-06", "Tuesday", start: "18:30")
+        #expect(today.doneRequest(minutes: 60, now: tuesday, timeZone: lisbon)?.startedAt == tuesday.addingTimeInterval(-3600))
+
+        let justAfterMidnight = try #require(ISO8601DateFormatter().date(from: "2026-10-05T23:20:00Z"))
+        let request = try #require(today.doneRequest(minutes: 60, now: justAfterMidnight, timeZone: lisbon))
+        #expect(request.startedAt == ISO8601DateFormatter().date(from: "2026-10-05T23:00:00Z"))
+        #expect(request.durationMinutes == 20)
+    }
+
+    @Test func tomorrowAndFinishedDaysCannotBeMarked() {
+        #expect(!WeekReminderTests.session("2026-10-07", "Wednesday", start: nil).canMarkDone(now: tuesday, timeZone: lisbon))
+        #expect(!WeekReminderTests.session("2026-10-05", "Monday", start: nil, completed: true).canMarkDone(now: tuesday, timeZone: lisbon))
     }
 }

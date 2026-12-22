@@ -264,4 +264,14 @@ extension DayExercise {
         copy.sets = thisWeekSets ?? sets
         return copy
     }
+
+    /// The exercise as a guided workout does it. One whose plan states no set
+    /// count is done once: left out, a plan imported without set counts would
+    /// have nothing to train.
+    var forWorkout: DayExercise {
+        guard sets == 0 else { return forThisWeek }
+        var copy = self
+        copy.sets = 1
+        return copy
+    }
 }
