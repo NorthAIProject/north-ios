@@ -4,9 +4,6 @@
 <dict>
 	<key>AppStoreID</key>
 	<string></string>
-	<!-- The system's web sign-in prompt shows this name, not the display name. -->
-	<key>CFBundleName</key>
-	<string>$(APP_DISPLAY_NAME)</string>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>

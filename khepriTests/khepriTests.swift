@@ -74,7 +74,8 @@ struct AuthTests {
     }
 
     /// The home screen reads the display name; the web sign-in prompt reads
-    /// the bundle name, which otherwise falls back to the target's.
+    /// the bundle name. Xcode always writes the target's name there, so the
+    /// string catalog supplies ours.
     @Test(arguments: ["CFBundleDisplayName", "CFBundleName"])
     func systemPromptsNameRumosol(_ key: String) throws {
         let name = try #require(Bundle.main.object(forInfoDictionaryKey: key) as? String)
