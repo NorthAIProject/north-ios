@@ -13,7 +13,7 @@ BRING THE PLAN YOU HAVE
 Import a workout plan, a meal plan or both from a PDF, a document, a spreadsheet or a photo. Check what was read, fix anything that is wrong, then save it.
 
 MEALS BUILT AROUND YOUR MACROS
-Tell the coach your goal, how many meals a day you want and the foods you won't eat, and it builds a meal plan that fits your macro target, day by day. Review it before you save it. Mark foods optional and add options to a meal.
+Tell the coach your goal, how many meals a day you want and the foods you won't eat, and it builds a meal plan that fits your macro target, day by day. Review it before you save it. Mark meals optional or add options.
 
 PROGRESS YOU CAN SEE
 Progress checks: front, side and back photos with your measurements, a reminder when the next one is due, and your first and latest checks side by side. The body figure takes its shape from your latest check. A recap of your week or month shows what you did, ready to share or post to friends.
