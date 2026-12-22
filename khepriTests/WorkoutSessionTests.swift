@@ -48,6 +48,24 @@ struct WorkoutSessionTests {
         #expect(live.last?.phase == .finished)
     }
 
+    /// A plan imported without set counts used to open a workout with nothing
+    /// in it, whose button did nothing.
+    @Test func exercisesWithNoSetCountAreDoneOnce() async {
+        let service = FakeActivity()
+        let day = TrainingDay(weekday: "Monday", focus: "Push", exercises: ["Supino", "Prancha"].map {
+            DayExercise(name: $0, sets: 0, reps: "", restSeconds: 0, equipment: "", hasArt: false, primaryMuscles: [], secondaryMuscles: [])
+        }, completedThisWeek: false, isNext: true)
+        let session = WorkoutSession(title: "Monday", day: day, service: service, live: FakeLiveActivity())
+
+        session.start()
+        #expect(session.current?.name == "Supino")
+        await session.completeSet()
+        #expect(session.current?.name == "Prancha")
+        await session.completeSet()
+        #expect(session.phase == .finished)
+        #expect(service.calls == ["start strength_training", "stop s1"])
+    }
+
     @Test func aServerRefusalKeepsTheWorkoutGoingAndSaysWhy() async {
         let service = FakeActivity(startError: .fieldValidation(
             message: "Add your weight in Settings so calories can be estimated.", fields: ["weight": "required"]))

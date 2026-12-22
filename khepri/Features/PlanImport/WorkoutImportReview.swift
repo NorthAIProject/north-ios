@@ -19,7 +19,7 @@ struct WorkoutImportReview: View {
                         Give each day a day of the week, fix anything wrong, then save.
                         """)
                     if draft.hasMissingSets {
-                        Text("Exercises without a set count won't appear in a live workout until you add one.")
+                        Text("Exercises without a set count are done as one set until you add one.")
                     }
                 }
             }

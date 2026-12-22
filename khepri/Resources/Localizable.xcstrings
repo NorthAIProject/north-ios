@@ -331,6 +331,28 @@
         }
       }
     },
+    "Already trained this? Mark it done without starting a workout." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Ya lo entrenaste? Márcalo como hecho sin empezar un entreno."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Já treinou isto? Marque como feito sem iniciar um treino."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Já treinaste isto? Marca como feito sem iniciar um treino."
+          }
+        }
+      }
+    },
     "Ask your AI assistant about your goals, check-ins and training." : {
       "localizations" : {
         "es" : {
@@ -485,6 +507,28 @@
         }
       }
     },
+    "Counts the day as done, without sets or weights. The time is used to estimate calories." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuenta el día como hecho, sin series ni pesos. El tiempo sirve para estimar las calorías."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conta o dia como feito, sem séries nem cargas. O tempo serve para estimar as calorias."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conta o dia como feito, sem séries nem cargas. O tempo serve para estimar as calorias."
+          }
+        }
+      }
+    },
     "Create a Key" : {
       "localizations" : {
         "es" : {
@@ -617,6 +661,28 @@
         }
       }
     },
+    "How long did it take?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Cuánto duró?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quanto tempo durou?"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quanto tempo durou?"
+          }
+        }
+      }
+    },
     "Learn More" : {
       "localizations" : {
         "es" : {
@@ -635,6 +701,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Saber mais"
+          }
+        }
+      }
+    },
+    "Mark as Done" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marcar como hecho"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marcar como feito"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marcar como feito"
           }
         }
       }
@@ -17116,24 +17204,24 @@
         }
       }
     },
-    "Exercises without a set count won't appear in a live workout until you add one." : {
+    "Exercises without a set count are done as one set until you add one." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los ejercicios sin número de series no aparecerán en un entreno en curso hasta que añadas uno."
+            "value" : "Los ejercicios sin número de series se hacen como una sola serie hasta que añadas uno."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Exercícios sem número de séries não aparecem em um treino em andamento até você adicionar um."
+            "value" : "Exercícios sem número de séries são feitos como uma única série até você adicionar um."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Os exercícios sem número de séries não aparecem num treino em curso até adicionares um."
+            "value" : "Os exercícios sem número de séries são feitos como uma única série até adicionares um."
           }
         }
       }
