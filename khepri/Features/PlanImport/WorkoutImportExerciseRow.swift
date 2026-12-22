@@ -7,7 +7,7 @@ struct WorkoutImportExerciseRow: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            TextField("Exercise", text: $exercise.name).font(.headline)
+            TextField("Exercise", text: name).font(.headline)
             HStack {
                 ImportLabeledField(label: String(localized: "Sets"), text: number($exercise.sets), keyboard: .numberPad)
                 ImportLabeledField(label: String(localized: "Reps"), text: $exercise.reps)
@@ -24,6 +24,19 @@ struct WorkoutImportExerciseRow: View {
             }
         }
         .padding(.vertical, 4)
+    }
+
+    /// The catalog match belongs to the name as it was read. Under a new name
+    /// the server matches again on save.
+    private var name: Binding<String> {
+        Binding(
+            get: { exercise.name },
+            set: { new in
+                guard new != exercise.name else { return }
+                exercise.name = new
+                exercise.catalogSlug = nil
+            }
+        )
     }
 
     /// An optional count as text: empty is "not stated", never zero.

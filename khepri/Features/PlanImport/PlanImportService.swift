@@ -7,14 +7,16 @@ struct PlanImportService: PlanImportServicing {
     /// Documents and photos are read by a model, which can take a while.
     var generationAPI: Client = API.generation
 
-    func parseWorkout(filename: String, data: Data) async throws -> WorkoutImportDraft {
+    func parse(filename: String, data: Data, expecting: PlanKind) async throws -> PlanImportDrafts {
         let part = OpenAPIRuntime.MultipartPart(
-            payload: Operations.ParseWorkoutImport.Input.Body.MultipartFormPayload.FilePayload(body: HTTPBody(data)),
+            payload: Operations.ParsePlanImport.Input.Body.MultipartFormPayload.FilePayload(body: HTTPBody(data)),
             filename: filename
         )
-        return try await BackgroundActivity.run("Workout import") {
+        return try await BackgroundActivity.run("Plan import") {
             try await NorthAPI.call {
-                try await generationAPI.parseWorkoutImport(body: .multipartForm([.file(part)])).ok.body.json
+                try await generationAPI.parsePlanImport(
+                    query: .init(expect: expecting.rawValue), body: .multipartForm([.file(part)])
+                ).ok.body.json
             }
         }
     }
@@ -22,18 +24,6 @@ struct PlanImportService: PlanImportServicing {
     func commitWorkout(_ draft: WorkoutImportDraft) async throws -> String {
         try await BackgroundActivity.run("Workout import") {
             try await NorthAPI.call { try await api.commitWorkoutImport(body: .json(draft)).created.body.json.planId }
-        }
-    }
-
-    func parseMeal(filename: String, data: Data) async throws -> MealImportDraft {
-        let part = OpenAPIRuntime.MultipartPart(
-            payload: Operations.ParseMealImport.Input.Body.MultipartFormPayload.FilePayload(body: HTTPBody(data)),
-            filename: filename
-        )
-        return try await BackgroundActivity.run("Meal import") {
-            try await NorthAPI.call {
-                try await generationAPI.parseMealImport(body: .multipartForm([.file(part)])).ok.body.json
-            }
         }
     }
 

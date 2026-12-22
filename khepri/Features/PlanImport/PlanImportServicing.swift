@@ -1,6 +1,7 @@
 import Foundation
 import NorthAPI
 
+typealias PlanImportDrafts = Components.Schemas.PlanImportDrafts
 typealias WorkoutImportDraft = Components.Schemas.WorkoutImportDraft
 typealias WorkoutImportDay = Components.Schemas.WorkoutImportDay
 typealias WorkoutImportExercise = Components.Schemas.WorkoutImportExercise
@@ -20,12 +21,13 @@ typealias MealPlanIntakeState = Components.Schemas.MealPlanIntakeState
 protocol PlanImportServicing: Sendable {
     /// The server picks the reader from the filename's extension and checks
     /// the bytes agree, so the name matters.
-    func parseWorkout(filename: String, data: Data) async throws -> WorkoutImportDraft
+    ///
+    /// The server finds whichever plans the file holds; `expecting` is the kind
+    /// it tries first. A meal plan comes measured against the macro target.
+    func parse(filename: String, data: Data, expecting: PlanKind) async throws -> PlanImportDrafts
     /// Saves the reviewed draft as a new plan and returns its id.
     func commitWorkout(_ draft: WorkoutImportDraft) async throws -> String
 
-    /// Reads a meal plan and previews it against the macro target.
-    func parseMeal(filename: String, data: Data) async throws -> MealImportDraft
     /// Recomputes an edited draft: ingredients, grams, each day's target and
     /// overage. Writes nothing.
     func previewMeal(_ draft: MealImportDraft) async throws -> MealImportDraft
@@ -37,6 +39,6 @@ protocol PlanImportServicing: Sendable {
     /// a macro target to build one to.
     func mealIntake() async throws -> MealPlanIntakeState
     /// Has the coach draft a meal plan from the answers. Returns a draft in
-    /// the same shape as `parseMeal`, reviewed and saved the same way.
+    /// the same shape as an imported one, reviewed and saved the same way.
     func generateMeal(_ intake: MealPlanIntake) async throws -> MealImportDraft
 }

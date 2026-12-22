@@ -64,17 +64,16 @@ struct TrainingScreen: View {
                     WeekEditorSheet(store: store)
                 }
                 .sheet(isPresented: $importing) {
-                    WorkoutImportSheet { _ in
-                        // The server follows an imported plan, so it is the
-                        // one load shows.
-                        Task { await store.load() }
-                    }
+                    PlanImportSheet(expecting: .workout)
                 }
         }
         .task { await store.load() }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { Task { await store.load() } }
         }
+        // A plan imported here or from Nutrition, or anything else saved: the
+        // server follows an imported plan, so it is the one load shows.
+        .onChange(of: router.dataVersion) { Task { await store.load() } }
         // Back from a day, possibly from finishing its workout: the server
         // now counts that day done, so read the plan again.
         .onChange(of: path) { old, new in

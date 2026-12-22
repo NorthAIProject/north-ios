@@ -42,10 +42,10 @@ struct MealPlansView: View {
             NewPlanSheet(service: service)
         }
         .sheet(isPresented: $importing, onDismiss: { Task { await load() } }) {
-            MealImportSheet { _ in }
+            PlanImportSheet(expecting: .meal)
         }
         .sheet(isPresented: $building, onDismiss: { Task { await load() } }) {
-            MealImportSheet(source: .coach) { _ in }
+            MealImportSheet(source: .coach) { _ in building = false }
         }
         .task { await load() }
         .refreshable { await load() }

@@ -36,6 +36,26 @@ struct PlanImportTests {
         ))
     }
 
+    // MARK: - What a file held
+
+    @Test func everyPlanInAFileIsReviewedTheExpectedOneFirst() {
+        let workout = Self.workoutDraft(["Monday"]).draft
+        let meal = Self.mealDraft([[("Lunch", [Self.food("Rice")])]])
+
+        #expect(PlanImportDrafts(workout: workout, meal: meal).plans(first: .meal).map(\.kind) == [.meal, .workout])
+        #expect(PlanImportDrafts(workout: workout, meal: meal).plans(first: .workout).map(\.kind) == [.workout, .meal])
+        #expect(PlanImportDrafts(meal: meal).plans(first: .workout) == [.meal(meal)], "found whatever the screen expected")
+    }
+
+    @Test func aCatalogMatchTravelsBackWithItsExercise() throws {
+        var exercise = Self.exercise("Supino")
+        exercise.catalogSlug = "barbell-bench-press-medium-grip"
+        let draft = WorkoutImportDraft(
+            name: "Plano", days: [WorkoutImportDay(label: "A", weekday: "Monday", exercises: [exercise])], unparsed: []
+        )
+        #expect(EditableWorkoutDraft(draft).draft == draft)
+    }
+
     // MARK: - EditableMealDraft
 
     @Test func refreshedMealDraftKeepsRowIdentityByPosition() {

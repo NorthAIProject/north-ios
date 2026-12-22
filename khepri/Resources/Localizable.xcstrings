@@ -287,6 +287,28 @@
         }
       }
     },
+    "A workout plan, a meal plan, or both in one file. Nothing is saved until you've checked it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un plan de entrenamiento, un plan de comidas o los dos en un archivo. No se guarda nada hasta que lo revises."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um plano de treino, um plano alimentar ou os dois em um arquivo. Nada é salvo até você conferir."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um plano de treino, um plano alimentar ou os dois num ficheiro. Nada é guardado até confirmares."
+          }
+        }
+      }
+    },
     "AI Assistants" : {
       "localizations" : {
         "es" : {
@@ -1273,6 +1295,72 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ainda não estão disponíveis. Tudo o resto em Progresso funciona como sempre."
+          }
+        }
+      }
+    },
+    "This file has a workout plan and a meal plan. Check them one at a time." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este archivo tiene un plan de entrenamiento y un plan de comidas. Revísalos uno a uno."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este arquivo tem um plano de treino e um plano alimentar. Confira um de cada vez."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este ficheiro tem um plano de treino e um plano alimentar. Confirma um de cada vez."
+          }
+        }
+      }
+    },
+    "This is a meal plan. Once saved, it's in Nutrition." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es un plan de comidas. Al guardarlo, estará en Nutrición."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "É um plano alimentar. Depois de salvo, fica em Nutrição."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "É um plano alimentar. Depois de guardado, fica em Nutrição."
+          }
+        }
+      }
+    },
+    "This is a workout plan. Once saved, it's in Training." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es un plan de entrenamiento. Al guardarlo, estará en Entrenamiento."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "É um plano de treino. Depois de salvo, fica em Treino."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "É um plano de treino. Depois de guardado, fica em Treino."
           }
         }
       }
@@ -6396,50 +6484,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uma frase que o teu treinador te possa lembrar"
-          }
-        }
-      }
-    },
-    "A spreadsheet needs a header row: day, exercise, sets, reps, load, rest, notes. Anything your file doesn't say is left blank for you, never guessed." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Una hoja de cálculo necesita una fila de encabezado: day, exercise, sets, reps, load, rest, notes. Lo que tu archivo no diga se deja en blanco para ti, nunca se inventa."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uma planilha precisa de uma linha de cabeçalho: day, exercise, sets, reps, load, rest, notes. O que seu arquivo não disser fica em branco para você, nunca é inventado."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uma folha de cálculo precisa de uma linha de cabeçalho: day, exercise, sets, reps, load, rest, notes. O que o teu ficheiro não disser fica em branco para ti, nunca é adivinhado."
-          }
-        }
-      }
-    },
-    "A spreadsheet needs a header row: day, meal, food, quantity, unit, protein, carbs, fat. Foods are matched to ingredients and measured against your macro target, which doesn't change." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Una hoja de cálculo necesita una fila de encabezado: day, meal, food, quantity, unit, protein, carbs, fat. Los alimentos se asocian a ingredientes y se miden con tu objetivo de macros, que no cambia."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uma planilha precisa de uma linha de cabeçalho: day, meal, food, quantity, unit, protein, carbs, fat. Os alimentos são associados a ingredientes e medidos em relação à sua meta de macros, que não muda."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uma folha de cálculo precisa de uma linha de cabeçalho: day, meal, food, quantity, unit, protein, carbs, fat. Os alimentos são associados a ingredientes e medidos face à tua meta de macros, que não muda."
           }
         }
       }
