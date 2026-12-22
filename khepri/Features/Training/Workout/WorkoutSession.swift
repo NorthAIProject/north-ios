@@ -111,7 +111,7 @@ final class WorkoutSession {
         self.sleep = sleep
         // What this week asks for: the weekly review can make it a deload or
         // a build week without changing the plan.
-        self.exercises = day.exercises.map(\.forThisWeek).filter { $0.sets > 0 }
+        self.exercises = day.exercises.map(\.forWorkout).filter { $0.sets > 0 }
         self.planWeekday = planWeekday ?? day.weekday
         self.service = service
         self.live = live

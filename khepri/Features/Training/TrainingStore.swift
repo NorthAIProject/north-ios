@@ -24,6 +24,9 @@ final class TrainingStore {
     /// Saved plans other than the one followed, read when a week puts one of
     /// their sessions on a day.
     private(set) var otherDetails: [String: PlanDetail] = [:]
+    /// The version each edited one gave way to. A day opened before an edit
+    /// still names the old one.
+    private var replacedBy: [String: String] = [:]
     /// Set when an edit found the plan had changed elsewhere; the plan shown
     /// is the newest, and the person may want to redo their change.
     var notice: String?
@@ -86,9 +89,18 @@ final class TrainingStore {
     }
 
     /// The plan a week's session is read from: the followed one, or another
-    /// saved plan once read.
+    /// saved plan once read. A version since edited is read as the newest.
     func detail(for planID: String) -> PlanDetail? {
-        planID == plan?.id ? plan : otherDetails[planID]
+        var newest = planID
+        while let next = replacedBy[newest] { newest = next }
+        return newest == plan?.id ? plan : otherDetails[newest]
+    }
+
+    /// The week's session for a plan day: the one on weekday when a plan day is
+    /// trained more than once.
+    func scheduled(planID: String, dayIndex: Int, weekday: String) -> WeekSession? {
+        let sessions = (week?.days ?? []).filter { detail(for: $0.planId)?.id == planID && $0.dayIndex == dayIndex }
+        return sessions.first { $0.weekday == weekday } ?? sessions.first
     }
 
     /// Reads another saved plan, for a day of the week that trains one of its
@@ -175,14 +187,25 @@ final class TrainingStore {
             switch try await run(current.id) {
             case .saved(let updated):
                 notice = nil
+                replace(current.id, with: updated.id)
                 await show(updated)
             case .superseded(let newest):
                 notice = String(localized: "This plan changed on another device. You're looking at the latest version; try that again if it still needs doing.")
+                replace(current.id, with: newest.id)
                 await show(newest)
             }
         } catch {
             notice = error.localizedDescription
         }
+    }
+}
+
+extension TrainingStore {
+    /// An edit that made no new version replaces nothing.
+    private func replace(_ old: String, with new: String) {
+        guard old != new else { return }
+        replacedBy[new] = nil
+        replacedBy[old] = new
     }
 }
 
