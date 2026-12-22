@@ -12,6 +12,7 @@
 	<array>
 		<string>webcredentials:kheprios.com</string>
 		<string>applinks:kheprios.com</string>
+		<string>applinks:rumosol.com</string>
 	</array>
 	<key>com.apple.developer.healthkit</key>
 	<true/>
