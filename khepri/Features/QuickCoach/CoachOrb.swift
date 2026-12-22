@@ -45,7 +45,7 @@ struct CoachOrb: View {
 
     private var orb: some View {
         // The mark carries fixed brand colour; never tint it.
-        NorthBrand.mark
+        NorthBrand.markSmall
             .resizable()
             .scaledToFit()
             .padding(10)
