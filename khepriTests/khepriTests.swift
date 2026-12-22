@@ -72,6 +72,14 @@ struct AuthTests {
             #expect(clientID.contains("apps.googleusercontent.com"))
         }
     }
+
+    /// The home screen reads the display name; the web sign-in prompt reads
+    /// the bundle name, which otherwise falls back to the target's.
+    @Test(arguments: ["CFBundleDisplayName", "CFBundleName"])
+    func systemPromptsNameRumosol(_ key: String) throws {
+        let name = try #require(Bundle.main.object(forInfoDictionaryKey: key) as? String)
+        #expect(name.hasPrefix("Rumosol"))
+    }
 }
 
 final class MemoryStore: SecureStringStoring, @unchecked Sendable {

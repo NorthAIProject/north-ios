@@ -38,25 +38,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "khepri"
+            "value" : "Rumosol"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "khepri"
+            "value" : "Rumosol"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "khepri"
+            "value" : "Rumosol"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "khepri"
+            "value" : "Rumosol"
           }
         }
       }
