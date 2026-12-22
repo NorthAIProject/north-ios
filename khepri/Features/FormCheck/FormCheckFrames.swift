@@ -32,7 +32,7 @@ nonisolated enum FormCheckFrames {
         case unreadable
 
         var errorDescription: String? {
-            String(localized: "Khepri could not read that clip. Try filming it again.")
+            String(localized: "Rumosol could not read that clip. Try filming it again.")
         }
     }
 

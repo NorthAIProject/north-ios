@@ -36,7 +36,7 @@ struct CoachScreen: View {
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .background(Color(.systemGroupedBackground))
-                // Khepri's mark stands where the title was, as in the thread.
+                // Rumosol's mark stands where the title was, as in the thread.
                 .safeAreaInset(edge: .top, spacing: 0) {
                     CoachHeader(
                         activity: isLoading && conversations.isEmpty ? .catchingUp : .ready,

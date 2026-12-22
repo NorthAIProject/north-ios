@@ -81,7 +81,7 @@ struct LeaderboardScreen: View {
                     Text("Only you so far. Friends appear here once they share this with followers.")
                         .font(.subheadline).foregroundStyle(.secondary)
                     if let inviteURL {
-                        ShareLink(item: inviteURL, message: Text("Join me on Khepri")) {
+                        ShareLink(item: inviteURL, message: Text("Join me on Rumosol")) {
                             Label("Share Your Invite Link", systemImage: "square.and.arrow.up")
                         }
                     }

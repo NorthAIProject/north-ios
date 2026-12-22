@@ -37,7 +37,7 @@ final class FirstWeekReviewStore {
     }
 }
 
-/// The week looked back on, then the rest of Khepri: "What next?".
+/// The week looked back on, then the rest of Rumosol: "What next?".
 struct FirstWeekReviewFlow: View {
     @State private var store = FirstWeekReviewStore()
     @Environment(AppRouter.self) private var router
@@ -89,7 +89,7 @@ struct FirstWeekReviewFlow: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("What next?", comment: "Heading above the links out of the first-week review")
                 .font(.headline)
-            Text("The rest of Khepri is open now. Pick one thing to keep going with.", comment: "First-week review, intro to the next steps")
+            Text("The rest of Rumosol is open now. Pick one thing to keep going with.", comment: "First-week review, intro to the next steps")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             next(String(localized: "Build a habit", comment: "First-week review link to Care"), systemImage: "leaf", to: .section("care"))

@@ -1,7 +1,15 @@
 # Changelog
 
-What each App Store build of Khepri contains. TestFlight beta builds (the
+What each App Store build of Rumosol (Khepri until 1.0.4) contains. TestFlight beta builds (the
 separate `.beta` app) ship every merge to `main` and are not listed here.
+
+## 1.0.4 — Khepri becomes Rumosol
+
+- **New name and look**: the app, its widgets, share extension and Siri
+  phrases say Rumosol, with a new icon, launch mark, emblem and mascot.
+- The 3D emblem on sign-in and the 3D mascot in onboarding are gone; the flat
+  emblem and mascot take their place.
+- Links on rumosol.com open in the app, as well as those on kheprios.com.
 
 ## 1.0.3 — fix for the launch crash on iOS 26
 

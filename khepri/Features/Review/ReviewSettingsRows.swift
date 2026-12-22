@@ -9,11 +9,11 @@ struct ReviewSettingsRows: View {
     var body: some View {
         if let appStoreID, let url = URL(string: "https://apps.apple.com/app/id\(appStoreID)?action=write-review") {
             Link(destination: url) {
-                Label("Rate Khepri on the App Store", systemImage: "star")
+                Label("Rate Rumosol on the App Store", systemImage: "star")
             }
         }
         Toggle(isOn: $prompter.isEnabled) {
-            Label("Ask me to rate Khepri", systemImage: "star.bubble")
+            Label("Ask me to rate Rumosol", systemImage: "star.bubble")
         }
     }
 }

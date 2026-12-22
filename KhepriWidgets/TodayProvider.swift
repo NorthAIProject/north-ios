@@ -10,7 +10,7 @@ struct TodayEntry: TimelineEntry {
     var pendingMood: Int?
 }
 
-/// One provider for every Khepri widget: they all show the same day.
+/// One provider for every Rumosol widget: they all show the same day.
 ///
 /// Refreshes every thirty minutes, and at once whenever the app or a widget
 /// button changes something (`WidgetCenter.reloadAllTimelines`).

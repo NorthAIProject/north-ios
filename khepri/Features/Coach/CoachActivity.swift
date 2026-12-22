@@ -26,7 +26,7 @@ struct CoachActivity: Equatable {
     }
 
     static let ready = CoachActivity(mood: .idle, status: String(localized: "Ready", comment: "Coach status shown under the coach's name"))
-    static let catchingUp = CoachActivity(mood: .working, status: String(localized: "is catching up", comment: "Follows the coach's name: “Khepri is thinking”"))
+    static let catchingUp = CoachActivity(mood: .working, status: String(localized: "is catching up", comment: "Follows the coach's name: “Rumosol is thinking”"))
 
     /// Precedence: loading, a reply being written, an answered question still
     /// running, a reply the app lost track of, a question for the person, a
@@ -46,24 +46,24 @@ struct CoachActivity: Equatable {
         case .loading:
             return .catchingUp
         case .failed:
-            return CoachActivity(mood: .idle, status: String(localized: "hit a snag", comment: "Follows the coach's name: “Khepri is thinking”"))
+            return CoachActivity(mood: .idle, status: String(localized: "hit a snag", comment: "Follows the coach's name: “Rumosol is thinking”"))
         case .replying:
             let status = hasReplyText
-                ? String(localized: "is writing", comment: "Follows the coach's name: “Khepri is thinking”")
-                : String(localized: "is thinking", comment: "Follows the coach's name: “Khepri is thinking”")
+                ? String(localized: "is writing", comment: "Follows the coach's name: “Rumosol is thinking”")
+                : String(localized: "is thinking", comment: "Follows the coach's name: “Rumosol is thinking”")
             return CoachActivity(mood: .working, status: status)
         case .ready:
             break
         }
         // Said yes: the write is running, so stop asking for the OK.
-        if isDeciding { return CoachActivity(mood: .working, status: String(localized: "is on it", comment: "Follows the coach's name: “Khepri is thinking”")) }
+        if isDeciding { return CoachActivity(mood: .working, status: String(localized: "is on it", comment: "Follows the coach's name: “Rumosol is thinking”")) }
         // The connection dropped mid-reply; the server is still writing it.
-        if isStillThinking { return CoachActivity(mood: .working, status: String(localized: "is still thinking", comment: "Follows the coach's name: “Khepri is thinking”")) }
-        if awaitingApproval { return CoachActivity(mood: .idle, status: String(localized: "needs your OK", comment: "Follows the coach's name: “Khepri is thinking”")) }
-        if flash == .done { return CoachActivity(mood: .celebrating, status: String(localized: "is done", comment: "Follows the coach's name: “Khepri is thinking”")) }
-        if isListening { return CoachActivity(mood: .listening, status: String(localized: "is listening", comment: "Follows the coach's name: “Khepri is thinking”")) }
-        if replyFailed { return CoachActivity(mood: .idle, status: String(localized: "hit a snag", comment: "Follows the coach's name: “Khepri is thinking”")) }
-        if ended { return CoachActivity(mood: .idle, status: String(localized: "finished this reflection", comment: "Follows the coach's name: “Khepri is thinking”")) }
+        if isStillThinking { return CoachActivity(mood: .working, status: String(localized: "is still thinking", comment: "Follows the coach's name: “Rumosol is thinking”")) }
+        if awaitingApproval { return CoachActivity(mood: .idle, status: String(localized: "needs your OK", comment: "Follows the coach's name: “Rumosol is thinking”")) }
+        if flash == .done { return CoachActivity(mood: .celebrating, status: String(localized: "is done", comment: "Follows the coach's name: “Rumosol is thinking”")) }
+        if isListening { return CoachActivity(mood: .listening, status: String(localized: "is listening", comment: "Follows the coach's name: “Rumosol is thinking”")) }
+        if replyFailed { return CoachActivity(mood: .idle, status: String(localized: "hit a snag", comment: "Follows the coach's name: “Rumosol is thinking”")) }
+        if ended { return CoachActivity(mood: .idle, status: String(localized: "finished this reflection", comment: "Follows the coach's name: “Rumosol is thinking”")) }
         return .ready
     }
 

@@ -1,7 +1,7 @@
 import NorthKit
 import SwiftUI
 
-/// Khepri's mark floating over Today. A tap opens the Coach tab; a hold opens
+/// Rumosol's mark floating over Today. A tap opens the Coach tab; a hold opens
 /// the quick coach and listens until the finger comes up.
 struct CoachOrb: View {
     let onTap: () -> Void

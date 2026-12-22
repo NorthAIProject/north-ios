@@ -3,7 +3,7 @@ import Foundation
 /// The language the app's own screens are in.
 ///
 /// iOS reads it once, at launch, from the per-app `AppleLanguages` default:
-/// the same value Settings → Khepri → Language writes. Changing it here takes
+/// the same value Settings → Rumosol → Language writes. Changing it here takes
 /// effect the next time the app opens; the coach, reports and reminders follow
 /// the account's locale on the server and switch at once.
 enum AppLanguage {

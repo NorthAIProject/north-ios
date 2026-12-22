@@ -175,21 +175,21 @@ struct HealthSettings: View {
                             .disabled(working)
                     }
                 } footer: {
-                    Text("Workouts, steps, active energy, resting heart rate, HRV and sleep. Your coach sees them beside what you tell it. Workouts you finish in Khepri are saved to Apple Health.")
+                    Text("Workouts, steps, active energy, resting heart rate, HRV and sleep. Your coach sees them beside what you tell it. Workouts you finish in Rumosol are saved to Apple Health.")
                 }
                 if hasNewTypes {
                     Section {
                         Button("Allow New Health Data") { Task { await allowNewTypes() } }
                     } footer: {
-                        Text("Khepri can now also read walking and running distance, flights climbed, mindful minutes, walking heart rate, breathing rate and blood oxygen, to compare each with your usual.")
+                        Text("Rumosol can now also read walking and running distance, flights climbed, mindful minutes, walking heart rate, breathing rate and blood oxygen, to compare each with your usual.")
                     }
                 }
                 Section {
-                    Button("Choose What Khepri Reads") {
+                    Button("Choose What Rumosol Reads") {
                         if let url = URL(string: "x-apple-health://") { openURL(url) }
                     }
                 } footer: {
-                    Text("In the Health app: Sharing → Apps → Khepri.")
+                    Text("In the Health app: Sharing → Apps → Rumosol.")
                 }
             }
             if working { ProgressView() }
@@ -204,7 +204,7 @@ struct HealthSettings: View {
             }
             Button("Stop and Delete Synced Data", role: .destructive) { Task { await disconnect() } }
         } message: {
-            Text("Deleting removes the heart rate, sleep and step readings Khepri received. Workouts stay in your activity history.")
+            Text("Deleting removes the heart rate, sleep and step readings Rumosol received. Workouts stay in your activity history.")
         }
     }
 

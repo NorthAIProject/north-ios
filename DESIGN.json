@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-11-10T19:45:31+00:00",
-  "title": "Design System: Khepri",
+  "title": "Design System: Rumosol",
   "extensions": {
     "colorMeta": {
       "accent": {
@@ -289,7 +289,7 @@
   ],
   "narrative": {
     "northStar": "The Instrument, Not the Show",
-    "overview": "Khepri reads like a well-made training log kept by someone who knows the science: warm paper in the light, deep navy at night, and a single gold that points at what matters. Data and the user's own words lead. Chrome recedes into system materials and semantic colours, so the app feels native first and branded second. The brand speaks in three places only: the coach, the sports and trackers, and the rare highlight.\n\nDensity is moderate and task-shaped. Today is a single scrolling column of cards, each one answering one question. Training, Settings and every editing surface are plain `List` and `Form`, because those are the honest affordances. Motion is `.snappy` and conveys state; nothing loops, nothing celebrates by default. Every animation checks `accessibilityReduceMotion`. At accessibility text sizes, side-by-side layouts stack.\n\nThis system rejects gym-bro energy (neon on black, flames, streak shaming, all-caps motivation), gamified wellness clutter (confetti, decorative badges), generic SaaS dashboards (hero-metric tiles, identical card grids, gradient accents), chatbot-first screens where the data hides behind bubbles, and the default SwiftUI tutorial stack of shadowed white cards.",
+    "overview": "Rumosol reads like a well-made training log kept by someone who knows the science: warm paper in the light, deep navy at night, and a single gold that points at what matters. Data and the user's own words lead. Chrome recedes into system materials and semantic colours, so the app feels native first and branded second. The brand speaks in three places only: the coach, the sports and trackers, and the rare highlight.\n\nDensity is moderate and task-shaped. Today is a single scrolling column of cards, each one answering one question. Training, Settings and every editing surface are plain `List` and `Form`, because those are the honest affordances. Motion is `.snappy` and conveys state; nothing loops, nothing celebrates by default. Every animation checks `accessibilityReduceMotion`. At accessibility text sizes, side-by-side layouts stack.\n\nThis system rejects gym-bro energy (neon on black, flames, streak shaming, all-caps motivation), gamified wellness clutter (confetti, decorative badges), generic SaaS dashboards (hero-metric tiles, identical card grids, gradient accents), chatbot-first screens where the data hides behind bubbles, and the default SwiftUI tutorial stack of shadowed white cards.",
     "keyCharacteristics": [
       "Colour tokens are the web app's, generated from its CSS by `scripts/sync-theme.py`. Edit the CSS, never the catalog.",
       "System chrome, brand content: `List`, `Form`, toolbars and sheets stay stock.",

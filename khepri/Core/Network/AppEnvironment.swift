@@ -23,7 +23,7 @@ public enum AppEnvironment {
         return raw.isEmpty ? nil : raw
     }()
 
-    /// The invite to Khepri's channel on the community Discord. The same in
+    /// The invite to Rumosol's channel on the community Discord. The same in
     /// every build, so it is a constant rather than an `Info.plist` key.
     public static let discordURL = URL(string: "https://discord.gg/FHHhFUk9e")!
 

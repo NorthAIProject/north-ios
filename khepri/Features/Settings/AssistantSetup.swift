@@ -1,6 +1,6 @@
 import Foundation
 
-/// What a person needs to connect an AI assistant to Khepri over MCP: the
+/// What a person needs to connect an AI assistant to Rumosol over MCP: the
 /// connector URL, and the message for an assistant that builds the connector
 /// itself.
 ///
@@ -27,7 +27,7 @@ struct AssistantSetup: Equatable {
     /// assistant is its reader.
     static func message(connectorURL: String) -> String {
         [
-            "Create a custom connector named Khepri. "
+            "Create a custom connector named Rumosol. "
                 + "It is a remote MCP server using streamable HTTP at \(connectorURL).",
             "It needs the header \"Authorization: Bearer <key>\".",
             "Ask me for the key through your secure credential prompt, not in this chat.",

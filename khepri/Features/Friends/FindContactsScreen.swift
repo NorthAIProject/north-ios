@@ -2,7 +2,7 @@ import NorthAPI
 import NorthKit
 import SwiftUI
 
-/// Find friends from contacts: who among your contacts is already on Khepri.
+/// Find friends from contacts: who among your contacts is already on Rumosol.
 /// Their email addresses and phone numbers are hashed on the phone and only
 /// the hashes are sent; nothing about your contacts is kept, here or on the
 /// server.
@@ -34,7 +34,7 @@ struct FindContactsScreen: View {
                 refused
             case .restricted:
                 ContentUnavailableView("Contacts Are Restricted", systemImage: "person.crop.circle.badge.xmark",
-                                       description: Text("This iPhone doesn't allow Khepri to read contacts."))
+                                       description: Text("This iPhone doesn't allow Rumosol to read contacts."))
             case .found(let people) where people.isEmpty:
                 nobody
             case .found(let people):
@@ -78,7 +78,7 @@ struct FindContactsScreen: View {
         ContentUnavailableView {
             Label("Contacts Are Off", systemImage: "person.crop.circle.badge.xmark")
         } description: {
-            Text("Allow Contacts for Khepri in Settings to see who is already here.")
+            Text("Allow Contacts for Rumosol in Settings to see who is already here.")
         } actions: {
             Button("Open Settings") {
                 if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
@@ -88,12 +88,12 @@ struct FindContactsScreen: View {
 
     private var nobody: some View {
         ContentUnavailableView {
-            Label("None of your contacts are on Khepri yet", systemImage: "person.2")
+            Label("None of your contacts are on Rumosol yet", systemImage: "person.2")
         } description: {
-            limited ? Text("Only the contacts you chose for Khepri were checked.") : Text("Send them your invite link.")
+            limited ? Text("Only the contacts you chose for Rumosol were checked.") : Text("Send them your invite link.")
         } actions: {
             if let inviteURL {
-                ShareLink(item: inviteURL, message: Text("Join me on Khepri")) {
+                ShareLink(item: inviteURL, message: Text("Join me on Rumosol")) {
                     Label("Share Your Invite Link", systemImage: "square.and.arrow.up")
                 }
             }
@@ -108,10 +108,10 @@ struct FindContactsScreen: View {
                     MatchRow(match: match) { follow(match) }
                 }
             } header: {
-                Text("On Khepri")
+                Text("On Rumosol")
             } footer: {
                 limited
-                    ? Text("Only the contacts you chose for Khepri were checked, by hashed email and phone number.")
+                    ? Text("Only the contacts you chose for Rumosol were checked, by hashed email and phone number.")
                     : Text("Only hashed email addresses and phone numbers left this iPhone, and nothing was kept.")
             }
         }

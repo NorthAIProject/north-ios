@@ -4,7 +4,7 @@ import Foundation
 /// Keeps a picked clip under what the API takes. The server's limit
 /// (media.MaxVideoBytes) sits under Cloudflare's 100 MB request-body cap on
 /// kheprios.com, so a raw 4K clip from Photos would be refused before it
-/// reached Khepri. A clip over the limit is re-encoded smaller; the form
+/// reached Rumosol. A clip over the limit is re-encoded smaller; the form
 /// check needs the body's lines, not every pixel.
 enum FormCheckVideo {
     /// The API's media.MaxVideoBytes.

@@ -21,7 +21,7 @@ struct RecapShareCard: View {
                     .resizable()
                     .scaledToFit()
                     .frame(width: 22, height: 22)
-                Text(verbatim: "Khepri")
+                Text(verbatim: "Rumosol")
                     .font(.northDisplay(size: 17, relativeTo: .headline))
                     .tracking(1)
                     .foregroundStyle(Self.ivory)

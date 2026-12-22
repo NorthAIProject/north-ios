@@ -758,7 +758,7 @@
 			baseConfigurationReference = C5B1241A3C69C8907F58C460 /* Base.xcconfig */;
 			buildSettings = {
 				API_BASE_URL = "http:/$()/localhost:8090";
-				APP_DISPLAY_NAME = "Khepri Dev";
+				APP_DISPLAY_NAME = "Rumosol Dev";
 				APP_GROUP_ID = "group.$(PRODUCT_BUNDLE_IDENTIFIER)";
 				APS_ENVIRONMENT = development;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -776,11 +776,11 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "$(APP_DISPLAY_NAME)";
 				INFOPLIST_KEY_GIDClientID = "$(GOOGLE_IOS_CLIENT_ID)";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				INFOPLIST_KEY_NSCameraUsageDescription = "Khepri uses the camera only when you photograph a workout or meal plan to import.";
-				INFOPLIST_KEY_NSContactsUsageDescription = "Khepri turns your contacts' email addresses into hashes on this iPhone and sends only those, to show which of your contacts are already on Khepri. Nothing about your contacts is kept.";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "Khepri reads your workouts, activity, heart rate, breathing, blood oxygen, mindful minutes, sleep and weight so your coach can see how training and recovery are going.";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Khepri saves workouts you finish in the app to Apple Health.";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Khepri listens only while the microphone button is on, to turn what you say into text.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Rumosol uses the camera only when you photograph a workout or meal plan to import.";
+				INFOPLIST_KEY_NSContactsUsageDescription = "Rumosol turns your contacts' email addresses into hashes on this iPhone and sends only those, to show which of your contacts are already on Rumosol. Nothing about your contacts is kept.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Rumosol reads your workouts, activity, heart rate, breathing, blood oxygen, mindful minutes, sleep and weight so your coach can see how training and recovery are going.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Rumosol saves workouts you finish in the app to Apple Health.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Rumosol listens only while the microphone button is on, to turn what you say into text.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Your words are turned into text on this iPhone so you can speak to your coach instead of typing.";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
@@ -796,7 +796,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
 				KHEPRI_KEYCHAIN_GROUP = "$(AppIdentifierPrefix)com.fernandocorreia.khepri.shared";
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
-				MARKETING_VERSION = 1.0.3;
+				MARKETING_VERSION = 1.0.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.fernandocorreia.khepri;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -818,7 +818,7 @@
 			baseConfigurationReference = C5B1241A3C69C8907F58C460 /* Base.xcconfig */;
 			buildSettings = {
 				API_BASE_URL = "https:/$()/kheprios.com";
-				APP_DISPLAY_NAME = Khepri;
+				APP_DISPLAY_NAME = Rumosol;
 				APP_GROUP_ID = "group.$(PRODUCT_BUNDLE_IDENTIFIER)";
 				APS_ENVIRONMENT = production;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -836,11 +836,11 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "$(APP_DISPLAY_NAME)";
 				INFOPLIST_KEY_GIDClientID = "$(GOOGLE_IOS_CLIENT_ID)";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				INFOPLIST_KEY_NSCameraUsageDescription = "Khepri uses the camera only when you photograph a workout or meal plan to import.";
-				INFOPLIST_KEY_NSContactsUsageDescription = "Khepri turns your contacts' email addresses into hashes on this iPhone and sends only those, to show which of your contacts are already on Khepri. Nothing about your contacts is kept.";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "Khepri reads your workouts, activity, heart rate, breathing, blood oxygen, mindful minutes, sleep and weight so your coach can see how training and recovery are going.";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Khepri saves workouts you finish in the app to Apple Health.";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Khepri listens only while the microphone button is on, to turn what you say into text.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Rumosol uses the camera only when you photograph a workout or meal plan to import.";
+				INFOPLIST_KEY_NSContactsUsageDescription = "Rumosol turns your contacts' email addresses into hashes on this iPhone and sends only those, to show which of your contacts are already on Rumosol. Nothing about your contacts is kept.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Rumosol reads your workouts, activity, heart rate, breathing, blood oxygen, mindful minutes, sleep and weight so your coach can see how training and recovery are going.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Rumosol saves workouts you finish in the app to Apple Health.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Rumosol listens only while the microphone button is on, to turn what you say into text.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Your words are turned into text on this iPhone so you can speak to your coach instead of typing.";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
@@ -856,7 +856,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
 				KHEPRI_KEYCHAIN_GROUP = "$(AppIdentifierPrefix)com.fernandocorreia.khepri.shared";
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
-				MARKETING_VERSION = 1.0.3;
+				MARKETING_VERSION = 1.0.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.fernandocorreia.khepri;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -882,7 +882,7 @@
 				DEVELOPMENT_TEAM = 84X9WYBF36;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
-				MARKETING_VERSION = 1.0.3;
+				MARKETING_VERSION = 1.0.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.fernandocorreia.khepriTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -906,7 +906,7 @@
 				DEVELOPMENT_TEAM = 84X9WYBF36;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
-				MARKETING_VERSION = 1.0.3;
+				MARKETING_VERSION = 1.0.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.fernandocorreia.khepriTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -929,7 +929,7 @@
 				DEVELOPMENT_TEAM = 84X9WYBF36;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
-				MARKETING_VERSION = 1.0.3;
+				MARKETING_VERSION = 1.0.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.fernandocorreia.khepriUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -952,7 +952,7 @@
 				DEVELOPMENT_TEAM = 84X9WYBF36;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
-				MARKETING_VERSION = 1.0.3;
+				MARKETING_VERSION = 1.0.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.fernandocorreia.khepriUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -982,7 +982,7 @@
 			baseConfigurationReference = C5B1241A3C69C8907F58C460 /* Base.xcconfig */;
 			buildSettings = {
 				API_BASE_URL = "https:/$()/kheprios.com";
-				APP_DISPLAY_NAME = "Khepri Beta";
+				APP_DISPLAY_NAME = "Rumosol Beta";
 				APP_GROUP_ID = "group.$(PRODUCT_BUNDLE_IDENTIFIER)";
 				APS_ENVIRONMENT = production;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -1001,11 +1001,11 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "$(APP_DISPLAY_NAME)";
 				INFOPLIST_KEY_GIDClientID = "$(GOOGLE_IOS_CLIENT_ID)";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				INFOPLIST_KEY_NSCameraUsageDescription = "Khepri uses the camera only when you photograph a workout or meal plan to import.";
-				INFOPLIST_KEY_NSContactsUsageDescription = "Khepri turns your contacts' email addresses into hashes on this iPhone and sends only those, to show which of your contacts are already on Khepri. Nothing about your contacts is kept.";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "Khepri reads your workouts, activity, heart rate, breathing, blood oxygen, mindful minutes, sleep and weight so your coach can see how training and recovery are going.";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Khepri saves workouts you finish in the app to Apple Health.";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Khepri listens only while the microphone button is on, to turn what you say into text.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Rumosol uses the camera only when you photograph a workout or meal plan to import.";
+				INFOPLIST_KEY_NSContactsUsageDescription = "Rumosol turns your contacts' email addresses into hashes on this iPhone and sends only those, to show which of your contacts are already on Rumosol. Nothing about your contacts is kept.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Rumosol reads your workouts, activity, heart rate, breathing, blood oxygen, mindful minutes, sleep and weight so your coach can see how training and recovery are going.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Rumosol saves workouts you finish in the app to Apple Health.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Rumosol listens only while the microphone button is on, to turn what you say into text.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Your words are turned into text on this iPhone so you can speak to your coach instead of typing.";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
@@ -1021,7 +1021,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
 				KHEPRI_KEYCHAIN_GROUP = "$(AppIdentifierPrefix)com.fernandocorreia.khepri.beta.shared";
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
-				MARKETING_VERSION = 1.0.3;
+				MARKETING_VERSION = 1.0.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.fernandocorreia.khepri.beta;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "match AppStore com.fernandocorreia.khepri.beta";
@@ -1051,7 +1051,7 @@
 				DEVELOPMENT_TEAM = 84X9WYBF36;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = KhepriShare/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Khepri;
+				INFOPLIST_KEY_CFBundleDisplayName = Rumosol;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
 				KHEPRI_KEYCHAIN_GROUP = "$(AppIdentifierPrefix)com.fernandocorreia.khepri.shared";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1059,7 +1059,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.3;
+				MARKETING_VERSION = 1.0.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.fernandocorreia.khepri.share;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -1084,7 +1084,7 @@
 				DEVELOPMENT_TEAM = 84X9WYBF36;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = KhepriShare/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Khepri;
+				INFOPLIST_KEY_CFBundleDisplayName = Rumosol;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
 				KHEPRI_KEYCHAIN_GROUP = "$(AppIdentifierPrefix)com.fernandocorreia.khepri.beta.shared";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1092,7 +1092,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.3;
+				MARKETING_VERSION = 1.0.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.fernandocorreia.khepri.beta.shareext;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "match AppStore com.fernandocorreia.khepri.beta.shareext";
@@ -1180,7 +1180,7 @@
 				DEVELOPMENT_TEAM = 84X9WYBF36;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
-				MARKETING_VERSION = 1.0.3;
+				MARKETING_VERSION = 1.0.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.fernandocorreia.khepriUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -1206,7 +1206,7 @@
 				DEVELOPMENT_TEAM = 84X9WYBF36;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = KhepriWidgets/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Khepri;
+				INFOPLIST_KEY_CFBundleDisplayName = Rumosol;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
 				KHEPRI_KEYCHAIN_GROUP = "$(AppIdentifierPrefix)com.fernandocorreia.khepri.shared";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1214,7 +1214,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.3;
+				MARKETING_VERSION = 1.0.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.fernandocorreia.khepri.widgets;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -1238,7 +1238,7 @@
 				DEVELOPMENT_TEAM = 84X9WYBF36;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = KhepriWidgets/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Khepri;
+				INFOPLIST_KEY_CFBundleDisplayName = Rumosol;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
 				KHEPRI_KEYCHAIN_GROUP = "$(AppIdentifierPrefix)com.fernandocorreia.khepri.shared";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1246,7 +1246,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.3;
+				MARKETING_VERSION = 1.0.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.fernandocorreia.khepri.widgets;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -1279,7 +1279,7 @@
 				DEVELOPMENT_TEAM = 84X9WYBF36;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = KhepriShare/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Khepri;
+				INFOPLIST_KEY_CFBundleDisplayName = Rumosol;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
 				KHEPRI_KEYCHAIN_GROUP = "$(AppIdentifierPrefix)com.fernandocorreia.khepri.shared";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1287,7 +1287,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.3;
+				MARKETING_VERSION = 1.0.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.fernandocorreia.khepri.share;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -1308,7 +1308,7 @@
 				DEVELOPMENT_TEAM = 84X9WYBF36;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
-				MARKETING_VERSION = 1.0.3;
+				MARKETING_VERSION = 1.0.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.fernandocorreia.khepriTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -1336,7 +1336,7 @@
 				DEVELOPMENT_TEAM = 84X9WYBF36;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = KhepriWidgets/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Khepri;
+				INFOPLIST_KEY_CFBundleDisplayName = Rumosol;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
 				KHEPRI_KEYCHAIN_GROUP = "$(AppIdentifierPrefix)com.fernandocorreia.khepri.beta.shared";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1344,7 +1344,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.3;
+				MARKETING_VERSION = 1.0.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.fernandocorreia.khepri.beta.widgets;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "match AppStore com.fernandocorreia.khepri.beta.widgets";

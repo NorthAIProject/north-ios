@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
-  Khepri's privacy manifest.
+  Rumosol's privacy manifest.
 
   Nothing is used for tracking and there are no tracking domains: the app talks
-  only to Khepri's own server, and none of this data is shared with advertisers
+  only to Rumosol's own server, and none of this data is shared with advertisers
   or data brokers.
 
   Every collected type is linked to the account, because it is stored against

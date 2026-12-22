@@ -123,7 +123,7 @@ struct ConversationView: View {
                     .background(.bar)
             }
         }
-        // Khepri's mark in place of the navigation bar: its ring and status
+        // Rumosol's mark in place of the navigation bar: its ring and status
         // say whether the coach is thinking, writing or listening.
         .safeAreaInset(edge: .top, spacing: 0) {
             CoachHeader(

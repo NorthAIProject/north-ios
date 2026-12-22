@@ -82,7 +82,7 @@ struct DictationButton: View {
             // No way out but forward: App Review (5.1.1(iv)) rejects an
             // explanation that lets the person put off the iOS prompt.
         } message: {
-            Text("Khepri needs the microphone to hear you. Your words are turned into text on this iPhone. Hold the coach button and let go to send, or tap the microphone to check them first.")
+            Text("Rumosol needs the microphone to hear you. Your words are turned into text on this iPhone. Hold the coach button and let go to send, or tap the microphone to check them first.")
         }
         .alert("Dictation is off", isPresented: $refused) {
             Button("Open Settings") {
@@ -90,7 +90,7 @@ struct DictationButton: View {
             }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("Allow the microphone and speech recognition for Khepri in Settings to dictate.")
+            Text("Allow the microphone and speech recognition for Rumosol in Settings to dictate.")
         }
         .alert("Could not listen", isPresented: Binding(
             get: { if case .failed = controller.phase { true } else { false } },

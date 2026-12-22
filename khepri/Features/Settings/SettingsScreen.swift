@@ -113,7 +113,7 @@ struct SettingsScreen: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
             }
-            .confirmationDialog("Sign out of Khepri?", isPresented: $confirmingSignOut, titleVisibility: .visible) {
+            .confirmationDialog("Sign out of Rumosol?", isPresented: $confirmingSignOut, titleVisibility: .visible) {
                 Button("Sign Out", role: .destructive) { Task { await app.signOut() } }
             }
             .sheet(isPresented: $deleting) {
@@ -252,7 +252,7 @@ private struct LanguageSettings: View {
                     .labelsHidden()
                 } footer: {
                     if AppLanguage.needsRelaunch(for: value.locale), !profile.hasChanges {
-                        Text("Khepri switches to this language the next time you open it. The coach, reports and reminders already use it.")
+                        Text("Rumosol switches to this language the next time you open it. The coach, reports and reminders already use it.")
                     } else {
                         Text("The coach, reports and reminders switch at once. The app switches the next time you open it.")
                     }

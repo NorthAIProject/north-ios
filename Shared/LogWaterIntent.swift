@@ -6,7 +6,7 @@ import WidgetKit
 /// Shortcuts and Siri can run it too.
 struct LogWaterIntent: AppIntent {
     static let title: LocalizedStringResource = "Log Water"
-    static let description = IntentDescription("Adds water to today's total in Khepri.")
+    static let description = IntentDescription("Adds water to today's total in Rumosol.")
 
     @Parameter(title: "Amount (ml)", default: 250, inclusiveRange: (50, 2000))
     var amountML: Int

@@ -243,24 +243,24 @@
         }
       }
     },
-    "4. Sign in to Khepri and approve. No key needed." : {
+    "4. Sign in to Rumosol and approve. No key needed." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "4. Inicia sesión en Khepri y aprueba. No hace falta clave."
+            "value" : "4. Inicia sesión en Rumosol y aprueba. No hace falta clave."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "4. Faça login no Khepri e aprove. Não precisa de chave."
+            "value" : "4. Faça login no Rumosol e aprove. Não precisa de chave."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "4. Inicia sessão no Khepri e aprova. Não precisas de chave."
+            "value" : "4. Inicia sessão no Rumosol e aprova. Não precisas de chave."
           }
         }
       }
@@ -6042,24 +6042,24 @@
         }
       }
     },
-    "A calendar you run behind an MCP server. Khepri reads it; it never writes to it." : {
+    "A calendar you run behind an MCP server. Rumosol reads it; it never writes to it." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un calendario que gestionas tras un servidor MCP. Khepri lo lee; nunca escribe en él."
+            "value" : "Un calendario que gestionas tras un servidor MCP. Rumosol lo lee; nunca escribe en él."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Um calendário que você roda por trás de um servidor MCP. O Khepri lê; nunca escreve nele."
+            "value" : "Um calendário que você roda por trás de um servidor MCP. O Rumosol lê; nunca escreve nele."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Um calendário que geres atrás de um servidor MCP. O Khepri lê-o; nunca escreve nele."
+            "value" : "Um calendário que geres atrás de um servidor MCP. O Rumosol lê-o; nunca escreve nele."
           }
         }
       }
@@ -7509,24 +7509,24 @@
         }
       }
     },
-    "Adds water to today's total in Khepri." : {
+    "Adds water to today's total in Rumosol." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Añade agua al total de hoy en Khepri."
+            "value" : "Añade agua al total de hoy en Rumosol."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adiciona água ao total de hoje no Khepri."
+            "value" : "Adiciona água ao total de hoje no Rumosol."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adiciona água ao total de hoje no Khepri."
+            "value" : "Adiciona água ao total de hoje no Rumosol."
           }
         }
       }
@@ -7994,24 +7994,24 @@
         }
       }
     },
-    "Allow Contacts for Khepri in Settings to see who is already here." : {
+    "Allow Contacts for Rumosol in Settings to see who is already here." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permite el acceso a Contactos para Khepri en Ajustes para ver quién ya está aquí."
+            "value" : "Permite el acceso a Contactos para Rumosol en Ajustes para ver quién ya está aquí."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permita o acesso aos Contatos para o Khepri nos Ajustes para ver quem já está aqui."
+            "value" : "Permita o acesso aos Contatos para o Rumosol nos Ajustes para ver quem já está aqui."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permite o acesso aos Contactos para o Khepri nas Definições para veres quem já está cá."
+            "value" : "Permite o acesso aos Contactos para o Rumosol nas Definições para veres quem já está cá."
           }
         }
       }
@@ -8038,24 +8038,24 @@
         }
       }
     },
-    "Allow the microphone and speech recognition for Khepri in Settings to dictate." : {
+    "Allow the microphone and speech recognition for Rumosol in Settings to dictate." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permite el micrófono y el reconocimiento de voz para Khepri en Ajustes para dictar."
+            "value" : "Permite el micrófono y el reconocimiento de voz para Rumosol en Ajustes para dictar."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permita o microfone e o reconhecimento de fala para o Khepri nos Ajustes para ditar."
+            "value" : "Permita o microfone e o reconhecimento de fala para o Rumosol nos Ajustes para ditar."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permite o microfone e o reconhecimento de fala para o Khepri nas Definições para ditar."
+            "value" : "Permite o microfone e o reconhecimento de fala para o Rumosol nas Definições para ditar."
           }
         }
       }
@@ -9030,24 +9030,24 @@
         }
       }
     },
-    "Ask me to rate Khepri" : {
+    "Ask me to rate Rumosol" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pedirme que valore Khepri"
+            "value" : "Pedirme que valore Rumosol"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pedir para eu avaliar o Khepri"
+            "value" : "Pedir para eu avaliar o Rumosol"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pedir-me para avaliar o Khepri"
+            "value" : "Pedir-me para avaliar o Rumosol"
           }
         }
       }
@@ -12231,24 +12231,24 @@
         }
       }
     },
-    "Choose What Khepri Reads" : {
+    "Choose What Rumosol Reads" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elige qué lee Khepri"
+            "value" : "Elige qué lee Rumosol"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escolha o que o Khepri lê"
+            "value" : "Escolha o que o Rumosol lê"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escolhe o que o Khepri lê"
+            "value" : "Escolhe o que o Rumosol lê"
           }
         }
       }
@@ -14683,24 +14683,24 @@
         }
       }
     },
-    "Deleting removes the heart rate, sleep and step readings Khepri received. Workouts stay in your activity history." : {
+    "Deleting removes the heart rate, sleep and step readings Rumosol received. Workouts stay in your activity history." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Al eliminar se borran los datos de frecuencia cardíaca, sueño y pasos que recibió Khepri. Los entrenos se mantienen en tu historial de actividad."
+            "value" : "Al eliminar se borran los datos de frecuencia cardíaca, sueño y pasos que recibió Rumosol. Los entrenos se mantienen en tu historial de actividad."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ao excluir, as leituras de frequência cardíaca, sono e passos recebidas pelo Khepri são apagadas. Os treinos continuam no seu histórico de atividades."
+            "value" : "Ao excluir, as leituras de frequência cardíaca, sono e passos recebidas pelo Rumosol são apagadas. Os treinos continuam no seu histórico de atividades."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ao eliminar, são apagadas as leituras de frequência cardíaca, sono e passos recebidas pelo Khepri. Os treinos ficam no teu histórico de atividade."
+            "value" : "Ao eliminar, são apagadas as leituras de frequência cardíaca, sono e passos recebidas pelo Rumosol. Os treinos ficam no teu histórico de atividade."
           }
         }
       }
@@ -16006,24 +16006,24 @@
         }
       }
     },
-    "Earned by %@ of Khepri members" : {
+    "Earned by %@ of Rumosol members" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conseguido por el %@ de los miembros de Khepri"
+            "value" : "Conseguido por el %@ de los miembros de Rumosol"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conquistado por %@ dos membros do Khepri"
+            "value" : "Conquistado por %@ dos membros do Rumosol"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conquistado por %@ dos membros do Khepri"
+            "value" : "Conquistado por %@ dos membros do Rumosol"
           }
         }
       }
@@ -18099,7 +18099,7 @@
       }
     },
     "finished this reflection" : {
-      "comment" : "Follows the coach's name: “Khepri is thinking”",
+      "comment" : "Follows the coach's name: “Rumosol is thinking”",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -20198,7 +20198,7 @@
       }
     },
     "hit a snag" : {
-      "comment" : "Follows the coach's name: “Khepri is thinking”",
+      "comment" : "Follows the coach's name: “Rumosol is thinking”",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -20866,24 +20866,24 @@
         }
       }
     },
-    "If this provider refuses or runs out of credit, Khepri's providers answer instead, so the coach never goes silent." : {
+    "If this provider refuses or runs out of credit, Rumosol's providers answer instead, so the coach never goes silent." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Si este proveedor se niega o se queda sin crédito, responden los proveedores de Khepri, para que el entrenador nunca se quede callado."
+            "value" : "Si este proveedor se niega o se queda sin crédito, responden los proveedores de Rumosol, para que el entrenador nunca se quede callado."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se este provedor recusar ou ficar sem crédito, os provedores do Khepri respondem no lugar, para que o treinador nunca fique em silêncio."
+            "value" : "Se este provedor recusar ou ficar sem crédito, os provedores do Rumosol respondem no lugar, para que o treinador nunca fique em silêncio."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se este fornecedor recusar ou ficar sem crédito, respondem os fornecedores do Khepri, para que o treinador nunca fique em silêncio."
+            "value" : "Se este fornecedor recusar ou ficar sem crédito, respondem os fornecedores do Rumosol, para que o treinador nunca fique em silêncio."
           }
         }
       }
@@ -21130,24 +21130,24 @@
         }
       }
     },
-    "In the Health app: Sharing → Apps → Khepri." : {
+    "In the Health app: Sharing → Apps → Rumosol." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En la app Salud: Compartir → Apps → Khepri."
+            "value" : "En la app Salud: Compartir → Apps → Rumosol."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No app Saúde: Compartilhamento → Apps → Khepri."
+            "value" : "No app Saúde: Compartilhamento → Apps → Rumosol."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Na app Saúde: Partilha → Apps → Khepri."
+            "value" : "Na app Saúde: Partilha → Apps → Rumosol."
           }
         }
       }
@@ -21461,7 +21461,7 @@
       }
     },
     "is catching up" : {
-      "comment" : "Follows the coach's name: “Khepri is thinking”",
+      "comment" : "Follows the coach's name: “Rumosol is thinking”",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -21484,7 +21484,7 @@
       }
     },
     "is done" : {
-      "comment" : "Follows the coach's name: “Khepri is thinking”",
+      "comment" : "Follows the coach's name: “Rumosol is thinking”",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -21507,7 +21507,7 @@
       }
     },
     "is listening" : {
-      "comment" : "Follows the coach's name: “Khepri is thinking”",
+      "comment" : "Follows the coach's name: “Rumosol is thinking”",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -21530,7 +21530,7 @@
       }
     },
     "is on it" : {
-      "comment" : "Follows the coach's name: “Khepri is thinking”",
+      "comment" : "Follows the coach's name: “Rumosol is thinking”",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -21553,7 +21553,7 @@
       }
     },
     "is still thinking" : {
-      "comment" : "Follows the coach's name: “Khepri is thinking”",
+      "comment" : "Follows the coach's name: “Rumosol is thinking”",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -21576,7 +21576,7 @@
       }
     },
     "is thinking" : {
-      "comment" : "Follows the coach's name: “Khepri is thinking”",
+      "comment" : "Follows the coach's name: “Rumosol is thinking”",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -21599,7 +21599,7 @@
       }
     },
     "is writing" : {
-      "comment" : "Follows the coach's name: “Khepri is thinking”",
+      "comment" : "Follows the coach's name: “Rumosol is thinking”",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -21753,24 +21753,24 @@
         }
       }
     },
-    "Join %@ on Khepri" : {
+    "Join %@ on Rumosol" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Únete a %@ en Khepri"
+            "value" : "Únete a %@ en Rumosol"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Junte-se a %@ no Khepri"
+            "value" : "Junte-se a %@ no Rumosol"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Junta-te a %@ no Khepri"
+            "value" : "Junta-te a %@ no Rumosol"
           }
         }
       }
@@ -21798,24 +21798,24 @@
         }
       }
     },
-    "Join me on Khepri" : {
+    "Join me on Rumosol" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Únete a mí en Khepri"
+            "value" : "Únete a mí en Rumosol"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Junte-se a mim no Khepri"
+            "value" : "Junte-se a mim no Rumosol"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Junta-te a mim no Khepri"
+            "value" : "Junta-te a mim no Rumosol"
           }
         }
       }
@@ -22129,134 +22129,134 @@
         }
       }
     },
-    "Khepri can now also read walking and running distance, flights climbed, mindful minutes, walking heart rate, breathing rate and blood oxygen, to compare each with your usual." : {
+    "Rumosol can now also read walking and running distance, flights climbed, mindful minutes, walking heart rate, breathing rate and blood oxygen, to compare each with your usual." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khepri ahora también puede leer la distancia caminando y corriendo, los pisos subidos, los minutos de atención plena, la frecuencia cardíaca al caminar, la frecuencia respiratoria y el oxígeno en sangre, para comparar cada uno con tus valores habituales."
+            "value" : "Rumosol ahora también puede leer la distancia caminando y corriendo, los pisos subidos, los minutos de atención plena, la frecuencia cardíaca al caminar, la frecuencia respiratoria y el oxígeno en sangre, para comparar cada uno con tus valores habituales."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Khepri agora também pode ler a distância de caminhada e corrida, os lances de escada subidos, os minutos de atenção plena, a frequência cardíaca ao caminhar, a frequência respiratória e o oxigênio no sangue, para comparar cada um com seus valores habituais."
+            "value" : "O Rumosol agora também pode ler a distância de caminhada e corrida, os lances de escada subidos, os minutos de atenção plena, a frequência cardíaca ao caminhar, a frequência respiratória e o oxigênio no sangue, para comparar cada um com seus valores habituais."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Khepri agora também pode ler a distância a andar e a correr, os lanços de escadas subidos, os minutos de atenção plena, a frequência cardíaca a caminhar, a frequência respiratória e o oxigénio no sangue, para comparar cada um com os teus valores habituais."
+            "value" : "O Rumosol agora também pode ler a distância a andar e a correr, os lanços de escadas subidos, os minutos de atenção plena, a frequência cardíaca a caminhar, a frequência respiratória e o oxigénio no sangue, para comparar cada um com os teus valores habituais."
           }
         }
       }
     },
-    "Khepri could not read that clip. Try filming it again." : {
+    "Rumosol could not read that clip. Try filming it again." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khepri no pudo leer ese clip. Prueba a grabarlo de nuevo."
+            "value" : "Rumosol no pudo leer ese clip. Prueba a grabarlo de nuevo."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Khepri não conseguiu ler esse clipe. Tente filmar de novo."
+            "value" : "O Rumosol não conseguiu ler esse clipe. Tente filmar de novo."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Khepri não conseguiu ler esse clip. Tenta filmá-lo outra vez."
+            "value" : "O Rumosol não conseguiu ler esse clip. Tenta filmá-lo outra vez."
           }
         }
       }
     },
-    "Khepri looked at %lld stills from your clip. It judges positions, not speed." : {
+    "Rumosol looked at %lld stills from your clip. It judges positions, not speed." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khepri miró %lld fotogramas de tu clip. Valora posiciones, no velocidad."
+            "value" : "Rumosol miró %lld fotogramas de tu clip. Valora posiciones, no velocidad."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Khepri olhou para %lld quadros do seu clipe. Ele avalia posições, não velocidade."
+            "value" : "O Rumosol olhou para %lld quadros do seu clipe. Ele avalia posições, não velocidade."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Khepri olhou para %lld fotogramas do teu clip. Avalia posições, não velocidade."
+            "value" : "O Rumosol olhou para %lld fotogramas do teu clip. Avalia posições, não velocidade."
           }
         }
       }
     },
-    "Khepri needs the microphone to hear you. Your words are turned into text on this iPhone. Hold the coach button and let go to send, or tap the microphone to check them first." : {
+    "Rumosol needs the microphone to hear you. Your words are turned into text on this iPhone. Hold the coach button and let go to send, or tap the microphone to check them first." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khepri necesita el micrófono para oírte. Tus palabras se convierten en texto en este iPhone. Mantén pulsado el botón del entrenador y suelta para enviar, o toca el micrófono para revisarlas antes."
+            "value" : "Rumosol necesita el micrófono para oírte. Tus palabras se convierten en texto en este iPhone. Mantén pulsado el botón del entrenador y suelta para enviar, o toca el micrófono para revisarlas antes."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Khepri precisa do microfone para ouvir você. Suas palavras são convertidas em texto neste iPhone. Segure o botão do treinador e solte para enviar, ou toque no microfone para revisar antes."
+            "value" : "O Rumosol precisa do microfone para ouvir você. Suas palavras são convertidas em texto neste iPhone. Segure o botão do treinador e solte para enviar, ou toque no microfone para revisar antes."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Khepri precisa do microfone para te ouvir. As tuas palavras são convertidas em texto neste iPhone. Mantém premido o botão do treinador e larga para enviar, ou toca no microfone para as reveres antes."
+            "value" : "O Rumosol precisa do microfone para te ouvir. As tuas palavras são convertidas em texto neste iPhone. Mantém premido o botão do treinador e larga para enviar, ou toca no microfone para as reveres antes."
           }
         }
       }
     },
-    "Khepri switches to this language the next time you open it. The coach, reports and reminders already use it." : {
+    "Rumosol switches to this language the next time you open it. The coach, reports and reminders already use it." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khepri cambiará a este idioma la próxima vez que lo abras. El entrenador, los informes y los recordatorios ya lo usan."
+            "value" : "Rumosol cambiará a este idioma la próxima vez que lo abras. El entrenador, los informes y los recordatorios ya lo usan."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Khepri muda para este idioma na próxima vez que você abri-lo. O treinador, os relatórios e os lembretes já o usam."
+            "value" : "O Rumosol muda para este idioma na próxima vez que você abri-lo. O treinador, os relatórios e os lembretes já o usam."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Khepri muda para este idioma da próxima vez que o abrires. O treinador, os relatórios e os lembretes já o usam."
+            "value" : "O Rumosol muda para este idioma da próxima vez que o abrires. O treinador, os relatórios e os lembretes já o usam."
           }
         }
       }
     },
-    "Khepri's coach, reports, meal and training plans are written by AI models run by other companies. To answer you, Khepri sends them your data." : {
+    "Rumosol's coach, reports, meal and training plans are written by AI models run by other companies. To answer you, Rumosol sends them your data." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El coach, los informes y los planes de comidas y entrenamiento de Khepri los escriben modelos de IA de otras empresas. Para responderte, Khepri les envía tus datos."
+            "value" : "El coach, los informes y los planes de comidas y entrenamiento de Rumosol los escriben modelos de IA de otras empresas. Para responderte, Rumosol les envía tus datos."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O coach, os relatórios e os planos de refeições e de treino do Khepri são escritos por modelos de IA de outras empresas. Para responder a você, o Khepri envia seus dados a elas."
+            "value" : "O coach, os relatórios e os planos de refeições e de treino do Rumosol são escritos por modelos de IA de outras empresas. Para responder a você, o Rumosol envia seus dados a elas."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O coach, os relatórios e os planos de refeições e de treino do Khepri são escritos por modelos de IA de outras empresas. Para te responder, o Khepri envia-lhes os teus dados."
+            "value" : "O coach, os relatórios e os planos de refeições e de treino do Rumosol são escritos por modelos de IA de outras empresas. Para te responder, o Rumosol envia-lhes os teus dados."
           }
         }
       }
@@ -25982,46 +25982,46 @@
         }
       }
     },
-    "My last 7 days on Khepri — %@" : {
+    "My last 7 days on Rumosol — %@" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mis últimos 7 días en Khepri — %@"
+            "value" : "Mis últimos 7 días en Rumosol — %@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meus últimos 7 dias no Khepri — %@"
+            "value" : "Meus últimos 7 dias no Rumosol — %@"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Os meus últimos 7 dias no Khepri — %@"
+            "value" : "Os meus últimos 7 dias no Rumosol — %@"
           }
         }
       }
     },
-    "My last 30 days on Khepri — %@" : {
+    "My last 30 days on Rumosol — %@" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mis últimos 30 días en Khepri — %@"
+            "value" : "Mis últimos 30 días en Rumosol — %@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meus últimos 30 dias no Khepri — %@"
+            "value" : "Meus últimos 30 dias no Rumosol — %@"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Os meus últimos 30 dias no Khepri — %@"
+            "value" : "Os meus últimos 30 dias no Rumosol — %@"
           }
         }
       }
@@ -26225,7 +26225,7 @@
       }
     },
     "needs your OK" : {
-      "comment" : "Follows the coach's name: “Khepri is thinking”",
+      "comment" : "Follows the coach's name: “Rumosol is thinking”",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -27883,46 +27883,46 @@
         }
       }
     },
-    "None of your contacts are on Khepri yet" : {
+    "None of your contacts are on Rumosol yet" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ninguno de tus contactos está en Khepri todavía"
+            "value" : "Ninguno de tus contactos está en Rumosol todavía"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nenhum dos seus contatos está no Khepri ainda"
+            "value" : "Nenhum dos seus contatos está no Rumosol ainda"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ainda nenhum dos teus contactos está no Khepri"
+            "value" : "Ainda nenhum dos teus contactos está no Rumosol"
           }
         }
       }
     },
-    "None of your Facebook friends have connected Khepri yet." : {
+    "None of your Facebook friends have connected Rumosol yet." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ninguno de tus amigos de Facebook ha conectado Khepri todavía."
+            "value" : "Ninguno de tus amigos de Facebook ha conectado Rumosol todavía."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nenhum dos seus amigos do Facebook conectou o Khepri ainda."
+            "value" : "Nenhum dos seus amigos do Facebook conectou o Rumosol ainda."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ainda nenhum dos teus amigos do Facebook ligou o Khepri."
+            "value" : "Ainda nenhum dos teus amigos do Facebook ligou o Rumosol."
           }
         }
       }
@@ -28568,24 +28568,24 @@
         }
       }
     },
-    "Nothing from Apple Health yet. Allow Khepri to read steps, workouts and VO2 max to fill this in." : {
+    "Nothing from Apple Health yet. Allow Rumosol to read steps, workouts and VO2 max to fill this in." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aún no hay nada de Apple Health. Permite que Khepri lea pasos, entrenamientos y VO2 máx. para completar esto."
+            "value" : "Aún no hay nada de Apple Health. Permite que Rumosol lea pasos, entrenamientos y VO2 máx. para completar esto."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nada do Apple Health ainda. Permita que o Khepri leia passos, treinos e VO2 máx. para preencher isto."
+            "value" : "Nada do Apple Health ainda. Permita que o Rumosol leia passos, treinos e VO2 máx. para preencher isto."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ainda nada do Apple Health. Permite que o Khepri leia passos, treinos e VO2 máx. para preencher isto."
+            "value" : "Ainda nada do Apple Health. Permite que o Rumosol leia passos, treinos e VO2 máx. para preencher isto."
           }
         }
       }
@@ -29670,24 +29670,24 @@
         }
       }
     },
-    "On Khepri" : {
+    "On Rumosol" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En Khepri"
+            "value" : "En Rumosol"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No Khepri"
+            "value" : "No Rumosol"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No Khepri"
+            "value" : "No Rumosol"
           }
         }
       }
@@ -29890,46 +29890,46 @@
         }
       }
     },
-    "Only the contacts you chose for Khepri were checked, by hashed email and phone number." : {
+    "Only the contacts you chose for Rumosol were checked, by hashed email and phone number." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Solo se comprobaron los contactos que elegiste para Khepri, mediante correo electrónico y número de teléfono con hash."
+            "value" : "Solo se comprobaron los contactos que elegiste para Rumosol, mediante correo electrónico y número de teléfono con hash."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Só foram verificados os contatos que você escolheu para o Khepri, por e-mail e número de celular com hash."
+            "value" : "Só foram verificados os contatos que você escolheu para o Rumosol, por e-mail e número de celular com hash."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Só foram verificados os contactos que escolheste para o Khepri, por email e número de telemóvel com hash."
+            "value" : "Só foram verificados os contactos que escolheste para o Rumosol, por email e número de telemóvel com hash."
           }
         }
       }
     },
-    "Only the contacts you chose for Khepri were checked." : {
+    "Only the contacts you chose for Rumosol were checked." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Solo se comprobaron los contactos que elegiste para Khepri."
+            "value" : "Solo se comprobaron los contactos que elegiste para Rumosol."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Só foram verificados os contatos que você escolheu para o Khepri."
+            "value" : "Só foram verificados os contatos que você escolheu para o Rumosol."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Só foram verificados os contactos que escolheste para o Khepri."
+            "value" : "Só foram verificados os contactos que escolheste para o Rumosol."
           }
         }
       }
@@ -30089,24 +30089,24 @@
         }
       }
     },
-    "Open Khepri and sign in first." : {
+    "Open Rumosol and sign in first." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre Khepri e inicia sesión primero."
+            "value" : "Abre Rumosol e inicia sesión primero."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abra o Khepri e entre primeiro."
+            "value" : "Abra o Rumosol e entre primeiro."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre o Khepri e inicia sessão primeiro."
+            "value" : "Abre o Rumosol e inicia sessão primeiro."
           }
         }
       }
@@ -30177,24 +30177,24 @@
         }
       }
     },
-    "Opens Facebook to sign in. Friends who also connected Facebook to Khepri show here. Nothing is posted to Facebook." : {
+    "Opens Facebook to sign in. Friends who also connected Facebook to Rumosol show here. Nothing is posted to Facebook." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre Facebook para iniciar sesión. Aquí aparecen los amigos que también conectaron Facebook a Khepri. No se publica nada en Facebook."
+            "value" : "Abre Facebook para iniciar sesión. Aquí aparecen los amigos que también conectaron Facebook a Rumosol. No se publica nada en Facebook."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre o Facebook para entrar. Os amigos que também conectaram o Facebook ao Khepri aparecem aqui. Nada é publicado no Facebook."
+            "value" : "Abre o Facebook para entrar. Os amigos que também conectaram o Facebook ao Rumosol aparecem aqui. Nada é publicado no Facebook."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre o Facebook para iniciar sessão. Os amigos que também ligaram o Facebook ao Khepri aparecem aqui. Nada é publicado no Facebook."
+            "value" : "Abre o Facebook para iniciar sessão. Os amigos que também ligaram o Facebook ao Rumosol aparecem aqui. Nada é publicado no Facebook."
           }
         }
       }
@@ -32474,24 +32474,24 @@
         }
       }
     },
-    "Rate Khepri on the App Store" : {
+    "Rate Rumosol on the App Store" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Valora Khepri en el App Store"
+            "value" : "Valora Rumosol en el App Store"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avalie o Khepri na App Store"
+            "value" : "Avalie o Rumosol na App Store"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avalia o Khepri na App Store"
+            "value" : "Avalia o Rumosol na App Store"
           }
         }
       }
@@ -35092,24 +35092,24 @@
         }
       }
     },
-    "Separate them with commas. Khepri also keeps them in mind when you chat." : {
+    "Separate them with commas. Rumosol also keeps them in mind when you chat." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sepáralos con comas. Khepri también los tendrá en cuenta en el chat."
+            "value" : "Sepáralos con comas. Rumosol también los tendrá en cuenta en el chat."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Separe com vírgulas. O Khepri também leva isso em conta no chat."
+            "value" : "Separe com vírgulas. O Rumosol também leva isso em conta no chat."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Separa-os com vírgulas. O Khepri também os tem em conta nas conversas."
+            "value" : "Separa-os com vírgulas. O Rumosol também os tem em conta nas conversas."
           }
         }
       }
@@ -36155,24 +36155,24 @@
         }
       }
     },
-    "Sign out of Khepri?" : {
+    "Sign out of Rumosol?" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "¿Cerrar sesión en Khepri?"
+            "value" : "¿Cerrar sesión en Rumosol?"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sair do Khepri?"
+            "value" : "Sair do Rumosol?"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Terminar sessão no Khepri?"
+            "value" : "Terminar sessão no Rumosol?"
           }
         }
       }
@@ -38250,24 +38250,24 @@
         }
       }
     },
-    "Tap Find Again to see which of your Facebook friends are on Khepri." : {
+    "Tap Find Again to see which of your Facebook friends are on Rumosol." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toca Buscar de nuevo para ver cuáles de tus amigos de Facebook están en Khepri."
+            "value" : "Toca Buscar de nuevo para ver cuáles de tus amigos de Facebook están en Rumosol."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toque em Buscar novamente para ver quais dos seus amigos do Facebook estão no Khepri."
+            "value" : "Toque em Buscar novamente para ver quais dos seus amigos do Facebook estão no Rumosol."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toca em Procurar novamente para ver quais dos teus amigos do Facebook estão no Khepri."
+            "value" : "Toca em Procurar novamente para ver quais dos teus amigos do Facebook estão no Rumosol."
           }
         }
       }
@@ -38294,24 +38294,24 @@
         }
       }
     },
-    "Tap to finish it in Khepri." : {
+    "Tap to finish it in Rumosol." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toca para terminarlo en Khepri."
+            "value" : "Toca para terminarlo en Rumosol."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toque para terminar no Khepri."
+            "value" : "Toque para terminar no Rumosol."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toca para terminar no Khepri."
+            "value" : "Toca para terminar no Rumosol."
           }
         }
       }
@@ -39054,25 +39054,25 @@
         }
       }
     },
-    "The rest of Khepri is open now. Pick one thing to keep going with." : {
+    "The rest of Rumosol is open now. Pick one thing to keep going with." : {
       "comment" : "First-week review, intro to the next steps",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El resto de Khepri ya está abierto. Elige una cosa para seguir."
+            "value" : "El resto de Rumosol ya está abierto. Elige una cosa para seguir."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O resto do Khepri já está aberto. Escolha uma coisa para continuar."
+            "value" : "O resto do Rumosol já está aberto. Escolha uma coisa para continuar."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O resto do Khepri já está aberto. Escolhe uma coisa para continuar."
+            "value" : "O resto do Rumosol já está aberto. Escolhe uma coisa para continuar."
           }
         }
       }
@@ -39451,24 +39451,24 @@
         }
       }
     },
-    "This Facebook account is already connected to another Khepri account." : {
+    "This Facebook account is already connected to another Rumosol account." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta cuenta de Facebook ya está conectada a otra cuenta de Khepri."
+            "value" : "Esta cuenta de Facebook ya está conectada a otra cuenta de Rumosol."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta conta do Facebook já está conectada a outra conta do Khepri."
+            "value" : "Esta conta do Facebook já está conectada a outra conta do Rumosol."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta conta do Facebook já está ligada a outra conta do Khepri."
+            "value" : "Esta conta do Facebook já está ligada a outra conta do Rumosol."
           }
         }
       }
@@ -39495,24 +39495,24 @@
         }
       }
     },
-    "This iPhone doesn't allow Khepri to read contacts." : {
+    "This iPhone doesn't allow Rumosol to read contacts." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Este iPhone no permite que Khepri lea los contactos."
+            "value" : "Este iPhone no permite que Rumosol lea los contactos."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Este iPhone não permite que o Khepri leia os contatos."
+            "value" : "Este iPhone não permite que o Rumosol leia os contatos."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Este iPhone não permite que o Khepri leia os contactos."
+            "value" : "Este iPhone não permite que o Rumosol leia os contactos."
           }
         }
       }
@@ -40978,24 +40978,24 @@
         }
       }
     },
-    "Update Khepri to see this" : {
+    "Update Rumosol to see this" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Actualiza Khepri para ver esto"
+            "value" : "Actualiza Rumosol para ver esto"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Atualize o Khepri para ver isto"
+            "value" : "Atualize o Rumosol para ver isto"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Atualiza o Khepri para veres isto"
+            "value" : "Atualiza o Rumosol para veres isto"
           }
         }
       }
@@ -41204,24 +41204,24 @@
         }
       }
     },
-    "Use Khepri's Providers" : {
+    "Use Rumosol's Providers" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Usar los proveedores de Khepri"
+            "value" : "Usar los proveedores de Rumosol"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Usar os provedores do Khepri"
+            "value" : "Usar os provedores do Rumosol"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Usar os fornecedores do Khepri"
+            "value" : "Usar os fornecedores do Rumosol"
           }
         }
       }
@@ -42555,24 +42555,24 @@
         }
       }
     },
-    "Welcome to Khepri" : {
+    "Welcome to Rumosol" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Te damos la bienvenida a Khepri"
+            "value" : "Te damos la bienvenida a Rumosol"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Boas-vindas ao Khepri"
+            "value" : "Boas-vindas ao Rumosol"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bem-vindo ao Khepri"
+            "value" : "Bem-vindo ao Rumosol"
           }
         }
       }
@@ -43789,24 +43789,24 @@
         }
       }
     },
-    "Workouts, steps, active energy, resting heart rate, HRV and sleep. Your coach sees them beside what you tell it. Workouts you finish in Khepri are saved to Apple Health." : {
+    "Workouts, steps, active energy, resting heart rate, HRV and sleep. Your coach sees them beside what you tell it. Workouts you finish in Rumosol are saved to Apple Health." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Entrenos, pasos, energía activa, frecuencia cardíaca en reposo, VFC y sueño. Tu entrenador los ve junto a lo que le cuentas. Los entrenos que terminas en Khepri se guardan en Apple Health."
+            "value" : "Entrenos, pasos, energía activa, frecuencia cardíaca en reposo, VFC y sueño. Tu entrenador los ve junto a lo que le cuentas. Los entrenos que terminas en Rumosol se guardan en Apple Health."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Treinos, passos, energia ativa, frequência cardíaca em repouso, VFC e sono. Seu treinador vê esses dados ao lado do que você conta a ele. Os treinos que você termina no Khepri são salvos no Apple Health."
+            "value" : "Treinos, passos, energia ativa, frequência cardíaca em repouso, VFC e sono. Seu treinador vê esses dados ao lado do que você conta a ele. Os treinos que você termina no Rumosol são salvos no Apple Health."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Treinos, passos, energia ativa, frequência cardíaca em repouso, VFC e sono. O teu treinador vê-os ao lado do que lhe contas. Os treinos que terminas no Khepri são guardados no Apple Health."
+            "value" : "Treinos, passos, energia ativa, frequência cardíaca em repouso, VFC e sono. O teu treinador vê-os ao lado do que lhe contas. Os treinos que terminas no Rumosol são guardados no Apple Health."
           }
         }
       }
@@ -44670,24 +44670,24 @@
         }
       }
     },
-    "Your coach runs on Khepri's providers." : {
+    "Your coach runs on Rumosol's providers." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tu entrenador funciona con los proveedores de Khepri."
+            "value" : "Tu entrenador funciona con los proveedores de Rumosol."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seu treinador funciona com os provedores do Khepri."
+            "value" : "Seu treinador funciona com os provedores do Rumosol."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O teu treinador funciona com os fornecedores do Khepri."
+            "value" : "O teu treinador funciona com os fornecedores do Rumosol."
           }
         }
       }
@@ -44802,24 +44802,24 @@
         }
       }
     },
-    "Your data is used to answer you and to run these features. Khepri does not sell it or use it for advertising." : {
+    "Your data is used to answer you and to run these features. Rumosol does not sell it or use it for advertising." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tus datos se usan para responderte y hacer funcionar estas funciones. Khepri no los vende ni los usa para publicidad."
+            "value" : "Tus datos se usan para responderte y hacer funcionar estas funciones. Rumosol no los vende ni los usa para publicidad."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seus dados são usados para responder a você e para fazer esses recursos funcionarem. O Khepri não os vende nem os usa para publicidade."
+            "value" : "Seus dados são usados para responder a você e para fazer esses recursos funcionarem. O Rumosol não os vende nem os usa para publicidade."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Os teus dados são usados para te responder e para pôr estas funcionalidades a funcionar. O Khepri não os vende nem os usa para publicidade."
+            "value" : "Os teus dados são usados para te responder e para pôr estas funcionalidades a funcionar. O Rumosol não os vende nem os usa para publicidade."
           }
         }
       }

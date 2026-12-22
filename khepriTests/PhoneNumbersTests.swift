@@ -85,6 +85,6 @@ struct FacebookConnectResultTests {
 
     @Test func onlyConnectedIsSilent() {
         #expect(FacebookConnectResult.connected.message == nil)
-        #expect(FacebookConnectResult.taken.message?.contains("another Khepri account") == true)
+        #expect(FacebookConnectResult.taken.message?.contains("another Rumosol account") == true)
     }
 }

@@ -4,7 +4,7 @@ import CryptoKit
 import Foundation
 import NorthAPI
 
-/// Somebody in your contacts who is already on Khepri.
+/// Somebody in your contacts who is already on Rumosol.
 nonisolated struct ContactMatch: Identifiable, Equatable, Sendable {
     let person: PublicPerson
     /// "" or accepted: how you follow them already. Following is open, so
@@ -97,11 +97,11 @@ enum ContactBook {
         (try? await CNContactStore().requestAccess(for: .contacts)) ?? false
     }
 
-    /// The hashed email addresses and phone numbers of every contact Khepri
+    /// The hashed email addresses and phone numbers of every contact Rumosol
     /// may see: all of them, or only the ones chosen under limited access.
     /// Numbers saved without "+" or "00" are read as `home`'s. Read off the
     /// main actor, since a large address book takes a moment; only the email
-    /// and phone keys are fetched, because the names shown come from Khepri,
+    /// and phone keys are fetched, because the names shown come from Rumosol,
     /// not from here.
     @concurrent nonisolated static func hashes(home: CallingCode?) async throws -> ContactHashes {
         let keys = [CNContactEmailAddressesKey, CNContactPhoneNumbersKey] as [CNKeyDescriptor]

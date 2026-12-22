@@ -99,7 +99,7 @@ private struct UnlockPage: View {
                 Text("Earned \(earnedAt.formatted(date: .abbreviated, time: .omitted))").font(.subheadline)
             }
             if let rarity = award.rarity, !rarity.isEmpty {
-                Text("Earned by \(rarity) of Khepri members")
+                Text("Earned by \(rarity) of Rumosol members")
                     .font(.footnote).foregroundStyle(.secondary)
             }
             Spacer(minLength: 0)

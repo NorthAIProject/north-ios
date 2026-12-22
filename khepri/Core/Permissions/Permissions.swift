@@ -9,7 +9,7 @@ import UserNotifications
 /// steps). iOS shows each system prompt once; a refusal can only be undone in
 /// the Settings app, so a cold prompt wastes the only chance.
 enum Permissions {
-    /// What Khepri reads from Apple Health. Phase 4 syncs these to the server
+    /// What Rumosol reads from Apple Health. Phase 4 syncs these to the server
     /// so the coach sees them alongside Strava.
     static let healthReadTypes: Set<HKObjectType> = [
         HKObjectType.workoutType(),
@@ -46,7 +46,7 @@ enum Permissions {
         HKQuantityType(.dietaryVitaminD),
     ]
 
-    /// What Khepri writes: workouts finished in the app.
+    /// What Rumosol writes: workouts finished in the app.
     static let healthShareTypes: Set<HKSampleType> = [
         HKObjectType.workoutType(),
     ]
@@ -60,7 +60,7 @@ enum Permissions {
     }
 
     /// Whether the Health sheet has types it has never asked about: true
-    /// for someone who connected before Khepri read them. HealthKit still
+    /// for someone who connected before Rumosol read them. HealthKit still
     /// never says whether reading was allowed, only whether it has asked.
     static func healthHasNewTypes() async -> Bool {
         guard HKHealthStore.isHealthDataAvailable() else { return false }

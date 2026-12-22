@@ -165,7 +165,7 @@ struct CrewBoardView: View {
 
                 Section {
                     if let url = URL(string: board.value1.joinUrl) {
-                        ShareLink(item: url, message: Text("Join \(board.value1.name) on Khepri")) {
+                        ShareLink(item: url, message: Text("Join \(board.value1.name) on Rumosol")) {
                             Label("Invite to the Crew", systemImage: "person.badge.plus")
                         }
                     }

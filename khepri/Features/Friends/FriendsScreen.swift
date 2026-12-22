@@ -99,7 +99,7 @@ struct FriendsScreen: View {
 
             Section {
                 if let url = URL(string: o.invite.url) {
-                    ShareLink(item: url, message: Text("Join me on Khepri")) {
+                    ShareLink(item: url, message: Text("Join me on Rumosol")) {
                         Label("Share Your Invite Link", systemImage: "square.and.arrow.up")
                     }
                 }
