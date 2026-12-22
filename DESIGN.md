@@ -1,5 +1,5 @@
 ---
-name: Khepri
+name: Rumosol
 description: One AI coach with one long memory. Warm paper and deep navy, gold where it matters.
 colors:
   accent: AccentColor
@@ -86,13 +86,13 @@ components:
     height: "50"
 ---
 
-# Design System: Khepri
+# Design System: Rumosol
 
 ## 1. Overview
 
 **Creative North Star: "The Instrument, Not the Show"**
 
-Khepri reads like a well-made training log kept by someone who knows the science: warm paper in the light, deep navy at night, and a single gold that points at what matters. Data and the user's own words lead. Chrome recedes into system materials and semantic colours, so the app feels native first and branded second. The brand speaks in three places only: the coach, the sports and trackers, and the rare highlight.
+Rumosol reads like a well-made training log kept by someone who knows the science: warm paper in the light, deep navy at night, and a single gold that points at what matters. Data and the user's own words lead. Chrome recedes into system materials and semantic colours, so the app feels native first and branded second. The brand speaks in three places only: the coach, the sports and trackers, and the rare highlight.
 
 Density is moderate and task-shaped. Today is a single scrolling column of cards, each one answering one question. Training, Settings and every editing surface are plain `List` and `Form`, because those are the honest affordances. Motion is `.snappy` and conveys state; nothing loops, nothing celebrates by default. Every animation checks `accessibilityReduceMotion`. At accessibility text sizes, side-by-side layouts stack.
 
@@ -227,13 +227,9 @@ This system is flat by design. Depth comes from tone: a card is one grouped-back
 
 The one floating control: a brand orb at the bottom trailing corner of Today. Tap opens the coach, hold to speak. It is hidden during the tour and when AI is declined, and Today's scroll content is inset 88pt so the last card clears it.
 
-### 3D Emblem
+### Brand Mark and Mascot
 
-`Emblem3DView` shows the Khepri emblem as a RealityKit model on `LoginScreen`, in place of `NorthBrand.mark`. It is the one exception to "nothing loops" and to the brand rule against rotating or adding glow to the logo. The exception is limited to: a 600 ms entrance, a tilt toward a drag or hover (at most 8° yaw and 5° pitch), a ±12 % sun glow over 6 s, and a key light that sweeps the gold rules every 8 s. Values come from `emblem-motion.json`, a byte-for-byte copy of north-web-app `design/emblem-motion.json`. The flat mark shows until the first frame and stays under Reduce Motion and Low Power Mode. Promoted to every configuration, the App Store build included, on 2026-11-13 by the owner, before a device check.
-
-### 3D Mascot
-
-`Mascot3DView` shows the Khepri mascot as a RealityKit character on the onboarding `WelcomeStep`, in place of `KhepriMascot(.idle)`. The mascot is a character, so unlike the emblem it may blink and look. The exception is limited to: a 600 ms entrance; a slow hover (1.5 % of its height over 6 s); a ±15 % solar-core glow over 6 s; a scheduled blink (two per 7 s cycle, one a double blink, about 210 ms each); and a look toward a drag or hover, with the head at most 12° yaw and 6° pitch and the pupils following. Values come from `mascot-motion.json`, a byte-for-byte copy of north-web-app `design/mascot-motion.json` (ADR 0006 there). The flat mascot shows until the first frame and stays under Reduce Motion and Low Power Mode. Promoted to every configuration, the App Store build included, on 2026-11-13 by the owner, before a device check.
+Both are flat art. `NorthBrand.mark` is the Rumosol emblem, `markSmall` its cut for small sizes; never tint, rotate or animate either. `KhepriMascot` has one drawn pose, idle, and stands on `KhepriMascot.plate` wherever the ground can be light, because the orb above its head washes out on ivory.
 
 ## 6. Do's and Don'ts
 

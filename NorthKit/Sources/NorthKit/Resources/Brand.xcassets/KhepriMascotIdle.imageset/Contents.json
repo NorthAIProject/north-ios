@@ -1,6 +1,11 @@
 {
   "images" : [
     {
+      "filename" : "KhepriMascotIdle@1x.png",
+      "idiom" : "universal",
+      "scale" : "1x"
+    },
+    {
       "filename" : "KhepriMascotIdle@2x.png",
       "idiom" : "universal",
       "scale" : "2x"

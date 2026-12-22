@@ -30,11 +30,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # The emblem motion data is a copy of north-web-app design/ (public):
-      # both clients' tests assert the same fixtures, so a drift fails here.
-      - name: Emblem motion copies match north-web-app
-        run: scripts/emblem-guard.sh
-
       - name: Select Xcode
         uses: maxim-lobanov/setup-xcode@v1
         with:
