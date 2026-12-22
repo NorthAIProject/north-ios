@@ -1,8 +1,8 @@
-Thanks for trying Khepri. New in this build, please try:
-1. More > Crews: open a crew. It opens on Chat; agree to the crew rules, then send a message.
-2. Long-press a message: react, reply, edit, pin, report, or block its author.
-3. Leave the app and have a crew mate post: you get a notification, and Reply sends straight from it.
-4. Check the unread badges on More, the Crews row and each crew.
-5. A crew link (/app/crews/...) opens that crew's chat.
+Khepri is now Rumosol. Thanks for trying it. New in this build, please try:
+1. The new name and icon: the Home Screen, widgets, the share sheet, and "Capture in Rumosol" with Siri. Tell us if you still see Khepri inside the app.
+2. Progress > Training Stats: what changed this month, plan and done, each lift's trend, and sets per muscle. Open a lift for its records.
+3. Training > Training Options (...) > Import Plan: pick a PDF, spreadsheet, document or photo of a workout or meal plan, check it, and save it.
+4. Open a plan day that has passed and tap Mark as Done. Swap an exercise and check that the new one shows right away.
+5. More > Settings > Connections > Connect your AI assistant, if you use one that supports MCP connectors.
 
 Anything confusing, broken or missing: use TestFlight's feedback (screenshot and send).
