@@ -101,7 +101,7 @@ private struct FoodLogView: View {
             LogFoodSheet(service: service) { newLog in log = newLog }
         }
         .sheet(isPresented: $importing) {
-            MealImportSheet { _ in }
+            PlanImportSheet(expecting: .meal)
         }
         .task { await run { try await service.log() } }
         .refreshable { await run { try await service.log() } }

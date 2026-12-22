@@ -1,96 +1,59 @@
 import NorthAPI
 import SwiftUI
 
-/// Import a workout plan: pick a file or photo, check what was read, save.
+/// Checks a workout plan read from a file, then saves it.
 ///
-/// Nothing reaches the plan list until Save. Cancel at any point drops the
-/// draft, which only ever lived here.
+/// Nothing reaches the plan list until Save. Cancel drops the draft, which only
+/// ever lived here.
 struct WorkoutImportSheet: View {
-    var service: PlanImportServicing = PlanImportService()
-    let onSaved: (String) -> Void
+    let notes: [String]
+    /// Whether another plan from the same file waits behind this one.
+    let isLast: Bool
+    var service: PlanImportServicing
+    /// Called once, with whether the plan was saved.
+    let onFinished: (Bool) -> Void
 
-    @Environment(\.dismiss) private var dismiss
-    @State private var draft: EditableWorkoutDraft?
-    @State private var picking = false
-    @State private var reading = false
+    @State private var draft: EditableWorkoutDraft
     @State private var saving = false
     @State private var error: String?
 
+    init(draft: WorkoutImportDraft, notes: [String] = [], isLast: Bool = true,
+         service: PlanImportServicing = PlanImportService(), onFinished: @escaping (Bool) -> Void) {
+        _draft = State(initialValue: EditableWorkoutDraft(draft))
+        self.notes = notes
+        self.isLast = isLast
+        self.service = service
+        self.onFinished = onFinished
+    }
+
     var body: some View {
         NavigationStack {
-            Group {
-                if let binding = Binding($draft) {
-                    WorkoutImportReview(draft: binding, error: error)
-                } else {
-                    start
-                }
-            }
-            .navigationTitle("Import Plan")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }.disabled(reading || saving)
-                }
-                if draft != nil {
+            WorkoutImportReview(draft: $draft, notes: notes, error: error)
+                .navigationTitle("Import Plan")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(isLast ? String(localized: "Cancel") : String(localized: "Skip")) { onFinished(false) }
+                            .disabled(saving)
+                    }
                     ToolbarItem(placement: .confirmationAction) {
                         Button("Save") { Task { await save() } }
-                            .disabled(saving || !(draft?.isReadyToSave ?? false))
+                            .disabled(saving || !draft.isReadyToSave)
                     }
                 }
-            }
-            .importSourcePicker(isPresented: $picking) { file in
-                Task { await read(file) }
-            } onError: { message in
-                error = message
-            }
-            .overlay {
-                if reading {
-                    ImportProgressOverlay(
-                        title: String(localized: "Reading your plan…"),
-                        detail: String(localized: "A document or photo can take up to a minute.")
-                    )
-                } else if saving {
-                    ImportProgressOverlay(title: String(localized: "Saving…"))
+                .overlay {
+                    if saving { ImportProgressOverlay(title: String(localized: "Saving…")) }
                 }
-            }
-            .interactiveDismissDisabled(reading || saving || draft != nil)
-        }
-    }
-
-    private var start: some View {
-        Form {
-            Section {
-                Button("Choose File or Photo", systemImage: "doc.badge.plus") { picking = true }
-                    .disabled(reading)
-            } footer: {
-                Text("""
-                    A spreadsheet needs a header row: day, exercise, sets, reps, load, rest, notes. \
-                    Anything your file doesn't say is left blank for you, never guessed.
-                    """)
-            }
-            if let error { ErrorRow(error) }
-        }
-    }
-
-    private func read(_ file: ImportFile) async {
-        reading = true
-        defer { reading = false }
-        do {
-            draft = EditableWorkoutDraft(try await service.parseWorkout(filename: file.filename, data: file.data))
-            error = nil
-        } catch {
-            self.error = error.importMessage
+                .interactiveDismissDisabled()
         }
     }
 
     private func save() async {
-        guard let draft else { return }
         saving = true
         defer { saving = false }
         do {
-            let id = try await service.commitWorkout(draft.draft)
-            onSaved(id)
-            dismiss()
+            _ = try await service.commitWorkout(draft.draft)
+            onFinished(true)
         } catch {
             self.error = error.importMessage
         }

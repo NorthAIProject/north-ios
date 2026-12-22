@@ -6,11 +6,13 @@ import SwiftUI
 /// recompute; typing a name does not.
 struct MealImportReview: View {
     @Binding var draft: EditableMealDraft
+    var notes: [String] = []
     let error: String?
     let recompute: () -> Void
 
     var body: some View {
         Form {
+            ImportNotesSection(notes: notes)
             MealImportSettingsSection(draft: $draft, recompute: recompute)
             if let error { ErrorRow(error) }
             ForEach($draft.days) { $day in

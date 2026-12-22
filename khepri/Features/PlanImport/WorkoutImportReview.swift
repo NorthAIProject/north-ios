@@ -4,10 +4,12 @@ import SwiftUI
 /// The draft as editable rows.
 struct WorkoutImportReview: View {
     @Binding var draft: EditableWorkoutDraft
+    var notes: [String] = []
     let error: String?
 
     var body: some View {
         Form {
+            ImportNotesSection(notes: notes)
             Section {
                 TextField("Plan name", text: $draft.name)
             } footer: {
