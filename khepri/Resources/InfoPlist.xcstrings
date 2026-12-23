@@ -8,55 +8,55 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Khepri"
+            "value" : "Rumosol"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khepri"
+            "value" : "Rumosol"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khepri"
+            "value" : "Rumosol"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khepri"
+            "value" : "Rumosol"
           }
         }
       }
     },
     "CFBundleName" : {
-      "comment" : "Bundle name",
-      "extractionState" : "extracted_with_value",
+      "comment" : "The name in the system's web sign-in prompt",
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "khepri"
+            "state" : "translated",
+            "value" : "Rumosol"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "khepri"
+            "value" : "Rumosol"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "khepri"
+            "value" : "Rumosol"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "khepri"
+            "value" : "Rumosol"
           }
         }
       }
@@ -68,25 +68,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khepri uses the camera only when you photograph a workout or meal plan to import."
+            "value" : "Rumosol uses the camera only when you photograph a workout or meal plan to import."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khepri usa la cámara solo cuando fotografías un entreno o un plan de comidas para importarlo."
+            "value" : "Rumosol usa la cámara solo cuando fotografías un entreno o un plan de comidas para importarlo."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Khepri usa a câmera apenas quando você fotografa um treino ou plano alimentar para importar."
+            "value" : "O Rumosol usa a câmera apenas quando você fotografa um treino ou plano alimentar para importar."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Khepri usa a câmara apenas quando fotografas um treino ou plano alimentar para importar."
+            "value" : "O Rumosol usa a câmara apenas quando fotografas um treino ou plano alimentar para importar."
           }
         }
       }
@@ -98,25 +98,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khepri turns your contacts' email addresses into hashes on this iPhone and sends only those, to show which of your contacts are already on Khepri. Nothing about your contacts is kept."
+            "value" : "Rumosol turns your contacts' email addresses into hashes on this iPhone and sends only those, to show which of your contacts are already on Rumosol. Nothing about your contacts is kept."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khepri convierte en hashes las direcciones de correo de tus contactos en este iPhone y solo envía esos hashes, para mostrarte cuáles de tus contactos ya están en Khepri. No se guarda nada de tus contactos."
+            "value" : "Rumosol convierte en hashes las direcciones de correo de tus contactos en este iPhone y solo envía esos hashes, para mostrarte cuáles de tus contactos ya están en Rumosol. No se guarda nada de tus contactos."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Khepri transforma os e-mails dos seus contatos em hashes neste iPhone e envia apenas esses hashes, para mostrar quais dos seus contatos já estão no Khepri. Nada sobre seus contatos é armazenado."
+            "value" : "O Rumosol transforma os e-mails dos seus contatos em hashes neste iPhone e envia apenas esses hashes, para mostrar quais dos seus contatos já estão no Rumosol. Nada sobre seus contatos é armazenado."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Khepri converte os endereços de email dos teus contactos em hashes neste iPhone e envia apenas esses hashes, para mostrar quais dos teus contactos já estão no Khepri. Nada sobre os teus contactos é guardado."
+            "value" : "O Rumosol converte os endereços de email dos teus contactos em hashes neste iPhone e envia apenas esses hashes, para mostrar quais dos teus contactos já estão no Rumosol. Nada sobre os teus contactos é guardado."
           }
         }
       }
@@ -128,25 +128,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khepri reads your workouts, activity, heart rate, breathing, blood oxygen, mindful minutes, sleep and weight so your coach can see how training and recovery are going."
+            "value" : "Rumosol reads your workouts, activity, heart rate, breathing, blood oxygen, mindful minutes, sleep and weight so your coach can see how training and recovery are going."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khepri lee tus entrenamientos, actividad, frecuencia cardíaca, respiración, oxígeno en sangre, minutos de atención plena, sueño y peso para que tu entrenador vea cómo van el entrenamiento y la recuperación."
+            "value" : "Rumosol lee tus entrenamientos, actividad, frecuencia cardíaca, respiración, oxígeno en sangre, minutos de atención plena, sueño y peso para que tu entrenador vea cómo van el entrenamiento y la recuperación."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Khepri lê seus treinos, atividade, frequência cardíaca, respiração, oxigênio no sangue, minutos de mindfulness, sono e peso para que seu treinador veja como estão indo o treino e a recuperação."
+            "value" : "O Rumosol lê seus treinos, atividade, frequência cardíaca, respiração, oxigênio no sangue, minutos de mindfulness, sono e peso para que seu treinador veja como estão indo o treino e a recuperação."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Khepri lê os teus treinos, atividade, frequência cardíaca, respiração, oxigénio no sangue, minutos de mindfulness, sono e peso para que o teu treinador veja como estão a correr o treino e a recuperação."
+            "value" : "O Rumosol lê os teus treinos, atividade, frequência cardíaca, respiração, oxigénio no sangue, minutos de mindfulness, sono e peso para que o teu treinador veja como estão a correr o treino e a recuperação."
           }
         }
       }
@@ -158,25 +158,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khepri saves workouts you finish in the app to Apple Health."
+            "value" : "Rumosol saves workouts you finish in the app to Apple Health."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khepri guarda en Apple Health los entrenamientos que terminas en la app."
+            "value" : "Rumosol guarda en Apple Health los entrenamientos que terminas en la app."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Khepri salva no Apple Health os treinos que você termina no app."
+            "value" : "O Rumosol salva no Apple Health os treinos que você termina no app."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Khepri guarda no Apple Health os treinos que terminas na app."
+            "value" : "O Rumosol guarda no Apple Health os treinos que terminas na app."
           }
         }
       }
@@ -188,25 +188,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khepri listens only while you hold the coach button or the microphone is on, to turn what you say into text."
+            "value" : "Rumosol listens only while you hold the coach button or the microphone is on, to turn what you say into text."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khepri solo escucha mientras mantienes pulsado el botón del entrenador o el micrófono está activado, para convertir lo que dices en texto."
+            "value" : "Rumosol solo escucha mientras mantienes pulsado el botón del entrenador o el micrófono está activado, para convertir lo que dices en texto."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Khepri só escuta enquanto você segura o botão do treinador ou o microfone está ativado, para transformar o que você diz em texto."
+            "value" : "O Rumosol só escuta enquanto você segura o botão do treinador ou o microfone está ativado, para transformar o que você diz em texto."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Khepri só ouve enquanto manténs premido o botão do treinador ou o microfone está ligado, para converter o que dizes em texto."
+            "value" : "O Rumosol só ouve enquanto manténs premido o botão do treinador ou o microfone está ligado, para converter o que dizes em texto."
           }
         }
       }

@@ -31,7 +31,7 @@ struct ShareView: View {
     var body: some View {
         NavigationStack {
             content
-                .navigationTitle("Khepri")
+                .navigationTitle("Rumosol")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
@@ -48,10 +48,10 @@ struct ShareView: View {
     private var content: some View {
         if SharedAPI.client() == nil {
             ContentUnavailableView("Sign in first", systemImage: "person.crop.circle.badge.exclamationmark",
-                                   description: Text("Open Khepri and sign in, then share again."))
+                                   description: Text("Open Rumosol and sign in, then share again."))
         } else if item.isEmpty {
             ContentUnavailableView("Nothing to save", systemImage: "square.and.arrow.down",
-                                   description: Text("Khepri can save links and text."))
+                                   description: Text("Rumosol can save links and text."))
         } else {
             switch phase {
             case .choosing: chooser

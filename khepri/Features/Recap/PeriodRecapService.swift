@@ -90,8 +90,8 @@ extension Recap {
         }
         let numbers = parts.joined(separator: " · ")
         return range == .month
-            ? String(localized: "My last 30 days on Khepri — \(numbers)")
-            : String(localized: "My last 7 days on Khepri — \(numbers)")
+            ? String(localized: "My last 30 days on Rumosol — \(numbers)")
+            : String(localized: "My last 7 days on Rumosol — \(numbers)")
     }
 }
 

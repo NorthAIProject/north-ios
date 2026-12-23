@@ -4,7 +4,7 @@ import SwiftUI
 
 // MARK: - AI provider
 
-/// Bring your own key, or use Khepri's providers.
+/// Bring your own key, or use Rumosol's providers.
 struct AIProviderSettings: View {
     let service: SettingsServicing
     @State private var settings: SettingsModel.AISettings?
@@ -30,14 +30,14 @@ struct AIProviderSettings: View {
                             }
                         }
                     } footer: {
-                        Text("If this provider refuses or runs out of credit, Khepri's providers answer instead, so the coach never goes silent.")
+                        Text("If this provider refuses or runs out of credit, Rumosol's providers answer instead, so the coach never goes silent.")
                     }
                     if let lastError = current.lastError {
                         Section("Last problem") { Text(lastError).foregroundStyle(.secondary) }
                     }
                     Section {
                         Button("Change Key") { editing = true }
-                        Button("Use Khepri's Providers", role: .destructive) {
+                        Button("Use Rumosol's Providers", role: .destructive) {
                             Task {
                                 do {
                                     try await service.removeAI()
@@ -50,7 +50,7 @@ struct AIProviderSettings: View {
                     }
                 } else {
                     Section {
-                        Text("Your coach runs on Khepri's providers.")
+                        Text("Your coach runs on Rumosol's providers.")
                         Button("Use My Own Key") { editing = true }
                     } footer: {
                         Text("Bring a key from a provider you already pay for. It is stored encrypted and never shown again.")
@@ -286,7 +286,7 @@ private struct ConnectAssistantSections: View {
             Text("1. Open Settings → Connectors.")
             Text("2. Choose Add custom connector.")
             Text("3. Paste the connector URL.")
-            Text("4. Sign in to Khepri and approve. No key needed.")
+            Text("4. Sign in to Rumosol and approve. No key needed.")
         }
         Section {
             Button("Create a Key", systemImage: "key", action: createKey)
@@ -573,7 +573,7 @@ struct CalendarSettings: View {
                             .autocorrectionDisabled()
                         SecureField("Token (if the server needs one)", text: $token)
                     } footer: {
-                        Text("A calendar you run behind an MCP server. Khepri reads it; it never writes to it.")
+                        Text("A calendar you run behind an MCP server. Rumosol reads it; it never writes to it.")
                     }
                     Button(working ? String(localized: "Connecting…") : String(localized: "Connect")) { Task { await connect() } }
                         .disabled(endpoint.isEmpty || working)

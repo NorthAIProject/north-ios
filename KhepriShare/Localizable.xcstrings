@@ -19,24 +19,24 @@
     "1 rest day in hand" : {
 
     },
-    "Adds water to today's total in Khepri." : {
+    "Adds water to today's total in Rumosol." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Añade agua al total de hoy en Khepri."
+            "value" : "Añade agua al total de hoy en Rumosol."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adiciona água ao total de hoje no Khepri."
+            "value" : "Adiciona água ao total de hoje no Rumosol."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adiciona água ao total de hoje no Khepri."
+            "value" : "Adiciona água ao total de hoje no Rumosol."
           }
         }
       }
@@ -147,46 +147,46 @@
     "Good" : {
 
     },
-    "Khepri" : {
+    "Rumosol" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khepri"
+            "value" : "Rumosol"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khepri"
+            "value" : "Rumosol"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khepri"
+            "value" : "Rumosol"
           }
         }
       }
     },
-    "Khepri can save links and text." : {
+    "Rumosol can save links and text." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khepri puede guardar enlaces y texto."
+            "value" : "Rumosol puede guardar enlaces y texto."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Khepri pode salvar links e texto."
+            "value" : "O Rumosol pode salvar links e texto."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Khepri pode guardar ligações e texto."
+            "value" : "O Rumosol pode guardar ligações e texto."
           }
         }
       }
@@ -410,46 +410,46 @@
     "Okay" : {
 
     },
-    "Open Khepri and sign in first." : {
+    "Open Rumosol and sign in first." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre Khepri e inicia sesión primero."
+            "value" : "Abre Rumosol e inicia sesión primero."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abra o Khepri e entre primeiro."
+            "value" : "Abra o Rumosol e entre primeiro."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre o Khepri e inicia sessão primeiro."
+            "value" : "Abre o Rumosol e inicia sessão primeiro."
           }
         }
       }
     },
-    "Open Khepri and sign in, then share again." : {
+    "Open Rumosol and sign in, then share again." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre Khepri, inicia sesión y vuelve a compartir."
+            "value" : "Abre Rumosol, inicia sesión y vuelve a compartir."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abra o Khepri, entre e compartilhe novamente."
+            "value" : "Abra o Rumosol, entre e compartilhe novamente."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre o Khepri, inicia sessão e partilha novamente."
+            "value" : "Abre o Rumosol, inicia sessão e partilha novamente."
           }
         }
       }

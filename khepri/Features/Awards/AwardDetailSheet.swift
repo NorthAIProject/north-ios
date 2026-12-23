@@ -33,7 +33,7 @@ struct AwardDetailSheet: View {
                 .padding(.horizontal, 32)
             }
             if let rarity = award.rarity, !rarity.isEmpty {
-                Text("Earned by \(rarity) of Khepri members")
+                Text("Earned by \(rarity) of Rumosol members")
                     .font(.footnote).foregroundStyle(.secondary)
             }
             Button("Done") { dismiss() }

@@ -312,24 +312,24 @@
         }
       }
     },
-    "Adds water to today's total in Khepri." : {
+    "Adds water to today's total in Rumosol." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Añade agua al total de hoy en Khepri."
+            "value" : "Añade agua al total de hoy en Rumosol."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adiciona água ao total de hoje no Khepri."
+            "value" : "Adiciona água ao total de hoje no Rumosol."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adiciona água ao total de hoje no Khepri."
+            "value" : "Adiciona água ao total de hoje no Rumosol."
           }
         }
       }
@@ -841,46 +841,46 @@
         }
       }
     },
-    "Khepri" : {
+    "Rumosol" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khepri"
+            "value" : "Rumosol"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khepri"
+            "value" : "Rumosol"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khepri"
+            "value" : "Rumosol"
           }
         }
       }
     },
-    "Khepri could not be reached." : {
+    "Rumosol could not be reached." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No se ha podido conectar con Khepri."
+            "value" : "No se ha podido conectar con Rumosol."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Não foi possível conectar ao Khepri."
+            "value" : "Não foi possível conectar ao Rumosol."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Não foi possível contactar o Khepri."
+            "value" : "Não foi possível contactar o Rumosol."
           }
         }
       }
@@ -1072,46 +1072,46 @@
         }
       }
     },
-    "Open Khepri and sign in first." : {
+    "Open Rumosol and sign in first." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre Khepri e inicia sesión primero."
+            "value" : "Abre Rumosol e inicia sesión primero."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abra o Khepri e entre primeiro."
+            "value" : "Abra o Rumosol e entre primeiro."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre o Khepri e inicia sessão primeiro."
+            "value" : "Abre o Rumosol e inicia sessão primeiro."
           }
         }
       }
     },
-    "Open Khepri to sign in." : {
+    "Open Rumosol to sign in." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre Khepri para iniciar sesión."
+            "value" : "Abre Rumosol para iniciar sesión."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abra o Khepri para entrar."
+            "value" : "Abra o Rumosol para entrar."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre o Khepri para iniciar sessão."
+            "value" : "Abre o Rumosol para iniciar sessão."
           }
         }
       }

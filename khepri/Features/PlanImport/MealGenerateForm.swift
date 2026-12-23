@@ -69,7 +69,7 @@ struct MealGenerateForm: View {
         } header: {
             Text("Foods to Leave Out")
         } footer: {
-            Text("Separate them with commas. Khepri also keeps them in mind when you chat.")
+            Text("Separate them with commas. Rumosol also keeps them in mind when you chat.")
         }
         Section("Anything Else?") {
             TextField("Cheap, quick breakfasts. Optional.", text: $notes, axis: .vertical)

@@ -16,8 +16,11 @@ public struct LoginScreen: View {
                 VStack(spacing: 28) {
                     // Header Branding
                     VStack(spacing: 8) {
-                        // The emblem in 3D (DESIGN.md, 3D Emblem); flat until its first frame.
-                        Emblem3DView(size: 120)
+                        NorthBrand.mark
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 120, height: 120)
+                            .accessibilityHidden(true)
                             .padding(.top, 24)
 
                         // The brand serif, as in the wordmark. It has one weight.

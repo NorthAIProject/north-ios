@@ -1,7 +1,7 @@
 import NorthKit
 import SwiftUI
 
-/// Khepri's mark floating over Today. A tap opens the Coach tab; a hold opens
+/// Rumosol's mark floating over Today. A tap opens the Coach tab; a hold opens
 /// the quick coach and listens until the finger comes up.
 struct CoachOrb: View {
     let onTap: () -> Void
@@ -45,7 +45,7 @@ struct CoachOrb: View {
 
     private var orb: some View {
         // The mark carries fixed brand colour; never tint it.
-        NorthBrand.mark
+        NorthBrand.markSmall
             .resizable()
             .scaledToFit()
             .padding(10)

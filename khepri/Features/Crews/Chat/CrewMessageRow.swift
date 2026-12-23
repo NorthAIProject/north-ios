@@ -47,7 +47,7 @@ struct CrewMessageRow: View {
                 }
         default:
             // A kind this build does not know: say so rather than guess.
-            header(details: Text("Update Khepri to see this").italic().foregroundStyle(.secondary))
+            header(details: Text("Update Rumosol to see this").italic().foregroundStyle(.secondary))
                 .padding(.horizontal, 16)
                 .padding(.vertical, 6)
         }

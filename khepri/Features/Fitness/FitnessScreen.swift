@@ -76,7 +76,7 @@ private struct ConnectHealthCard: View {
                 .font(.north(.headline))
                 .foregroundStyle(.pink)
             Text(available
-                 ? String(localized: "Nothing from Apple Health yet. Allow Khepri to read steps, workouts and VO2 max to fill this in.")
+                 ? String(localized: "Nothing from Apple Health yet. Allow Rumosol to read steps, workouts and VO2 max to fill this in.")
                  : String(localized: "Apple Health is not available on this device."))
                 .font(.north(.subheadline))
                 .foregroundStyle(.secondary)

@@ -25,14 +25,14 @@ enum FacebookConnectResult: Equatable {
         case .connected: nil
         case .cancelled: String(localized: "Facebook was not connected.")
         case .expired: String(localized: "That took too long. Try connecting again.")
-        case .taken: String(localized: "This Facebook account is already connected to another Khepri account.")
+        case .taken: String(localized: "This Facebook account is already connected to another Rumosol account.")
         case .failed: String(localized: "Facebook did not connect. Try again in a moment.")
         }
     }
 }
 
 /// Facebook friends: connect through Facebook's own sign-in, the same way as
-/// Strava, and see which of your Facebook friends are on Khepri. The server
+/// Strava, and see which of your Facebook friends are on Rumosol. The server
 /// keeps no Facebook token, so finding them again means connecting again.
 struct FacebookFriendsScreen: View {
     /// Your invite link, offered when nobody was found.
@@ -57,7 +57,7 @@ struct FacebookFriendsScreen: View {
                         Button("Connect Facebook") { Task { await connect() } }
                             .disabled(working || !facebook.configured)
                     } footer: {
-                        Text("Opens Facebook to sign in. Friends who also connected Facebook to Khepri show here. Nothing is posted to Facebook.")
+                        Text("Opens Facebook to sign in. Friends who also connected Facebook to Rumosol show here. Nothing is posted to Facebook.")
                     }
                 }
             } else if error == nil {
@@ -81,11 +81,11 @@ struct FacebookFriendsScreen: View {
         if people.isEmpty {
             Section {
                 (facebook.importedAt == nil
-                    ? Text("Tap Find Again to see which of your Facebook friends are on Khepri.")
-                    : Text("None of your Facebook friends have connected Khepri yet."))
+                    ? Text("Tap Find Again to see which of your Facebook friends are on Rumosol.")
+                    : Text("None of your Facebook friends have connected Rumosol yet."))
                     .foregroundStyle(.secondary)
                 if let inviteURL {
-                    ShareLink(item: inviteURL, message: Text("Join me on Khepri")) {
+                    ShareLink(item: inviteURL, message: Text("Join me on Rumosol")) {
                         Label("Share Your Invite Link", systemImage: "square.and.arrow.up")
                     }
                 }
@@ -96,7 +96,7 @@ struct FacebookFriendsScreen: View {
                     MatchRow(match: match) { follow(match) }
                 }
             } header: {
-                Text("On Khepri")
+                Text("On Rumosol")
             } footer: {
                 if let at = facebook.importedAt {
                     Text("Found \(at.formatted(.relative(presentation: .named))).")

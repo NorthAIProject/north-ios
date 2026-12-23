@@ -18,7 +18,7 @@ protocol FriendsServicing: Sendable {
     func removeFollower(_ userID: String) async throws
     func block(_ userID: String) async throws
     func unblock(_ userID: String) async throws
-    /// People already on Khepri among SHA-256 hex digests of contact emails
+    /// People already on Rumosol among SHA-256 hex digests of contact emails
     /// and phone numbers, at most `ContactMatching.chunkSize` of them.
     func matchContacts(_ hashes: ContactHashes) async throws -> [ContactMatch]
     /// Your verified number, and the one a code is waiting for, if any.

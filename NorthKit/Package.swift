@@ -1,7 +1,7 @@
 // swift-tools-version: 6.2
 import PackageDescription
 
-// NorthKit holds what every Khepri surface shares. The iOS app and its widgets
+// NorthKit holds what every Rumosol surface shares. The iOS app and its widgets
 // link it now; watchOS and macOS will link the same package.
 //
 //   NorthKit  design tokens: colours, fonts, radii

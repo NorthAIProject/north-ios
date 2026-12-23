@@ -8,7 +8,7 @@ struct AIConsentDisclosure: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
-            Text("Khepri's coach, reports, meal and training plans are written by AI models run by other companies. To answer you, Khepri sends them your data.")
+            Text("Rumosol's coach, reports, meal and training plans are written by AI models run by other companies. To answer you, Rumosol sends them your data.")
 
             VStack(alignment: .leading, spacing: 12) {
                 Text("What is sent").font(.headline)
@@ -32,7 +32,7 @@ struct AIConsentDisclosure: View {
                     .foregroundStyle(.secondary)
             }
 
-            Text("Your data is used to answer you and to run these features. Khepri does not sell it or use it for advertising.")
+            Text("Your data is used to answer you and to run these features. Rumosol does not sell it or use it for advertising.")
 
             Link("Read the privacy policy", destination: AppEnvironment.privacyURL)
         }

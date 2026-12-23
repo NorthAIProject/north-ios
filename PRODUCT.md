@@ -12,13 +12,13 @@ People working on their own training, nutrition, sleep and mood who want one coa
 
 ## Product Purpose
 
-Khepri is an operating system for personal growth: one AI coach with one long-term memory across web, iOS, Telegram and MCP. It holds goals, training, nutrition plans, photos, documents and every check-in, and turns them into plans, nudges and insights. Success is a user who comes back daily because the coach already knows the context, not because the app nags.
+Rumosol is an operating system for personal growth: one AI coach with one long-term memory across web, iOS, Telegram and MCP. It holds goals, training, nutrition plans, photos, documents and every check-in, and turns them into plans, nudges and insights. Success is a user who comes back daily because the coach already knows the context, not because the app nags.
 
 The iOS app is the capture-first surface: Today, the coach, training sessions, check-ins, Apple Health, widgets, Siri and notifications. The signed-out landing, sign-in and onboarding screens follow the brand register; everything behind sign-in is product.
 
 ## Brand Personality
 
-Precise, calm, knowledgeable. A sports scientist with a long memory: data-led, quiet confidence, never hype. Motto "A brighter you": optimism is carried by the solar brand (navy and gold, winged emblem, Marcellus wordmark), not by exclamation marks. The coach speaks plainly, cites what it knows about the user, and admits uncertainty.
+Precise, calm, knowledgeable. A sports scientist with a long memory: data-led, quiet confidence, never hype. Motto "A brighter you": optimism is carried by the solar brand (navy and gold, ring and sun emblem, Marcellus wordmark), not by exclamation marks. The coach speaks plainly, cites what it knows about the user, and admits uncertainty.
 
 ## Anti-references
 

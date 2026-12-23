@@ -221,7 +221,7 @@ private struct FormCheckDetail: View {
                         .padding(.vertical, 4)
                     } footer: {
                         if check.method == "stills", let count = check.frames?.count, count > 0 {
-                            Text("Khepri looked at \(count) stills from your clip. It judges positions, not speed.")
+                            Text("Rumosol looked at \(count) stills from your clip. It judges positions, not speed.")
                         }
                     }
                     if !result.issues.isEmpty {

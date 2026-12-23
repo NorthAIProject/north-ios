@@ -92,7 +92,7 @@ struct QuickCoachOverlay: View {
 
     private var header: some View {
         HStack(spacing: 8) {
-            NorthBrand.mark
+            NorthBrand.markSmall
                 .resizable()
                 .scaledToFit()
                 .padding(6)

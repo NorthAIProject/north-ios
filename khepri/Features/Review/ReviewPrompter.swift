@@ -21,7 +21,7 @@ final class ReviewPrompter {
     static let firstSessionGuard: TimeInterval = 24 * 60 * 60
     static let cooldown: TimeInterval = 120 * 24 * 60 * 60
 
-    /// Settings → "Ask me to rate Khepri". On by default.
+    /// Settings → "Ask me to rate Rumosol". On by default.
     var isEnabled: Bool {
         didSet { defaults.set(isEnabled, forKey: Self.enabledKey) }
     }

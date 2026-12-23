@@ -14,7 +14,7 @@ APP_BUNDLE_ID = "com.fernandocorreia.khepri"
 VARIANTS = {
   "Debug" => {
     "PRODUCT_BUNDLE_IDENTIFIER" => APP_BUNDLE_ID,
-    "APP_DISPLAY_NAME" => "Khepri Dev",
+    "APP_DISPLAY_NAME" => "Rumosol Dev",
     # $() stops xcconfig-style parsing from reading // as a comment.
     "API_BASE_URL" => "http:/$()/localhost:8090",
     "APS_ENVIRONMENT" => "development",
@@ -22,7 +22,7 @@ VARIANTS = {
   },
   "Beta" => {
     "PRODUCT_BUNDLE_IDENTIFIER" => "#{APP_BUNDLE_ID}.beta",
-    "APP_DISPLAY_NAME" => "Khepri Beta",
+    "APP_DISPLAY_NAME" => "Rumosol Beta",
     "API_BASE_URL" => "https:/$()/kheprios.com",
     "APS_ENVIRONMENT" => "production",
     "KHEPRI_KEYCHAIN_GROUP" => "$(AppIdentifierPrefix)#{APP_BUNDLE_ID}.beta.shared",
@@ -31,7 +31,7 @@ VARIANTS = {
   },
   "Release" => {
     "PRODUCT_BUNDLE_IDENTIFIER" => APP_BUNDLE_ID,
-    "APP_DISPLAY_NAME" => "Khepri",
+    "APP_DISPLAY_NAME" => "Rumosol",
     "API_BASE_URL" => "https:/$()/kheprios.com",
     "APS_ENVIRONMENT" => "production",
     "KHEPRI_KEYCHAIN_GROUP" => "$(AppIdentifierPrefix)#{APP_BUNDLE_ID}.shared",
@@ -51,17 +51,17 @@ APP_SETTINGS = {
   # Usage strings iOS shows in its permission prompts. Required: asking for
   # Health access without them crashes the app.
   "INFOPLIST_KEY_NSHealthShareUsageDescription" =>
-    "Khepri reads your workouts, activity, heart rate, breathing, blood oxygen, mindful minutes, sleep and weight so your coach can see how training and recovery are going.",
+    "Rumosol reads your workouts, activity, heart rate, breathing, blood oxygen, mindful minutes, sleep and weight so your coach can see how training and recovery are going.",
   # The workout on the Lock Screen and in the Dynamic Island.
   "INFOPLIST_KEY_NSSupportsLiveActivities" => "YES",
   # Only HTTPS and Apple's own crypto, which are exempt: answers App Store
   # Connect's export-compliance question so builds reach testers unprompted.
   "INFOPLIST_KEY_ITSAppUsesNonExemptEncryption" => "NO",
   "INFOPLIST_KEY_NSHealthUpdateUsageDescription" =>
-    "Khepri saves workouts you finish in the app to Apple Health.",
+    "Rumosol saves workouts you finish in the app to Apple Health.",
   # Dictation: the microphone, and Apple's on-device speech recognition.
   "INFOPLIST_KEY_NSMicrophoneUsageDescription" =>
-    "Khepri listens only while the microphone button is on, to turn what you say into text.",
+    "Rumosol listens only while the microphone button is on, to turn what you say into text.",
   "INFOPLIST_KEY_NSSpeechRecognitionUsageDescription" =>
     "Your words are turned into text on this iPhone so you can speak to your coach instead of typing.",
 }.freeze
@@ -91,7 +91,6 @@ app.build_configurations.each do |config|
   config.base_configuration_reference = base
   settings = config.build_settings
   APP_SETTINGS.merge(VARIANTS.fetch(config.name)).each { |k, v| settings[k] = v }
-  # The 3D emblem and mascot ship in every configuration since 2026-11-13.
   settings.delete("EXCLUDED_SOURCE_FILE_NAMES")
   %w[MACOSX_DEPLOYMENT_TARGET XROS_DEPLOYMENT_TARGET ENABLE_APP_SANDBOX
      ENABLE_HARDENED_RUNTIME ENABLE_USER_SELECTED_FILES].each { |k| settings.delete(k) }
@@ -103,7 +102,6 @@ project.targets.reject { |t| t == app }.each do |target|
     s = config.build_settings
     if target.name == "khepriTests"
       s["SWIFT_ACTIVE_COMPILATION_CONDITIONS"] = "BETA $(inherited)" if config.name == "Beta"
-      # The 3D emblem and mascot ship in every configuration since 2026-11-13.
       s.delete("EXCLUDED_SOURCE_FILE_NAMES")
     end
     s["SUPPORTED_PLATFORMS"] = "iphoneos iphonesimulator"

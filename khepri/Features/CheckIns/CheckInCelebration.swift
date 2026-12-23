@@ -44,18 +44,18 @@ struct CheckInReplyNote: Equatable {
     }
 }
 
-/// The card a moment earns: Khepri, the moment's symbol, a title and
+/// The card a moment earns: Rumosol, the moment's symbol, a title and
 /// a line.
 struct CheckInMomentCard: View {
     let moment: CheckInCelebration.Moment
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            // Khepri celebrating with you: still, so a stack of cards doesn't bob.
+            // Rumosol celebrating with you: still, so a stack of cards doesn't bob.
             KhepriMascot(.success, hovers: false)
                 .padding(4)
                 .frame(width: 44, height: 44)
-                .background(Color(.secondarySystemFill), in: Circle())
+                .background(KhepriMascot.plate, in: Circle())
             VStack(alignment: .leading, spacing: 4) {
                 Label(moment.title, systemImage: CheckInCelebration.symbol(for: moment.kind))
                     .font(.headline)

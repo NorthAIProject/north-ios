@@ -132,6 +132,10 @@ struct RouterTests {
         // leads; khepri://progress is still the Progress tab.
         ("/app/progress", .section("progress-check")),
         ("https://kheprios.com/app/progress", .section("progress-check")),
+        ("https://rumosol.com/app/training/abc", .tab(.training)),
+        ("https://rumosol.com/i/k7m2p9qx4r", .invite("k7m2p9qx4r")),
+        ("https://rumosol.com/i/c/q8w3n5k2ht", .crewJoin("q8w3n5k2ht")),
+        ("https://rumosol.com/app/progress", .section("progress-check")),
         ("khepri://progress", .tab(.progress)),
         ("khepri://progress-check", .section("progress-check")),
         ("/app/insights", .tab(.progress)),
@@ -142,6 +146,7 @@ struct RouterTests {
 
     @Test func leavesForeignLinksAlone() throws {
         #expect(AppRouter.destination(for: try #require(URL(string: "https://example.com/app/chat"))) == nil)
+        #expect(AppRouter.destination(for: try #require(URL(string: "https://rumosol.com.example.com/app/chat"))) == nil)
         #expect(AppRouter.destination(for: try #require(URL(string: "khepri://nowhere"))) == nil)
     }
 

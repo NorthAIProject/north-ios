@@ -10,7 +10,7 @@ struct LockScreenWidget: Widget {
             KhepriAccessoryView(entry: entry)
                 .containerBackground(.fill.tertiary, for: .widget)
         }
-        .configurationDisplayName("Khepri")
+        .configurationDisplayName("Rumosol")
         .description("Water, your streak and your next workout.")
         .supportedFamilies([.accessoryCircular, .accessoryRectangular, .accessoryInline])
     }

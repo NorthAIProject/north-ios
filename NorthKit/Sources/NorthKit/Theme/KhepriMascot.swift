@@ -1,12 +1,12 @@
 #if canImport(UIKit)
 import SwiftUI
 
-/// Khepri, the robotic scarab companion of the 2026-10-30 brand (navy armour,
-/// gold trim, a solar core in its chest).
+/// The Rumosol companion: a small navy robot with gold trim, a solar core in
+/// its chest and a glowing orb above its head.
 ///
-/// Only the idle pose is drawn: it is cut from the brand reference image. The
-/// other moods are the same art moved and lit differently. Distinct poses are
-/// tracked as follow-up work; when one lands, map its mood in `image`.
+/// Only the idle pose is drawn. The other moods are the same art moved and lit
+/// differently. The orb washes out on a light ground, so place the mascot on
+/// `plate` wherever the background can be light.
 ///
 /// Motion is a slow hover and a pulse of warm light. Both stop under Reduce
 /// Motion. The view is decorative: every surface it appears on already says
@@ -15,6 +15,13 @@ public struct KhepriMascot: View {
     public enum Mood: Sendable, CaseIterable {
         case idle, listening, thinking, success, encouragement, notification, error, sleeping
     }
+
+    /// The dark ground the mascot stands on, the same in light and dark mode:
+    /// Midnight to Obsidian, as on the app icon.
+    public static let plate = LinearGradient(
+        colors: [Color(red: 0.071, green: 0.110, blue: 0.169), Color(red: 0.043, green: 0.067, blue: 0.110)],
+        startPoint: .top, endPoint: .bottom
+    )
 
     private let mood: Mood
     private let hovers: Bool
@@ -94,6 +101,7 @@ private enum MascotPhase: CaseIterable {
         ForEach(KhepriMascot.Mood.allCases, id: \.self) { mood in
             VStack {
                 KhepriMascot(mood).frame(width: 96, height: 96)
+                    .background(KhepriMascot.plate, in: Circle())
                 Text(String(describing: mood)).font(.caption)
             }
         }

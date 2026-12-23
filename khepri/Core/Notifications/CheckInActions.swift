@@ -158,7 +158,7 @@ enum CheckInNotificationFlow {
             content = UNMutableNotificationContent()
             content.threadIdentifier = thread
             content.title = String(localized: "Could not check in")
-            content.body = String(localized: "Tap to finish it in Khepri.")
+            content.body = String(localized: "Tap to finish it in Rumosol.")
             content.userInfo = ["url": CheckInActions.url(mood: mood).absoluteString]
         }
         await post(content)

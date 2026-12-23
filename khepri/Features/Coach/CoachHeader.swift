@@ -2,7 +2,7 @@ import NorthKit
 import SwiftUI
 import UIKit
 
-/// The coach's header, after Loci's Muse chat: Khepri's mark in a circle, a
+/// The coach's header, after Loci's Muse chat: Rumosol's mark in a circle, a
 /// pill naming it and saying what it is doing, a circle button on the left
 /// and a "New chat" pill on the right.
 ///
@@ -108,7 +108,7 @@ enum CoachHeaderMetrics {
     static let pill = Color(.secondarySystemFill)
 }
 
-/// Khepri's mark: the same art in every state, with a ring for the mood. It
+/// Rumosol's mark: the same art in every state, with a ring for the mood. It
 /// never floats or bobs; finishing a reply earns one small pop.
 struct CoachAvatar: View {
     var mood: CoachMood = .idle

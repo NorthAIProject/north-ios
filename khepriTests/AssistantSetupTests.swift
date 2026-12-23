@@ -5,9 +5,9 @@ import Testing
 struct AssistantSetupTests {
     private let url = "https://kheprios.com/mcp"
 
-    @Test func messageNamesKhepriTheURLAndWhereTheKeyGoes() {
+    @Test func messageNamesTheAppTheURLAndWhereTheKeyGoes() {
         let message = AssistantSetup.message(connectorURL: url)
-        #expect(message.contains("custom connector named Khepri"))
+        #expect(message.contains("custom connector named Rumosol"))
         #expect(message.contains("streamable HTTP at https://kheprios.com/mcp."))
         #expect(message.contains("\"Authorization: Bearer <key>\""))
         #expect(message.contains("secure credential prompt"))

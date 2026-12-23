@@ -48,7 +48,7 @@ enum AppDestination: Equatable {
     /// the web's link to a crew. No channel opens the crew's default one.
     case crewChannel(crewID: String, channelID: String?)
     /// One exercise, shown as a sheet over whatever is open: Spotlight, or
-    /// "Show push-up in Khepri".
+    /// "Show push-up in Rumosol".
     case exercise(String)
     /// The exercises that train one muscle region, as a sheet over whatever
     /// is open: where a tap on the body figure leads.
@@ -230,6 +230,9 @@ final class AppRouter {
         return true
     }
 
+    /// The web app's hosts. Links already sent out keep the first one.
+    private static let webHosts: Set<String> = ["kheprios.com", "rumosol.com"]
+
     /// Maps both forms onto a destination:
     ///
     ///     khepri://today           → Today tab
@@ -247,7 +250,7 @@ final class AppRouter {
         let parts: [String]
         if url.scheme == "khepri" {
             parts = ([url.host()].compactMap { $0 } + url.pathComponents).filter { $0 != "/" }
-        } else if url.scheme == nil || url.host() == "kheprios.com" {
+        } else if url.scheme == nil || webHosts.contains(url.host() ?? "") {
             parts = url.pathComponents.filter { $0 != "/" }.drop { $0 == "app" }.map { $0 }
             // The web's /app/progress is the progress-check page, where its
             // reminder leads; the Progress tab is the web's /app/insights.

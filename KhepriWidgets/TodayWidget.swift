@@ -170,7 +170,7 @@ struct WidgetMessage: View {
     let signedIn: Bool
 
     var body: some View {
-        (signedIn ? Text("Khepri could not be reached.") : Text("Open Khepri to sign in."))
+        (signedIn ? Text("Rumosol could not be reached.") : Text("Open Rumosol to sign in."))
             .font(.subheadline)
             .foregroundStyle(.secondary)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)

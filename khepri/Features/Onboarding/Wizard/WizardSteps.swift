@@ -9,14 +9,17 @@ struct WelcomeStep: View {
     var body: some View {
         WizardChrome(
             headline: model.user.displayName.isEmpty
-                ? String(localized: "Welcome to Khepri")
+                ? String(localized: "Welcome to Rumosol")
                 : String(localized: "Welcome, \(model.user.displayName)"),
             subhead: String(localized: "A coach that remembers, across your goals, training, health and days. Four questions, then you are in."),
             primary: String(localized: "Get Started"),
             onPrimary: next
         ) {
             // The first meeting: the companion, not the logo.
-            Mascot3DView(size: 200)
+            KhepriMascot(.idle)
+                .frame(width: 180, height: 180)
+                .padding(28)
+                .background(KhepriMascot.plate, in: Circle())
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 24)
         }

@@ -103,7 +103,7 @@ struct GoalEntityQuery: EntityStringQuery {
 }
 
 /// What a Spotlight tap on an exercise runs, and what "Show push-up in
-/// Khepri" asks for.
+/// Rumosol" asks for.
 struct OpenExerciseIntent: OpenIntent {
     static let title: LocalizedStringResource = "Show Exercise"
     static let description = IntentDescription("Opens an exercise with its steps and form cues.")

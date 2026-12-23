@@ -1,7 +1,7 @@
 import SwiftUI
 import WidgetKit
 
-/// Everything Khepri shows outside the app: the workout Live Activity, the
+/// Everything Rumosol shows outside the app: the workout Live Activity, the
 /// Today widget on the Home Screen, and the Lock Screen accessories, check-in
 /// among them.
 @main
