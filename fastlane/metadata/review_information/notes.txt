@@ -1,8 +1,8 @@
-Rumosol is the new name of Khepri, from version 1.0.4: same app, bundle ID, developer and accounts. The website and support pages are still on kheprios.com.
+Rumosol is the new name of Khepri, from version 1.0.4: same app, bundle ID, developer and accounts. The website and support pages are now on rumosol.com; the app still talks to its server at kheprios.com.
 
 Sign in with the demo account above (email and password). It is seeded with a training plan, goals, check-ins and a coach conversation, so every tab has content.
 
-AI data sharing (guidelines 5.1.1(i) and 5.1.2(i)): right after sign-in, before anything is sent, "Share your data with AI?" says what data is sent and names each company that receives it. It offers Allow and Don't Allow. The server refuses every AI call, including background work, for an account that has not chosen Allow; the rest of the app keeps working. The answer can be changed at More > Settings > AI Data Sharing. The privacy policy (https://kheprios.com/privacy) lists the same data and companies. The demo account has not answered, so you will see the screen on first sign-in.
+AI data sharing (guidelines 5.1.1(i) and 5.1.2(i)): right after sign-in, before anything is sent, "Share your data with AI?" says what data is sent and names each company that receives it. It offers Allow and Don't Allow. The server refuses every AI call, including background work, for an account that has not chosen Allow; the rest of the app keeps working. The answer can be changed at More > Settings > AI Data Sharing. The privacy policy (https://rumosol.com/privacy) lists the same data and companies. The demo account has not answered, so you will see the screen on first sign-in.
 
 Permissions (guideline 5.1.1(iv)): the microphone, Apple Health and notification explainers have a single Continue button that always leads to the iOS prompt.
 
@@ -10,7 +10,7 @@ Where to look:
 - Today: the body figure shows the muscles trained in the last 7 days. Tap a highlighted muscle to see when it was last trained and open its exercises. "Your week" opens a 7 or 30 day recap that can be shared.
 - Coach tab: ask anything, e.g. "How do I do a push-up?" to see the inline exercise card.
 - Training tab: the plan, a day's exercises with animations, and "Start Workout" (Live Activity).
-- Progress tab: charts from check-ins and, if connected, Apple Health. Training Stats is under More at the end of that list.
+- Progress tab: charts from check-ins and, if connected, Apple Health. Training Stats opens from the bottom of this same Progress screen (not from the More tab).
 - More > Nutrition > Plans > Build with AI: the coach builds a meal plan from a goal, meals per day and foods to leave out; it is shown for review before anything is saved.
 - More > Progress check: photos and measurements. Photos are only sent for an estimate after the screen names the AI provider, and estimates are labelled as such.
 - More > Daily Post: one short post a day, written by AI and marked "AI-written". Readers can only give kudos; there are no comments or user posts.

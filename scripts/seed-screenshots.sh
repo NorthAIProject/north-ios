@@ -19,7 +19,7 @@ set -euo pipefail
 export SHOTS_API="${SHOTS_API:-http://localhost:8090}" SHOTS_PG="${SHOTS_PG:-north-client-postgres-1}" SHOTS_DB="${SHOTS_DB:-north}"
 case "$SHOTS_API" in http://localhost:*|http://127.0.0.1:*) ;; *) echo "SHOTS_API must be local" >&2; exit 1 ;; esac
 python3 - <<'PY'
-import datetime as dt, json, os, random, secrets, subprocess, sys, time, urllib.request, uuid
+import datetime as dt, json, os, random, secrets, subprocess, sys, time, urllib.request, uuid, zlib
 base = os.environ["SHOTS_API"].rstrip("/") + "/api/v1"
 random.seed(7)
 
@@ -129,6 +129,9 @@ call("PUT", f"/goals/{swim['id']}/milestones/{mid}/status", ana, {"status": "com
 for giver, t in [("Alex", token)] + [(n, f["token"]) for n, f in friends.items()]:
     for item in call("GET", "/feed", t)["items"]:
         if item["mine"]:
+            continue
+        # Nobody cheers everything, so the counts differ.
+        if giver != "Alex" and zlib.crc32(f"{giver}{item['title']}".encode()) % 5 < 2:
             continue
         if giver == "Alex" and item["kind"] == "streak_reached":
             continue

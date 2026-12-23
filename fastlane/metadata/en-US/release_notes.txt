@@ -2,7 +2,7 @@ Khepri is now Rumosol. Same app, same account, same data, with a new name, icon 
 
 Also new:
 - Training Stats, under Progress: what changed this month, sessions planned and done, the trend in each lift's estimated max, and the sets each muscle got against your plan.
-- One import for any plan. Pick a file or photo with a workout plan, a meal plan or both, check what was read, then save.
+- One import for workout and meal plans. Pick a file or photo with a workout plan, a meal plan or both, check what was read, then save.
 - Trained without the app? Mark the plan day as done.
 - Fixed: an exercise you swap now shows right away, and imported plans with no set counts can be trained.
 - Connect your AI assistant in Settings, to ask about your own data. Optional.
