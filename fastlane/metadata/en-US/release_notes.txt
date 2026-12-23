@@ -1,6 +1,8 @@
-Fixed: Khepri closed right after opening on iPhones running iOS 26. Sorry to everyone who hit it.
+Khepri is now Rumosol. Same app, same account, same data, with a new name, icon and look.
 
-Also in this version, crew chat:
-- Every crew has its own chat, with channels, replies, reactions, edits, pinned messages and @mentions.
-- Unread badges on More, Crews and each crew, and crew notifications you can answer from the notification.
-- Crew rules to agree before your first message, and every message can be reported or its author blocked.
+Also new:
+- Training Stats, under Progress: what changed this month, sessions planned and done, the trend in each lift's estimated max, and the sets each muscle got against your plan.
+- One import for workout and meal plans. Pick a file or photo with a workout plan, a meal plan or both, check what was read, then save.
+- Trained without the app? Mark the plan day as done.
+- Fixed: an exercise you swap now shows right away, and imported plans with no set counts can be trained.
+- Connect your AI assistant in Settings, to ask about your own data. Optional.

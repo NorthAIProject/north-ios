@@ -1,13 +1,19 @@
-Khepri is a coach that knows you. It remembers what you told it last month, sees how you slept and trained, and helps you take the next small step toward the goals you set.
+Rumosol is a coach that knows you. It remembers what you told it last month, sees how you slept and trained, and helps you take the next small step toward the goals you set.
 
 A COACH WITH MEMORY
-Talk it through by text or voice. Khepri remembers what matters to you and what it learned from past conversations. You approve, pin or forget anything it keeps. Every week it writes you a short review of how things went. If you want, your coach messages you first: it can make a session lighter when recovery is low, or offer to move one you missed, and you answer straight from the notification.
+Talk it through by text or voice. Rumosol remembers what matters to you and what it learned from past conversations. You approve, pin or forget anything it keeps. Every week it writes you a short review of how things went. If you want, your coach messages you first: it can make a session lighter when recovery is low, or offer to move one you missed, and you answer straight from the notification.
 
 TRAINING THAT FITS YOUR WEEK
-Tell it your level, your equipment, the days you can train and how long you have, and get a plan built around them. Every exercise comes with an animated demonstration, cues and the muscles it works. Log sets, warm-ups and reps in reserve, rest between them, and see your session on the Lock Screen while you train. On Today, a body figure lights up the muscles you trained this week.
+Tell it your level, your equipment, the days you can train and how long you have, and get a plan built around them. Every exercise comes with an animated demonstration, cues and the muscles it works. Log sets, warm-ups and reps in reserve, rest between them, and see your session on the Lock Screen while you train. On Today, a body figure lights up the muscles you trained this week. Trained without the app? Mark the day as done.
+
+TRAINING STATS
+See what changed this month, the sessions you planned and did week by week, and the trend in each lift's estimated max. Sets per muscle sit next to the range your plan asked for. Open a lift for its records and rep bests.
+
+BRING THE PLAN YOU HAVE
+Import a workout plan, a meal plan or both from a PDF, a document, a spreadsheet or a photo. Check what was read, fix anything that is wrong, then save it.
 
 MEALS BUILT AROUND YOUR MACROS
-Tell the coach your goal, how many meals a day you want and the foods you won't eat, and it builds a meal plan that fits your macro target, day by day. Review it before you save it. Mark meals optional, add options, or import a plan you already have.
+Tell the coach your goal, how many meals a day you want and the foods you won't eat, and it builds a meal plan that fits your macro target, day by day. Review it before you save it. Mark meals optional or add options.
 
 PROGRESS YOU CAN SEE
 Progress checks: front, side and back photos with your measurements, a reminder when the next one is due, and your first and latest checks side by side. The body figure takes its shape from your latest check. A recap of your week or month shows what you did, ready to share or post to friends.
@@ -28,10 +34,14 @@ CONNECTED
 Workouts, steps, heart rate, sleep and weight come in from Apple Health, and rides and runs from Strava. Progress shows how each part of life is going, week by week.
 
 OUTSIDE THE APP
-Widgets for your next workout, your streak and today's water. Log a glass without opening the app. Say "Capture in Khepri" and log water, sleep or a check-in in one sentence.
+Widgets for your next workout, your streak and today's water. Log a glass without opening the app. Say "Capture in Rumosol" and log water, sleep or a check-in in one sentence.
 
 YOUR WAY
 In English, Spanish and Portuguese (Portugal and Brazil), in light or dark mode, or following your iPhone.
 
 YOUR DATA
 Export everything whenever you like, or delete your account from Settings. Your health data is used to coach you and nothing else.
+
+Connect Rumosol to MCP-compatible AI assistants to ask questions about your own data. Optional; you control access and can revoke it anytime.
+
+Rumosol was called Khepri before version 1.0.4. Your account and your data are the same.

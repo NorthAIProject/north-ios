@@ -1,1 +1,1 @@
-habit,workout,training,goals,meal plan,macros,check-in,streak,sleep,water,strava,wellness,progress
+habit,workout,training,goals,meal plan,macros,check-in,streak,sleep,water,khepri,wellness,progress

@@ -1,14 +1,16 @@
+Rumosol is the new name of Khepri, from version 1.0.4: same app, bundle ID, developer and accounts. The website and support pages are now on rumosol.com; the app still talks to its server at kheprios.com.
+
 Sign in with the demo account above (email and password). It is seeded with a training plan, goals, check-ins and a coach conversation, so every tab has content.
 
-Since the 4 November rejection (guidelines 5.1.1(i) and 5.1.2(i)): right after sign-in, before anything is sent, a screen titled "Share your data with AI?" says what data is sent and names each company that receives it (the list comes from the server's configured providers). It offers Allow and Don't Allow. The server refuses every AI call, including background work, for an account that has not chosen Allow, so declining means nothing is sent; AI features stay off and the rest of the app keeps working. The answer can be changed at More > Settings > AI Data Sharing. The privacy policy (https://kheprios.com/privacy) lists the same data and companies. The demo account has not answered, so you will see the screen on first sign-in.
+AI data sharing (guidelines 5.1.1(i) and 5.1.2(i)): right after sign-in, before anything is sent, "Share your data with AI?" says what data is sent and names each company that receives it. It offers Allow and Don't Allow. The server refuses every AI call, including background work, for an account that has not chosen Allow; the rest of the app keeps working. The answer can be changed at More > Settings > AI Data Sharing. The privacy policy (https://rumosol.com/privacy) lists the same data and companies. The demo account has not answered, so you will see the screen on first sign-in.
 
-Since the 5 October rejection (guideline 5.1.1(iv)), the microphone, Apple Health and notification explainers have a single Continue button that always leads to the iOS permission prompt; none can be skipped or postponed, and none is labelled "Allow".
+Permissions (guideline 5.1.1(iv)): the microphone, Apple Health and notification explainers have a single Continue button that always leads to the iOS prompt.
 
 Where to look:
 - Today: the body figure shows the muscles trained in the last 7 days. Tap a highlighted muscle to see when it was last trained and open its exercises. "Your week" opens a 7 or 30 day recap that can be shared.
 - Coach tab: ask anything, e.g. "How do I do a push-up?" to see the inline exercise card.
 - Training tab: the plan, a day's exercises with animations, and "Start Workout" (Live Activity).
-- Progress tab: charts from check-ins and, if connected, Apple Health.
+- Progress tab: charts from check-ins and, if connected, Apple Health. Training Stats opens from the bottom of this same Progress screen (not from the More tab).
 - More > Nutrition > Plans > Build with AI: the coach builds a meal plan from a goal, meals per day and foods to leave out; it is shown for review before anything is saved.
 - More > Progress check: photos and measurements. Photos are only sent for an estimate after the screen names the AI provider, and estimates are labelled as such.
 - More > Daily Post: one short post a day, written by AI and marked "AI-written". Readers can only give kudos; there are no comments or user posts.
@@ -18,6 +20,7 @@ Where to look:
   - Report: long-press any message > Report, with a reason and an optional note. The message is hidden for the reporter at once, and for everyone once 2 or 3 members report it, depending on crew size. Each report reaches the developer by push and is reviewed in a moderation queue, where content can be removed and the author suspended from posting, within 24 hours.
   - Block: long-press a message > Block, or from the member list. The author's messages disappear for you at once.
 - More: goals, check-ins, reports, memories, knowledge, care, journal, decisions. Settings (More > Settings) holds Language, Appearance, Export My Data and, at the bottom, Delete Account.
+- More > Settings > Connections > Connect your AI assistant: an optional screen that shows the connector URL and a setup message the user can copy or share to their computer. The message never contains a key. Keys are created and revoked on the same screen, and nothing is connected unless the user does it.
 
 HealthKit: used to read workouts, activity, heart rate, sleep and weight for coaching, and to save workouts finished in the app. Nothing is used for advertising.
 Notifications: workout reminders are scheduled on the device; coaching nudges and coach messages arrive by push, and both can be turned off in Settings.

@@ -110,6 +110,9 @@ platform :ios do
       precheck_include_in_app_purchases: false,
       force: true, # skip interactive HTML preview
       skip_screenshots: !File.directory?("screenshots"),
+      # A new version starts with the last one's screenshots; without this,
+      # deliver adds to them and passes Apple's limit of 10.
+      overwrite_screenshots: true,
       skip_metadata: false,
       app_review_information: review_information
     )
@@ -246,6 +249,9 @@ platform :ios do
       submit_for_review: false,
       force: true,
       skip_screenshots: !File.directory?("screenshots"),
+      # A new version starts with the last one's screenshots; without this,
+      # deliver adds to them and passes Apple's limit of 10.
+      overwrite_screenshots: true,
       precheck_include_in_app_purchases: false,
       app_review_information: review_information
     )
