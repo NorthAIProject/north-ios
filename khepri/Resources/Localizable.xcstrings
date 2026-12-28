@@ -309,6 +309,72 @@
         }
       }
     },
+    "about %lld kcal" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "unas %lld kcal"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "cerca de %lld kcal"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "cerca de %lld kcal"
+          }
+        }
+      }
+    },
+    "Add to Today" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadir a hoy"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar a hoje"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar a hoje"
+          }
+        }
+      }
+    },
+    "Adding…" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadiendo…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionando…"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A adicionar…"
+          }
+        }
+      }
+    },
     "AI Assistants" : {
       "localizations" : {
         "es" : {
@@ -415,6 +481,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Peso corporal por dia"
+          }
+        }
+      }
+    },
+    "Change a weight and its calories follow. Swipe to take a food off the plate." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambia un peso y sus calorías se ajustan. Desliza para quitar un alimento del plato."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altere um peso e as calorias acompanham. Deslize para tirar um alimento do prato."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altera um peso e as calorias acompanham. Desliza para tirar um alimento do prato."
+          }
+        }
+      }
+    },
+    "Choose a Photo" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir una foto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolher uma foto"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolher uma fotografia"
           }
         }
       }
@@ -617,6 +727,28 @@
         }
       }
     },
+    "Estimate from a photo · %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimación a partir de una foto · %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimativa a partir de uma foto · %@"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimativa a partir de uma fotografia · %@"
+          }
+        }
+      }
+    },
     "Estimated max by day" : {
       "localizations" : {
         "es" : {
@@ -635,6 +767,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Máximo estimado por dia"
+          }
+        }
+      }
+    },
+    "Estimates calories and macros from a photo of your plate" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estima calorías y macros a partir de una foto de tu plato"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estima calorias e macros a partir de uma foto do seu prato"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estima calorias e macros a partir de uma fotografia do teu prato"
           }
         }
       }
@@ -771,6 +925,28 @@
         }
       }
     },
+    "No food was found in that photo. Try another one." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se encontró comida en esa foto. Prueba con otra."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma comida foi encontrada nessa foto. Tente outra."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi encontrada comida nessa fotografia. Experimenta outra."
+          }
+        }
+      }
+    },
     "No lifts logged yet. Enter the weight of each set during a workout and each lift's estimated max shows up here." : {
       "localizations" : {
         "es" : {
@@ -881,6 +1057,28 @@
         }
       }
     },
+    "On the plate" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En el plato"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No prato"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No prato"
+          }
+        }
+      }
+    },
     "Once connected, ask it things like:" : {
       "localizations" : {
         "es" : {
@@ -903,6 +1101,28 @@
         }
       }
     },
+    "One plate, taken from above or at an angle, works best." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funciona mejor con un solo plato, desde arriba o en ángulo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funciona melhor com um só prato, visto de cima ou em ângulo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funciona melhor com um só prato, visto de cima ou em ângulo."
+          }
+        }
+      }
+    },
     "Only your most trained lifts have a line here, and this one is not among them yet." : {
       "localizations" : {
         "es" : {
@@ -921,6 +1141,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Só os exercícios que mais treinas têm gráfico aqui, e este ainda não está entre eles."
+          }
+        }
+      }
+    },
+    "Photos of food can't be read right now. Describe what you ate in Log Food instead." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ahora no se pueden leer fotos de comida. Describe lo que comiste en Registrar comida."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agora não é possível ler fotos de comida. Descreva o que você comeu em Registrar comida."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agora não é possível ler fotografias de comida. Descreve o que comeste em Registar comida."
           }
         }
       }
@@ -1057,6 +1299,50 @@
         }
       }
     },
+    "Protein %lld g · Carbs %lld g · Fat %lld g" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proteína %1$lld g · Carbohidratos %2$lld g · Grasa %3$lld g"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proteína %1$lld g · Carboidratos %2$lld g · Gordura %3$lld g"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proteína %1$lld g · Hidratos %2$lld g · Gordura %3$lld g"
+          }
+        }
+      }
+    },
+    "Reading the photo…" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leyendo la foto…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lendo a foto…"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A ler a fotografia…"
+          }
+        }
+      }
+    },
     "Record day" : {
       "localizations" : {
         "es" : {
@@ -1101,6 +1387,72 @@
         }
       }
     },
+    "Rough estimate from a photo" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimación aproximada a partir de una foto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimativa aproximada a partir de uma foto"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimativa aproximada a partir de uma fotografia"
+          }
+        }
+      }
+    },
+    "Scan a meal from" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escanear una comida desde"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escanear uma refeição de"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digitalizar uma refeição a partir de"
+          }
+        }
+      }
+    },
+    "Scan Meal" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escanear comida"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escanear refeição"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digitalizar refeição"
+          }
+        }
+      }
+    },
     "Send setup to my computer" : {
       "localizations" : {
         "es" : {
@@ -1119,6 +1471,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enviar a configuração para o meu computador"
+          }
+        }
+      }
+    },
+    "Sends the photo to %@ to estimate calories and macros. Rumosol doesn't keep the photo, and nothing is logged until you add it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envía la foto a %@ para estimar calorías y macros. Rumosol no guarda la foto y no se registra nada hasta que lo añadas."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envia a foto para %@ para estimar calorias e macros. O Rumosol não guarda a foto e nada é registrado até você adicionar."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envia a fotografia para %@ para estimar calorias e macros. O Rumosol não guarda a fotografia e nada é registado até a adicionares."
+          }
+        }
+      }
+    },
+    "Sends the photo to %@, on your own key, to estimate calories and macros. Rumosol doesn't keep the photo, and nothing is logged until you add it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envía la foto a %@, con tu propia clave, para estimar calorías y macros. Rumosol no guarda la foto y no se registra nada hasta que lo añadas."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envia a foto para %@, com a sua própria chave, para estimar calorias e macros. O Rumosol não guarda a foto e nada é registrado até você adicionar."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envia a fotografia para %@, com a tua própria chave, para estimar calorias e macros. O Rumosol não guarda a fotografia e nada é registado até a adicionares."
           }
         }
       }
@@ -1207,6 +1603,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Séries por semana"
+          }
+        }
+      }
+    },
+    "Something off? Say so, like “the rice was 200 g”." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Algo no cuadra? Dilo, por ejemplo: «el arroz eran 200 g»."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Algo errado? É só dizer, por exemplo: “o arroz tinha 200 g”."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alguma coisa errada? Diz, por exemplo: “o arroz tinha 200 g”."
+          }
+        }
+      }
+    },
+    "That looks like a menu or a recipe. Take a photo of the food itself." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parece un menú o una receta. Haz una foto de la comida."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parece um cardápio ou uma receita. Tire uma foto da comida."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parece uma ementa ou uma receita. Tira uma fotografia à comida."
           }
         }
       }
@@ -1497,6 +1937,28 @@
         }
       }
     },
+    "Use Another Photo" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar otra foto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar outra foto"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar outra fotografia"
+          }
+        }
+      }
+    },
     "Week before" : {
       "localizations" : {
         "es" : {
@@ -1537,6 +1999,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Semana anterior: %@"
+          }
+        }
+      }
+    },
+    "Weight of %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peso de %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peso de %@"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peso de %@"
           }
         }
       }

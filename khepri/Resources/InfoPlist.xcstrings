@@ -68,25 +68,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rumosol uses the camera only when you photograph a workout or meal plan to import."
+            "value" : "Rumosol uses the camera only when you photograph a meal to estimate it, or a plan to import."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rumosol usa la cámara solo cuando fotografías un entreno o un plan de comidas para importarlo."
+            "value" : "Rumosol usa la cámara solo cuando fotografías una comida para estimarla o un plan para importarlo."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Rumosol usa a câmera apenas quando você fotografa um treino ou plano alimentar para importar."
+            "value" : "O Rumosol usa a câmera apenas quando você fotografa uma refeição para estimá-la ou um plano para importar."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Rumosol usa a câmara apenas quando fotografas um treino ou plano alimentar para importar."
+            "value" : "O Rumosol usa a câmara apenas quando fotografas uma refeição para a estimar ou um plano para importar."
           }
         }
       }

@@ -12,6 +12,10 @@ struct ImportSourcePicker: ViewModifier {
     var message = String(
         localized: "PDF, Word, text, CSV or Excel (.xlsx), JSON, or a photo of a printed plan. Up to 10 MB."
     )
+    /// Leaves out Files, for a caller that can only read a photo.
+    var photosOnly = false
+    /// The longest side a photo is sent at.
+    var longestSide = ImportFile.longestPhotoSide
     let onPick: (ImportFile) -> Void
     let onError: (String) -> Void
 
@@ -23,7 +27,9 @@ struct ImportSourcePicker: ViewModifier {
     func body(content: Content) -> some View {
         content
             .confirmationDialog(title, isPresented: $isPresented, titleVisibility: .visible) {
-                Button("Files") { browsingFiles = true }
+                if !photosOnly {
+                    Button("Files") { browsingFiles = true }
+                }
                 Button("Photo Library") { choosingPhoto = true }
                 if UIImagePickerController.isSourceTypeAvailable(.camera) {
                     Button("Take Photo") { takingPhoto = true }
@@ -63,13 +69,13 @@ struct ImportSourcePicker: ViewModifier {
     private func readPhoto(_ item: PhotosPickerItem) async {
         defer { photo = nil }
         guard let data = try? await item.loadTransferable(type: Data.self),
-              let file = await ImportFile.photo(data: data)
+              let file = await ImportFile.photo(data: data, longestSide: longestSide)
         else { return onError(String(localized: "That photo couldn't be read.")) }
         deliver(file)
     }
 
     private func readCapture(_ image: UIImage) async {
-        guard let file = await ImportFile.photo(image) else {
+        guard let file = await ImportFile.photo(image, longestSide: longestSide) else {
             return onError(String(localized: "That photo couldn't be read."))
         }
         deliver(file)
@@ -97,12 +103,15 @@ extension View {
     func importSourcePicker(
         _ title: String,
         message: String,
+        photosOnly: Bool = false,
+        longestSide: CGFloat = ImportFile.longestPhotoSide,
         isPresented: Binding<Bool>,
         onPick: @escaping (ImportFile) -> Void,
         onError: @escaping (String) -> Void
     ) -> some View {
         modifier(ImportSourcePicker(
-            isPresented: isPresented, title: title, message: message, onPick: onPick, onError: onError
+            isPresented: isPresented, title: title, message: message, photosOnly: photosOnly, longestSide: longestSide,
+            onPick: onPick, onError: onError
         ))
     }
 }

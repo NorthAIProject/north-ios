@@ -72,6 +72,8 @@ struct ConversationView: View {
                 proxy.scrollTo(bottom, anchor: .bottom)
             }
             .onChange(of: store.pendingApproval) {
+                // A plate and its total do not fit above the keyboard together.
+                if store.pendingApproval?.isMeal == true { composing = false }
                 withAnimation { proxy.scrollTo(bottom, anchor: .bottom) }
             }
         }
@@ -296,21 +298,33 @@ struct ApprovalCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Label("Your coach wants to", systemImage: "hand.raised")
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(NorthColor.agent)
+            // A plate is an answer to their photo, so it isn't put as a request.
+            if !approval.isMeal {
+                Label("Your coach wants to", systemImage: "hand.raised")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(NorthColor.agent)
+            }
             ForEach(approval.calls, id: \.summary) { call in
-                Text(call.summary)
-                    .font(.subheadline)
+                if let meal = call.meal {
+                    MealEstimateSummary(meal: meal)
+                } else {
+                    Text(call.summary)
+                        .font(.subheadline)
+                }
+            }
+            if approval.isMeal {
+                Text("Something off? Say so, like “the rice was 200 g”.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
             HStack {
                 Button("Not Now") { onDecide(false) }
                     .buttonStyle(.bordered)
                 Button { onDecide(true) } label: {
                     if isBusy {
-                        ProgressView().accessibilityLabel("Allowing")
+                        ProgressView().accessibilityLabel(approval.isMeal ? "Adding…" : "Allowing")
                     } else {
-                        Text("Allow")
+                        Text(approval.isMeal ? "Add to Today" : "Allow")
                     }
                 }
                 .northProminentButton()

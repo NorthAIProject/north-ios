@@ -46,6 +46,33 @@ struct ConversationStoreTests {
         #expect(store.dataChanges == 2, "on approval, and again once the tools' reply ends")
     }
 
+    /// Any other card holds the composer; a plate's is corrected by typing.
+    @Test func aPlateIsCorrectedByTypingPastItsCard() async throws {
+        let meal = MealEstimate(name: "Rice", items: [.init(name: "Rice", grams: 100, calories: 128, proteinG: 3, carbG: 28, fatG: 0)],
+                                totals: .init(calories: 128, proteinG: 3, fatG: 0, carbG: 28), confidence: "low")
+        let plate = ToolApproval(messageId: "m9", calls: [.init(name: "log_meal_estimate", summary: "Add Rice", meal: meal)])
+        let store = ConversationStore(
+            conversationID: "c1", title: "", coach: FakeCoach(reply: [.approval(plate), .done(messageID: nil)])
+        )
+        await store.load()
+        store.send("What is this?")
+        try await waitUntilReady(store)
+        #expect(store.pendingApproval == plate && store.canSendMessage("The rice was 200 g"))
+
+        store.send("The rice was 200 g")
+        #expect(store.pendingApproval == nil, "the old plate must not stay on offer")
+        try await waitUntilReady(store)
+
+        let write = ToolApproval(messageId: "m9", calls: [.init(name: "create_workout_plan", summary: "Create a 4-day plan")])
+        let other = ConversationStore(
+            conversationID: "c2", title: "", coach: FakeCoach(reply: [.approval(write), .done(messageID: nil)])
+        )
+        await other.load()
+        other.send("Make me a plan")
+        try await waitUntilReady(other)
+        #expect(!other.canSendMessage("Make it 3 days"))
+    }
+
     @Test func aSecondTapWhileAllowingSendsNothing() async throws {
         let approval = ToolApproval(messageId: "m9", calls: [.init(name: "create_workout_plan", summary: "Create a 4-day plan")])
         let coach = FakeCoach(reply: [.approval(approval), .done(messageID: nil)], resume: [.token("Done."), .done(messageID: "stored-2")])
