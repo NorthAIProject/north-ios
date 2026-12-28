@@ -14,7 +14,7 @@ fastlane/screenshots/en-US/, which deliver sorts by pixel size: 1320x2868 is
 the 6.9" iPhone slot, 2064x2752 the 13" iPad slot. Needs Pillow.
 
 Design/Store/rumosol-lockup-dark.png is the brand kit's horizontal lockup for
-dark grounds (north/marketing/assets/rumosol-kit), rendered 1200 px wide.
+dark grounds (north/marketing/assets/rumosol-orbit-kit), rendered 1200 px wide.
 """
 import os
 import sys

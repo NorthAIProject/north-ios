@@ -1,8 +1,8 @@
-Khepri is now Rumosol. Thanks for trying it. New in this build, please try:
-1. The new name and icon: the Home Screen, widgets, the share sheet, and "Capture in Rumosol" with Siri. Tell us if you still see Khepri inside the app.
-2. Progress > Training Stats: what changed this month, plan and done, each lift's trend, and sets per muscle. Open a lift for its records.
-3. Training > Training Options (...) > Import Plan: pick a PDF, spreadsheet, document or photo of a workout or meal plan, check it, and save it.
-4. Open a plan day that has passed and tap Mark as Done. Swap an exercise and check that the new one shows right away.
-5. More > Settings > Connections > Connect your AI assistant, if you use one that supports MCP connectors.
+Rumosol has a new logo. Please check:
+1. The Home Screen icon, in light, dark and tinted (hold the Home Screen, then Edit > Customize).
+2. The logo when the app opens, on the sign-in screen, at the top of the coach, and on the round coach button on Today.
+3. The logo on a shared Horizon or recap card.
+
+Tell us if you still see the old ring and sun anywhere.
 
 Anything confusing, broken or missing: use TestFlight's feedback (screenshot and send).

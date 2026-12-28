@@ -3,6 +3,13 @@
 What each App Store build of Rumosol (Khepri until 1.0.4) contains. TestFlight beta builds (the
 separate `.beta` app) ship every merge to `main` and are not listed here.
 
+## 1.0.5 — new logo
+
+- **New logo**: the app icon (light, dark and tinted), launch mark, emblem and
+  its small cut are the Orbit, a figure with a star at its core inside ribbons
+  that join training, food, sleep and plan. The light icon has a light ground
+  again.
+
 ## 1.0.4 — Khepri becomes Rumosol
 
 - **New name and look**: the app, its widgets, share extension and Siri
