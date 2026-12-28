@@ -125,7 +125,11 @@ final class ConversationStore {
         self.recovery = recovery
     }
 
-    var canSend: Bool { phase == .ready && pendingApproval == nil && !ended && owed == nil }
+    /// A waiting card holds the composer, except a plate's: "the rice was
+    /// 200 g" is how one is corrected, and the server withdraws the old card.
+    var canSend: Bool {
+        phase == .ready && !isDeciding && pendingApproval?.isMeal != false && !ended && owed == nil
+    }
 
     var isUploading: Bool { uploadingName != nil }
 
@@ -227,6 +231,7 @@ final class ConversationStore {
         attachment = nil
         attachmentError = nil
         replyNote = nil
+        pendingApproval = nil
         messages.append(DisplayMessage(role: .user, text: text, attachments: carried.map { [$0] } ?? []))
         stream(coach.reply(in: conversationID, text: text, mediaID: carried?.mediaId))
     }

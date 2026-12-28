@@ -196,7 +196,7 @@ struct ContractTests {
         let ai = try decode(Schemas.AISettings.self, "ai-settings")
         #expect(ai.current?.keyHint == "…9f2c")
         #expect(try decode(Schemas.ConnectionList.self, "connections").connections.first?.kind == .claudeCode)
-        #expect(try decode(Schemas.ConnectionList.self, "connections").museMessage?.hasPrefix("Create a custom connector named Khepri.") == true)
+        #expect(try decode(Schemas.ConnectionList.self, "connections").museMessage?.hasPrefix("Create a custom connector named Rumosol.") == true)
         #expect(try decode(Schemas.CreatedConnection.self, "connection-created").token.hasPrefix("nk_"))
         #expect(try decode(Schemas.ActivityList.self, "activity").executions.first?.outcome == .executed)
         #expect(try decode(Schemas.TelegramSettings.self, "telegram").linked)
@@ -615,6 +615,17 @@ struct ContractTests {
         #expect(map.muscles.first { $0.id == "quads" }?.lastTrainedOn != nil)
     }
 
+    @Test func scannedMeals() throws {
+        let scan = try decode(Schemas.MealScan.self, "meal-scan")
+        let plate = try #require(scan.estimate)
+        #expect(scan.kind == "meal" && !scan.providerLabel.isEmpty)
+        #expect(plate.items.count == 2 && plate.totals.calories > 0)
+
+        let approval = try decode(Schemas.Approval.self, "meal_approval")
+        let call = try #require(approval.calls.first)
+        #expect(call.name == "log_meal_estimate" && call.meal?.items.isEmpty == false)
+    }
+
     /// Every golden file the sync script copied has a test above.
     @Test func everyGoldenFileIsDecoded() throws {
         let covered: Set = ["auth", "me", "onboarding", "today", "day", "day_rules", "day_trends", "caffeine", "lift_stats", "lift_last", "lift_recap", "body_map", "stats_sleep", "stats_cardio", "stats_cardio_kind", "insights-consistency", "stats_eating", "stats_patterns", "fasting", "supplements", "screen_time", "soreness", "soreness_history", "trackers", "passkey-ceremony", "parse", "commit", "foods",
@@ -647,7 +658,8 @@ struct ContractTests {
                             "trainingstats_changes", "trainingstats_changes_needs_data",
                             "overview", "overview-version", "fitness-hub", "fitness-activities", "strava-connect-result",
                             "insights-sleep-page", "insights-sleep-page-empty", "insights-cardio-page", "insights-patterns-page",
-                            "lift_import_partial", "media-link", "nutrition-log-meal-options"]
+                            "lift_import_partial", "media-link", "nutrition-log-meal-options",
+                            "meal-scan", "meal_approval"]
         let names = try FileManager.default.contentsOfDirectory(at: contractDirectory, includingPropertiesForKeys: nil)
             .map { $0.lastPathComponent.replacingOccurrences(of: ".golden.json", with: "") }
         #expect(Set(names) == covered, "add a decode test for each new golden file")

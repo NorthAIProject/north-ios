@@ -48,6 +48,8 @@ private struct FoodLogView: View {
     @State private var error: String?
     @State private var adding = false
     @State private var importing = false
+    @State private var scanning = false
+    @Environment(AppRouter.self) private var router
 
     var body: some View {
         List {
@@ -90,6 +92,9 @@ private struct FoodLogView: View {
                         }
                     }
                     Button("Log Food", systemImage: "plus") { adding = true }
+                    Button("Scan Meal", systemImage: "camera") { scanning = true }
+                        .accessibilityHint("Estimates calories and macros from a photo of your plate")
+                        .accessibilityIdentifier("nutrition-scan-meal")
                     Button("Import Plan", systemImage: "doc.badge.plus") { importing = true }
                         .accessibilityHint("Reads a meal plan from a file or photo")
                 }
@@ -103,12 +108,27 @@ private struct FoodLogView: View {
         .sheet(isPresented: $importing) {
             PlanImportSheet(expecting: .meal)
         }
-        .task { await run { try await service.log() } }
+        .sheet(isPresented: $scanning) {
+            MealScanSheet { newLog in
+                log = newLog
+                router.dataChanged()
+            }
+        }
+        // Again when something else logs food, such as a plate added in the
+        // coach's chat while this screen is open.
+        .task(id: router.dataVersion) { await run { try await service.log() } }
         .refreshable { await run { try await service.log() } }
     }
 
     private func run(_ load: () async throws -> FoodLog) async {
-        do { log = try await load(); error = nil } catch { self.error = error.localizedDescription }
+        do {
+            log = try await load()
+            error = nil
+        } catch {
+            // Replaced by a newer load, which has the answer.
+            guard !Task.isCancelled else { return }
+            self.error = error.localizedDescription
+        }
     }
 }
 

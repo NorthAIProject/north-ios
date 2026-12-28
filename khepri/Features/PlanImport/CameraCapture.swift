@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// The system camera, for photographing a printed plan. SwiftUI has no camera
+/// The system camera, for photographing a printed plan or a plate. SwiftUI has no camera
 /// view of its own.
 struct CameraCapture: UIViewControllerRepresentable {
     let onFinish: (UIImage?) -> Void

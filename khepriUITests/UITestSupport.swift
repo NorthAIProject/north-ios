@@ -119,6 +119,9 @@ extension XCTestCase {
             candidates.first?.tap()
             usleep(500_000)
         }
+        // On a busy machine one pass can outlast the deadline, and its tap still
+        // has to be looked at.
+        if selected.waitForExistence(timeout: 5) { return }
         attach(app, "no-\(name)-tab")
         XCTFail("no tappable \(name) tab", file: file, line: line)
     }
