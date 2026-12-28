@@ -97,7 +97,7 @@ struct WizardChrome<Content: View>: View {
                     .font(.title.weight(.semibold))
                 if let subhead {
                     Text(subhead)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(NorthColor.mutedForeground)
                 }
                 content
                     .padding(.top, 12)
@@ -107,6 +107,7 @@ struct WizardChrome<Content: View>: View {
             .padding(.top, 24)
             .padding(.bottom, 24)
         }
+        .northWash(height: 320)
         .scrollBounceBehavior(.basedOnSize)
         .scrollDismissesKeyboard(.interactively)
         // Pinned with safeAreaInset rather than stacked under the scroll view:

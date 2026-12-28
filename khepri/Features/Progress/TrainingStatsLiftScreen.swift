@@ -110,7 +110,7 @@ private struct LiftHistory: View {
                 VStack(alignment: .leading, spacing: 12) {
                     StrengthChart(lift: lift, revisions: revisions, units: units).frame(height: 220)
                     TrainingStatsKeys {
-                        TrainingStatsKey(mark: .dot(NorthColor.signal), label: "Record day")
+                        TrainingStatsKey(mark: .dot(NorthColor.train), label: "Record day")
                         if !revisions.isEmpty { TrainingStatsKey(mark: .dashed, label: "Plan changed") }
                     }
                 }
@@ -154,12 +154,12 @@ private struct StrengthChart: View {
             ForEach(days) { day in
                 LineMark(x: .value("Day", day.date), y: .value("Est. 1RM", day.value))
                     .lineStyle(StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
-                    .foregroundStyle(NorthColor.signal)
+                    .foregroundStyle(NorthColor.train)
             }
             ForEach(days.filter(\.record)) { day in
                 PointMark(x: .value("Day", day.date), y: .value("Est. 1RM", day.value))
                     .symbolSize(60)
-                    .foregroundStyle(NorthColor.signal)
+                    .foregroundStyle(NorthColor.train)
             }
         }
         .chartYScale(domain: trainingStatsDomain(days.map(\.value)))

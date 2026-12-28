@@ -94,6 +94,7 @@ struct TodayView: View {
             .padding(.bottom, 24)
             .animation(reduceMotion ? nil : .snappy, value: fitness.snapshot)
         }
+        .northWash(height: 260)
         .task {
             // A slow answer does not hold the rest back for long.
             let patience = Task {
@@ -142,7 +143,7 @@ private struct Header: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(Date.now, format: .dateTime.weekday(.wide).month(.wide).day())
-                .northEyebrow()
+                .northEyebrow(NorthColor.mutedForeground)
             if let briefing, !briefing.isEmpty {
                 Text(briefing)
                     .font(.north(.title3).weight(.medium))

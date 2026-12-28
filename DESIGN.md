@@ -1,10 +1,11 @@
 ---
 name: Rumosol
-description: One AI coach with one long memory. Warm paper and deep navy, gold where it matters.
+description: One AI coach with one long memory. Cool white and deep navy, ocean where it matters, in the orbit logo's colours.
 colors:
   accent: AccentColor
   signal: Signal
   agent: Agent
+  train: Train
   ember: Ember
   destructive: Destructive
   background: Background
@@ -92,7 +93,7 @@ components:
 
 **Creative North Star: "The Instrument, Not the Show"**
 
-Rumosol reads like a well-made training log kept by someone who knows the science: warm paper in the light, deep navy at night, and a single gold that points at what matters. Data and the user's own words lead. Chrome recedes into system materials and semantic colours, so the app feels native first and branded second. The brand speaks in three places only: the coach, the sports and trackers, and the rare highlight.
+Rumosol reads like a well-made training log kept by someone who knows the science: cool white in the light, deep navy at night, and an ocean blue that points at what matters. The colours are the orbit logo's. Data and the user's own words lead. Chrome recedes into system materials and semantic colours, so the app feels native first and branded second. The brand speaks in three places only: the coach, the sports and trackers, and the rare highlight.
 
 Density is moderate and task-shaped. Today is a single scrolling column of cards, each one answering one question. Training, Settings and every editing surface are plain `List` and `Form`, because those are the honest affordances. Motion is `.snappy` and conveys state; nothing loops, nothing celebrates by default. Every animation checks `accessibilityReduceMotion`. At accessibility text sizes, side-by-side layouts stack.
 
@@ -102,40 +103,45 @@ This system rejects gym-bro energy (neon on black, flames, streak shaming, all-c
 
 - Colour tokens are the web app's, generated from its CSS by `scripts/sync-theme.py`. Edit the CSS, never the catalog.
 - System chrome, brand content: `List`, `Form`, toolbars and sheets stay stock.
-- One gold accent, used for links, the Next badge, and the one prominent button.
+- One ocean accent, used for links, the Next badge, and the one prominent button. Training data has its own teal.
 - Flat surfaces separated by tone and a hairline, never by shadow.
 - Geist for content, SF Pro for system controls, Marcellus for the wordmark and nothing else.
 
 ## 2. Colors
 
-Warm off-white paper and deep navy ink, with antique gold as the only accent and a small set of muted functional hues.
+Cool white and deep navy ink, with ocean blue as the accent and one hue per area of life, matched to the logo's badges.
 
 ### Primary / Accent
 
-- **Solar Gold** (Color Sets: `AccentColor`, `Signal`, `Ring`; dark variant: yes): links, the Next badge, eyebrow highlights, progress gauges, the prominent button fill. Darkens to a bronze in Light so it holds 4.5:1 on paper.
-- **Coach Blue** (Color Set: `Agent`; dark variant: yes): anything the coach says or does. Never used for user content.
-- **Ember** (Color Set: `Ember`; dark variant: yes): warmth and streaks, and the top of the body-figure heat ramp. Below text contrast on white, so it colours marks and bars, never words.
+- **Ocean** (Color Sets: `AccentColor`, `Signal`, `Ring`; dark variant: yes): links, the Next badge, eyebrow highlights, progress gauges, the prominent button fill. Controls only; training data is Training Teal.
+- **Coach Violet** (Color Set: `Agent`; dark variant: yes): anything the coach says or does. Never used for user content.
+- **Training Teal** (Color Set: `Train`; dark variant: yes): sets, volume, sessions and records, and the body figure's heat ramp (`HeatLow` to `HeatHigh`). A mark colour at 3:1; words take `TrainText`.
+- **Ember** (Color Set: `Ember`; dark variant: yes): the ribbon's hot pink, for streaks, effort and runs.
+- **Text steps** (`SignalText`, `AgentText`, `TrainText`, and `Day…Text`): the same hue for small text on its own tint, or where the mark colour is only 3:1.
 
 ### Background / Surface
 
-- **Paper / Night** (Color Set: `Background`): brand backdrop for brand moments. Product screens use `Color(.systemBackground)` and the grouped backgrounds.
+- **Cool White / Night** (Color Set: `Background`): brand backdrop for brand moments. Product screens use `Color(.systemBackground)` and the grouped backgrounds.
 - **Card** (Color Sets: `Card`, `Surface`): brand card fill. Product cards use `Color(.secondarySystemBackground)` through `northSurfaceCard()` and `northCard()`.
 - **Hairline** (Color Set: `Hairline`): the 0.5pt edge that holds a card apart from the page in Dark.
 
 ### Label / Text
 
 - **Ink** (Color Set: `Foreground`): brand text. Product text uses `.primary`, `.secondary`, `.tertiary`.
-- **Button Ink** (Color Set: `PrimaryForeground`): the label on the prominent button, chosen because the system's white label vanishes on light gold in Dark.
+- **Button Ink** (Color Set: `PrimaryForeground`): the label on the prominent button, chosen because the system's white label vanishes on light blue in Dark.
 
 ### Semantic / State
 
 - **Brick** (Color Set: `Destructive`): errors, destructive confirmations, weak-password bars. Tinted at 10% opacity as a banner fill.
+- **Success and Warning** (`Success`, `Warning`): done, met or healthy; needs a look. Never `.green` or `.orange`.
 - **Sport hues** (`SportRun`, `SportRide`, `SportSwim`, `SportWalk`, `SportStrength`, `SportOther`): one per activity type, in charts and badges.
 - **Day hues** (`DayWater`, `DayFood`, `DayProtein`, `DayCarb`, `DayFat`, `DayMove`, `DayExercise`, `DayStand`, `DaySleep`, `DayCaffeine`, `DaySun`, `DayScreen`, `DayNow`): one per tracker, shared by rings, gauges and timeline dots, identical to the web.
 
 ### Named Rules
 
-**The Three Voices Rule.** Colour means signal (gold), coach (blue) or effort (ember and the sport and day hues). A colour that is none of these is decoration and is prohibited.
+**The Three Voices Rule.** Colour means signal (ocean), coach (violet) or an area of life (training teal, food orange, sleep blue, ember, and the sport and day hues). A colour that is none of these is decoration and is prohibited. Colour never carries meaning alone: it always has a symbol, label or value beside it.
+
+**The Brand Moments Rule.** Gradients exist only in `NorthBrandMoments`: `NorthWash` behind sign-in, onboarding, the top of Today and celebrations, and `NorthRibbon` as one thin line or ring. Never on a card, list, chart or button. Quiet text on the wash uses `NorthColor.mutedForeground`, not `.secondary`.
 
 **The System Chrome Rule.** Navigation bars, lists, forms, sheets and their text use system semantic colours. `NorthColor` is for content the brand owns.
 
@@ -229,7 +235,7 @@ The one floating control: a brand orb at the bottom trailing corner of Today. Ta
 
 ### Brand Mark and Mascot
 
-Both are flat art. `NorthBrand.mark` is the Rumosol emblem, `markSmall` its cut for small sizes; never tint, rotate or animate either. `KhepriMascot` has one drawn pose, idle, and stands on `KhepriMascot.plate` wherever the ground can be light, because the orb above its head washes out on ivory.
+Both are flat art. `NorthBrand.mark` is the Rumosol emblem, `markSmall` its cut for small sizes; never tint, rotate or animate either. `KhepriMascot` has one drawn pose, idle, and stands on `KhepriMascot.plate` wherever the ground can be light, because the orb above its head washes out on white.
 
 ## 6. Do's and Don'ts
 
@@ -248,13 +254,13 @@ Both are flat art. `NorthBrand.mark` is the Rumosol emblem, `markSmall` its cut 
 
 - **Don't** ship gym-bro energy: neon on black, flames, aggressive streak shaming, all-caps motivational copy.
 - **Don't** ship gamified wellness clutter: confetti on every action, badges as decoration, points everywhere.
-- **Don't** build generic SaaS dashboards: hero-metric tiles, identical card grids, gradient accents.
+- **Don't** build generic SaaS dashboards: hero-metric tiles, identical card grids, gradient accents outside `NorthBrandMoments`.
 - **Don't** make chatbot-first screens where everything is a chat bubble and the data is hidden.
 - **Don't** reach for the default SwiftUI tutorial stack: white `cornerRadius` cards with a drop shadow, a `List` for everything, system blue as the only brand expression.
 - **Don't** use `Color(red:green:blue:)`, hex, `.white` or `.black` on a surface.
 - **Don't** use `.font(.system(size:))`; it breaks Dynamic Type.
 - **Don't** add a shadow to a card, or a material to anything that does not float.
 - **Don't** set anything but the wordmark and brand moments in Marcellus, and never bold it.
-- **Don't** put `Ember` on text over a light surface; it fails contrast.
+- **Don't** put a mark colour (`Train` or a `Day` hue) on small text; use its `Text` step. `ThemeContrastTests` checks both.
 - **Don't** edit `Theme.xcassets` by hand. Change the web CSS and run `scripts/sync-theme.py`.
 - **Don't** use em dashes in copy.

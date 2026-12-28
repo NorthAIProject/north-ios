@@ -26,8 +26,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GEIST = os.path.join(ROOT, "NorthKit/Sources/NorthKit/Resources/Fonts/Geist-Variable.ttf")
 LOCKUP = os.path.join(ROOT, "Design/Store/rumosol-lockup-dark.png")
 OBSIDIAN = (0x0B, 0x11, 0x1C)
-IVORY = (0xF6, 0xF2, 0xEA)
-GOLD = (0xE8, 0xB6, 0x5C)
+# The app's dark foreground and signal.
+INK = (0xF3, 0xF3, 0xF9)
+OCEAN = (0x5F, 0xBC, 0xF4)
 SLATE = (0x34, 0x42, 0x58)
 
 # Swipe order: the first screenshot carries the download decision.
@@ -96,7 +97,7 @@ def compose(layout, verb, lines, shot_path, out_path):
 
     # Headline: the verb, then the descriptor lines, centred.
     y = L.text_top
-    for text, f, gap, ink in [(verb, font(L.verb_size), 44, GOLD)] + [(line, font(L.desc_size), 18, IVORY) for line in lines]:
+    for text, f, gap, ink in [(verb, font(L.verb_size), 44, OCEAN)] + [(line, font(L.desc_size), 18, INK) for line in lines]:
         top, bottom = draw.textbbox((0, 0), text, font=f, anchor="mt")[1::2]
         draw.text((L.width // 2, y - top), text, fill=ink, font=f, anchor="mt")
         y += bottom - top + gap

@@ -80,13 +80,13 @@ enum DayCardKind: String, CaseIterable, Identifiable {
 
     var color: Color {
         switch self {
-        case .fast: NorthColor.Day.fat
+        case .fast: NorthColor.Day.food
         case .nutrients: NorthColor.Day.food
         case .food: NorthColor.Day.food
         case .water: NorthColor.Day.water
         case .activity: NorthColor.Day.move
         case .sleep: NorthColor.Day.sleep
-        case .workouts: NorthColor.Day.fat
+        case .workouts: NorthColor.train
         case .streak: NorthColor.ember
         }
     }
@@ -188,7 +188,7 @@ private struct DayCardView: View {
         case .fast:
             if let fast = day.fast {
                 ZStack {
-                    RingView(fraction: fast.fraction, color: NorthColor.Day.fat, lineWidth: 7)
+                    RingView(fraction: fast.fraction, color: NorthColor.Day.food, lineWidth: 7)
                     Text(DayMath.clock(fast.elapsedMinutes)).font(.title3.weight(.semibold).monospacedDigit())
                 }
                 .frame(width: 84, height: 84)
@@ -202,7 +202,7 @@ private struct DayCardView: View {
                     .font(.title.weight(.semibold).monospacedDigit())
                 if !day.nutrients.missing.isEmpty {
                     Text(day.nutrients.missing.prefix(3).map(DayMath.nutrientName).joined(separator: ", "))
-                        .font(.caption).foregroundStyle(NorthColor.Day.fat).lineLimit(2)
+                        .font(.caption).foregroundStyle(NorthColor.warning).lineLimit(2)
                 }
             }
         case .food:
@@ -232,9 +232,9 @@ private struct DayCardView: View {
                     .frame(width: 64, height: 64)
                 Spacer()
                 VStack(alignment: .trailing, spacing: 2) {
-                    Text(day.activity.move.value, format: .number.precision(.fractionLength(0))).foregroundStyle(NorthColor.Day.move)
-                    Text(day.activity.exercise.value, format: .number.precision(.fractionLength(0))).foregroundStyle(NorthColor.Day.exercise)
-                    Text(day.activity.stand.value, format: .number.precision(.fractionLength(0))).foregroundStyle(NorthColor.Day.stand)
+                    RingValueLine(value: day.activity.move.value, color: NorthColor.Day.move)
+                    RingValueLine(value: day.activity.exercise.value, color: NorthColor.Day.exercise)
+                    RingValueLine(value: day.activity.stand.value, color: NorthColor.Day.stand)
                 }
                 .font(.subheadline.weight(.semibold).monospacedDigit())
             }
@@ -265,15 +265,38 @@ private struct DayCardView: View {
     }
 }
 
+/// Ties a number to its ring. The number itself stays in the label colour:
+/// ring colours are 3:1 marks, too light for small text.
+private struct RingKey: View {
+    let color: Color
+
+    var body: some View {
+        Circle().fill(color).frame(width: 7, height: 7).accessibilityHidden(true)
+    }
+}
+
+private struct RingValueLine: View {
+    let value: Double
+    let color: Color
+
+    var body: some View {
+        HStack(spacing: 5) {
+            RingKey(color: color)
+            Text(value, format: .number.precision(.fractionLength(0)))
+        }
+    }
+}
+
 private struct MacroLine: View {
     let letter: String
     let grams: Double
     let color: Color
 
     var body: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: 5) {
+            RingKey(color: color)
             Text(letter).font(.caption2).foregroundStyle(.secondary)
-            Text(grams, format: .number.precision(.fractionLength(0))).font(.subheadline.weight(.semibold).monospacedDigit()).foregroundStyle(color)
+            Text(grams, format: .number.precision(.fractionLength(0))).font(.subheadline.weight(.semibold).monospacedDigit())
         }
     }
 }
@@ -333,7 +356,7 @@ private struct DayCardDetail: View {
                 }
             case .food:
                 Grid(alignment: .leading, verticalSpacing: 8) {
-                    FoodRow(label: "Energy", value: day.food.calories, goal: day.food.goal?.calories, unit: String(localized: "kcal"), color: .primary)
+                    FoodRow(label: "Energy", value: day.food.calories, goal: day.food.goal?.calories, unit: String(localized: "kcal"))
                     FoodRow(label: "Protein", value: day.food.proteinG, goal: day.food.goal?.proteinG, unit: String(localized: "g", comment: "Grams, unit"), color: NorthColor.Day.protein)
                     FoodRow(label: "Carbs", value: day.food.carbG, goal: day.food.goal?.carbG, unit: String(localized: "g", comment: "Grams, unit"), color: NorthColor.Day.carb)
                     FoodRow(label: "Fat", value: day.food.fatG, goal: day.food.goal?.fatG, unit: String(localized: "g", comment: "Grams, unit"), color: NorthColor.Day.fat)
@@ -404,12 +427,15 @@ private struct FoodRow: View {
     let value: Double
     let goal: Double?
     let unit: String
-    let color: Color
+    var color: Color?
 
     var body: some View {
         GridRow {
-            Text(label).foregroundStyle(.secondary)
-            Text("\(value, format: .number.precision(.fractionLength(0))) \(unit)").foregroundStyle(color).monospacedDigit()
+            HStack(spacing: 6) {
+                if let color { RingKey(color: color) }
+                Text(label).foregroundStyle(.secondary)
+            }
+            Text("\(value, format: .number.precision(.fractionLength(0))) \(unit)").monospacedDigit()
             Text(goal.map { "\($0.formatted(.number.precision(.fractionLength(0)))) \(unit)" } ?? "")
                 .foregroundStyle(.secondary).gridColumnAlignment(.trailing)
         }
@@ -424,10 +450,13 @@ private struct RingRow: View {
 
     var body: some View {
         GridRow {
-            Text(label).foregroundStyle(.secondary)
+            HStack(spacing: 6) {
+                RingKey(color: color)
+                Text(label).foregroundStyle(.secondary)
+            }
             Text("\(ring.value, format: .number.precision(.fractionLength(0))) / \(ring.goal, format: .number.precision(.fractionLength(0))) \(unit)")
                 .monospacedDigit()
-            Text("\(ring.percent)%").foregroundStyle(color).gridColumnAlignment(.trailing)
+            Text("\(ring.percent)%").gridColumnAlignment(.trailing)
         }
     }
 }
@@ -623,7 +652,7 @@ private struct FlowTags: View {
         ForEach(tags, id: \.self) { tag in
             Text(tag)
                 .font(.caption.weight(.medium))
-                .foregroundStyle(NorthColor.Day.move)
+                .foregroundStyle(NorthColor.Day.moveText)
                 .padding(.horizontal, 8).padding(.vertical, 3)
                 .background(NorthColor.Day.move.opacity(0.15), in: .capsule)
         }
@@ -656,7 +685,7 @@ struct DayTimeline: View {
                 HStack(alignment: .center, spacing: 8) {
                     Text(row.at, format: .dateTime.hour().minute())
                         .font(.caption2.monospacedDigit())
-                        .foregroundStyle(isNow(row) ? NorthColor.Day.now : .secondary)
+                        .foregroundStyle(isNow(row) ? NorthColor.Day.nowText : .secondary)
                         .frame(width: 40, alignment: .trailing)
                     BandGutter(bands: row.bands)
                     content(row)

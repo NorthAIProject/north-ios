@@ -16,7 +16,7 @@ struct TrendsSection: View {
             }
             if !trends.fasts.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Recent fasts").font(.caption.weight(.semibold)).foregroundStyle(NorthColor.Day.fat)
+                    Text("Recent fasts").font(.caption.weight(.semibold)).foregroundStyle(NorthColor.Day.foodText)
                     ForEach(Array(trends.fasts.enumerated()), id: \.offset) { _, fast in
                         HStack {
                             Text(fast.startedAt, format: .dateTime.weekday(.abbreviated).day().month(.abbreviated))
@@ -24,10 +24,10 @@ struct TrendsSection: View {
                                 .frame(width: 80, alignment: .leading)
                             Gauge(value: min(fast.hours / Double(max(fast.targetHours, 1)), 1)) { EmptyView() }
                                 .gaugeStyle(.linearCapacity)
-                                .tint(NorthColor.Day.fat)
+                                .tint(NorthColor.Day.food)
                             Text("\(fast.hours, format: .number.precision(.fractionLength(1)))h")
                                 .font(.caption.monospacedDigit())
-                                .foregroundStyle(fast.met ? NorthColor.Day.food : .secondary)
+                                .foregroundStyle(fast.met ? NorthColor.success : .secondary)
                                 .frame(width: 44, alignment: .trailing)
                         }
                     }
@@ -45,7 +45,7 @@ private struct TrendCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Text(title).font(.caption.weight(.semibold)).foregroundStyle(color)
+                Text(title).font(.caption.weight(.semibold))
                 Spacer()
                 Text(meta).font(.caption2).foregroundStyle(.secondary)
             }

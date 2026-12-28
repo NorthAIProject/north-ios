@@ -65,7 +65,7 @@ struct PRBadge: View {
             .font(.caption2.weight(.semibold))
             .padding(.horizontal, 8).padding(.vertical, 3)
             .background(NorthColor.signal.opacity(0.15), in: .capsule)
-            .foregroundStyle(NorthColor.signal)
+            .foregroundStyle(NorthColor.signalText)
             .lineLimit(1)
     }
 }

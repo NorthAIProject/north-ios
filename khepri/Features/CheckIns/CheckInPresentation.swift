@@ -75,7 +75,7 @@ struct CheckInTagChips: View {
             ForEach(tags, id: \.self) { tag in
                 Text(tag)
                     .font(.caption.weight(.medium))
-                    .foregroundStyle(NorthColor.signal)
+                    .foregroundStyle(NorthColor.signalText)
                     .padding(.horizontal, 8)
                     .padding(.vertical, 3)
                     .background(NorthColor.signal.opacity(0.12), in: .capsule)

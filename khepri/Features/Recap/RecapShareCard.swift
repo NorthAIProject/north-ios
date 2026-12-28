@@ -11,8 +11,8 @@ struct RecapShareCard: View {
 
     /// Points; rendered at 3× for 1080 × 1350.
     static let size = CGSize(width: 360, height: 450)
-    /// Warm Ivory, the brand's light ink on navy.
-    static let ivory = Color(red: 0.965, green: 0.949, blue: 0.918)
+    /// The light ink on navy: the cards are always drawn in dark.
+    static let ink = NorthColor.foreground
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -24,15 +24,15 @@ struct RecapShareCard: View {
                 Text(verbatim: "Rumosol")
                     .font(.northDisplay(size: 17, relativeTo: .headline))
                     .tracking(1)
-                    .foregroundStyle(Self.ivory)
+                    .foregroundStyle(Self.ink)
             }
             Text(range.heading)
                 .font(.northDisplay(size: 32, relativeTo: .title))
-                .foregroundStyle(Self.ivory)
+                .foregroundStyle(Self.ink)
                 .padding(.top, 12)
             Text(recap.period)
                 .font(.system(size: 15))
-                .foregroundStyle(Self.ivory.opacity(0.75))
+                .foregroundStyle(Self.ink.opacity(0.75))
                 .padding(.top, 2)
 
             Grid(alignment: .leading, horizontalSpacing: 20, verticalSpacing: 10) {
@@ -55,16 +55,16 @@ struct RecapShareCard: View {
 
             Text(verbatim: "kheprios.com")
                 .font(.system(size: 13, weight: .medium))
-                .foregroundStyle(Self.ivory.opacity(0.7))
+                .foregroundStyle(Self.ink.opacity(0.7))
                 .padding(.top, 14)
         }
         .padding(28)
         .frame(width: Self.size.width, height: Self.size.height, alignment: .topLeading)
         .background(
-            // Armor Navy to Obsidian Navy (docs/brand in north-web-app).
-            LinearGradient(colors: [Color(red: 0.106, green: 0.165, blue: 0.251), Color(red: 0.043, green: 0.067, blue: 0.110)],
+            LinearGradient(colors: [NorthColor.secondary, NorthColor.background],
                            startPoint: .topLeading, endPoint: .bottomTrailing)
         )
+        .overlay(alignment: .top) { NorthRibbon.line.frame(height: 5) }
         .environment(\.colorScheme, .dark)
         .dynamicTypeSize(.large)
     }
@@ -87,10 +87,10 @@ private struct Figure: View {
             Text(value, format: .number)
                 .font(.system(size: 32, weight: .semibold))
                 .monospacedDigit()
-                .foregroundStyle(RecapShareCard.ivory)
+                .foregroundStyle(RecapShareCard.ink)
             Text(label)
                 .font(.system(size: 14))
-                .foregroundStyle(RecapShareCard.ivory.opacity(0.75))
+                .foregroundStyle(RecapShareCard.ink.opacity(0.75))
         }
         .frame(minWidth: 130, alignment: .leading)
     }

@@ -101,7 +101,7 @@ struct AwardRow: View {
                             .font(.caption2.weight(.semibold))
                             .padding(.horizontal, 6).padding(.vertical, 2)
                             .background(NorthColor.signal.opacity(0.18), in: .capsule)
-                            .foregroundStyle(NorthColor.signal)
+                            .foregroundStyle(NorthColor.signalText)
                     }
                 }
                 Text(row.award.description).font(.caption).foregroundStyle(.secondary)

@@ -54,8 +54,8 @@ struct ConsistencyPage: View {
                 DayGrid(days: model.days)
                     .padding(.vertical, 8)
                 HStack(spacing: 16) {
-                    Legend(color: NorthColor.signal, label: "Trained")
-                    Legend(color: NorthColor.signal.opacity(0.45), label: "Checked in")
+                    Legend(color: NorthColor.train, label: "Trained")
+                    Legend(color: NorthColor.train.opacity(0.45), label: "Checked in")
                 }
                 .font(.caption)
                 .foregroundStyle(.secondary)
@@ -129,8 +129,8 @@ private struct DayGrid: View {
     }
 
     private func color(_ day: Components.Schemas.InsightsConsistencyDay) -> Color {
-        if day.trained { return NorthColor.signal }
-        if day.checkedIn { return NorthColor.signal.opacity(0.45) }
+        if day.trained { return NorthColor.train }
+        if day.checkedIn { return NorthColor.train.opacity(0.45) }
         return Color(.tertiarySystemFill)
     }
 }

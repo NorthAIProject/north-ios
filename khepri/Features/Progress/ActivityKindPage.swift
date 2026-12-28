@@ -195,9 +195,9 @@ private struct EfficiencyTrend: View {
         Chart(points, id: \.date) { month in
             LineMark(x: .value("Month", StatsFormat.shortMonth(month.date)), y: .value("m per beat", month.value))
                 .interpolationMethod(.monotone)
-                .foregroundStyle(NorthColor.signal)
+                .foregroundStyle(NorthColor.train)
             PointMark(x: .value("Month", StatsFormat.shortMonth(month.date)), y: .value("m per beat", month.value))
-                .foregroundStyle(NorthColor.signal)
+                .foregroundStyle(NorthColor.train)
         }
         .chartYScale(domain: .automatic(includesZero: false))
     }

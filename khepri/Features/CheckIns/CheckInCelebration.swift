@@ -56,6 +56,7 @@ struct CheckInMomentCard: View {
                 .padding(4)
                 .frame(width: 44, height: 44)
                 .background(KhepriMascot.plate, in: Circle())
+                .overlay { Circle().strokeBorder(NorthRibbon.ring, lineWidth: 2) }
             VStack(alignment: .leading, spacing: 4) {
                 Label(moment.title, systemImage: CheckInCelebration.symbol(for: moment.kind))
                     .font(.headline)

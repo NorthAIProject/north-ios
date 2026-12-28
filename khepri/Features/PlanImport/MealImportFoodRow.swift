@@ -1,4 +1,5 @@
 import NorthAPI
+import NorthKit
 import SwiftUI
 
 /// One imported food: what the file said, the ingredient it maps to, and its
@@ -47,7 +48,7 @@ struct MealImportFoodRow: View {
                     .foregroundStyle(.secondary)
             }
             ForEach(food.flags ?? [], id: \.self) { flag in
-                Label(flag, systemImage: "exclamationmark.triangle").font(.caption).foregroundStyle(.orange)
+                Label(flag, systemImage: "exclamationmark.triangle").font(.caption).foregroundStyle(NorthColor.warning)
             }
             ForEach(food.checks ?? [], id: \.self) { check in
                 Label(check, systemImage: "xmark.circle").font(.caption).foregroundStyle(.red)

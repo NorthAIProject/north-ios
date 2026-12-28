@@ -90,7 +90,7 @@ struct LiftingSections: View {
                         Spacer()
                         Text("+\(weight(record.e1rmKg - record.previousE1rmKg))")
                             .font(.subheadline.monospacedDigit())
-                            .foregroundStyle(NorthColor.signal)
+                            .foregroundStyle(NorthColor.trainText)
                     }
                     .accessibilityElement(children: .combine)
                 }
@@ -102,7 +102,7 @@ struct LiftingSections: View {
                 Chart(stats.weekly, id: \.date) { week in
                     BarMark(x: .value("Week", String(week.date.suffix(5))),
                             y: .value("Volume", LiftMath.display(week.value, imperial: imperial)))
-                        .foregroundStyle(NorthColor.signal)
+                        .foregroundStyle(NorthColor.train)
                 }
                 .frame(height: 160)
                 .padding(.vertical, 8)
@@ -142,7 +142,7 @@ struct LiftingSections: View {
                             Text("\(muscle.sets)").monospacedDigit().foregroundStyle(.secondary)
                         }
                         GeometryReader { proxy in
-                            Capsule().fill(NorthColor.signal)
+                            Capsule().fill(NorthColor.train)
                                 .frame(width: proxy.size.width * CGFloat(muscle.sets) / CGFloat(most))
                         }
                         .frame(height: 5)
@@ -212,10 +212,10 @@ struct LiftExerciseDetail: View {
                         LineMark(x: .value("Day", String(point.date.suffix(5))),
                                  y: .value("Est. 1RM", LiftMath.display(point.value, imperial: imperial)))
                             .interpolationMethod(.monotone)
-                            .foregroundStyle(NorthColor.signal)
+                            .foregroundStyle(NorthColor.train)
                         PointMark(x: .value("Day", String(point.date.suffix(5))),
                                   y: .value("Est. 1RM", LiftMath.display(point.value, imperial: imperial)))
-                            .foregroundStyle(NorthColor.signal)
+                            .foregroundStyle(NorthColor.train)
                     }
                     .chartYScale(domain: .automatic(includesZero: false))
                     .frame(height: 200)

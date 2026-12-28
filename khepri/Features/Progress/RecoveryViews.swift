@@ -14,7 +14,7 @@ struct RecoveryHeadline: View {
                 .northDisplayNumber(.largeTitle)
             Text(recovery.label)
                 .font(.headline)
-                .foregroundStyle(recovery.verdict == "uneven" || recovery.verdict == "low" ? NorthColor.signal : .primary)
+                .foregroundStyle(recovery.verdict == "uneven" || recovery.verdict == "low" ? NorthColor.warning : .primary)
         }
         .padding(.vertical, 4)
         .accessibilityElement(children: .combine)

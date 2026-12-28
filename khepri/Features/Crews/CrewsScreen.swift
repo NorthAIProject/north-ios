@@ -144,7 +144,7 @@ struct CrewBoardView: View {
                                 }
                                 if !member.me {
                                     Button("Block") { blocking = member }
-                                        .tint(.orange)
+                                        .tint(Color(.darkGray))
                                 }
                             }
                             .contextMenu {
@@ -248,7 +248,7 @@ private struct MemberRow: View {
                     .foregroundStyle(member.checkedIn ? NorthColor.signal : .secondary)
                     .accessibilityLabel(member.checkedIn ? Text("Checked in") : Text("Not checked in yet"))
                 if member.workedOut {
-                    Image(systemName: "figure.run").foregroundStyle(NorthColor.signal)
+                    Image(systemName: "figure.run").foregroundStyle(NorthColor.train)
                         .accessibilityLabel("Trained today")
                 }
             }

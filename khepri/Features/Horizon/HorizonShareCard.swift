@@ -11,7 +11,7 @@ struct HorizonShareCard: View {
 
     /// Points; rendered at 3× for 1080 × 1350.
     static let size = RecapShareCard.size
-    private static let ivory = RecapShareCard.ivory
+    private static let ink = RecapShareCard.ink
     private static let number = FloatingPointFormatStyle<Double>.number.precision(.fractionLength(1))
     /// The most rows the card holds without crowding.
     static let maxRows = 3
@@ -50,11 +50,11 @@ struct HorizonShareCard: View {
                 Text(verbatim: "Rumosol")
                     .font(.northDisplay(size: 17, relativeTo: .headline))
                     .tracking(1)
-                    .foregroundStyle(Self.ivory)
+                    .foregroundStyle(Self.ink)
             }
             Text("Where this is heading")
                 .font(.northDisplay(size: 28, relativeTo: .title))
-                .foregroundStyle(Self.ivory)
+                .foregroundStyle(Self.ink)
                 .padding(.top, 12)
 
             VStack(alignment: .leading, spacing: 14) {
@@ -69,14 +69,14 @@ struct HorizonShareCard: View {
                                 .font(.system(size: 15))
                                 .monospacedDigit()
                         }
-                        .foregroundStyle(Self.ivory)
+                        .foregroundStyle(Self.ink)
                         GeometryReader { proxy in
                             let width = proxy.size.width
                             ZStack(alignment: .leading) {
-                                Rectangle().fill(Self.ivory.opacity(0.14)).frame(height: 1)
-                                Rectangle().fill(Self.ivory.opacity(0.6)).frame(width: 1, height: 10)
+                                Rectangle().fill(Self.ink.opacity(0.14)).frame(height: 1)
+                                Rectangle().fill(Self.ink.opacity(0.6)).frame(width: 1, height: 10)
                                     .offset(x: width * row.bar.now)
-                                Capsule().fill(Self.ivory.opacity(0.9))
+                                Capsule().fill(NorthColor.train)
                                     .frame(width: max(width * (row.bar.high - row.bar.low), 6), height: 6)
                                     .offset(x: width * row.bar.low)
                             }
@@ -85,11 +85,11 @@ struct HorizonShareCard: View {
                         .frame(height: 10)
                         Text("Est. 1RM in \(row.weeks) weeks")
                             .font(.system(size: 12))
-                            .foregroundStyle(Self.ivory.opacity(0.7))
+                            .foregroundStyle(Self.ink.opacity(0.7))
                         if let record = row.record {
                             Text(record)
                                 .font(.system(size: 12))
-                                .foregroundStyle(Self.ivory.opacity(0.7))
+                                .foregroundStyle(Self.ink.opacity(0.7))
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.8)
                         }
@@ -102,20 +102,21 @@ struct HorizonShareCard: View {
 
             Text(forecast.disclaimer)
                 .font(.system(size: 11))
-                .foregroundStyle(Self.ivory.opacity(0.7))
+                .foregroundStyle(Self.ink.opacity(0.7))
                 .lineLimit(4)
                 .fixedSize(horizontal: false, vertical: true)
             Text(verbatim: "kheprios.com")
                 .font(.system(size: 13, weight: .medium))
-                .foregroundStyle(Self.ivory.opacity(0.7))
+                .foregroundStyle(Self.ink.opacity(0.7))
                 .padding(.top, 10)
         }
         .padding(28)
         .frame(width: Self.size.width, height: Self.size.height, alignment: .topLeading)
         .background(
-            LinearGradient(colors: [Color(red: 0.106, green: 0.165, blue: 0.251), Color(red: 0.043, green: 0.067, blue: 0.110)],
+            LinearGradient(colors: [NorthColor.secondary, NorthColor.background],
                            startPoint: .topLeading, endPoint: .bottomTrailing)
         )
+        .overlay(alignment: .top) { NorthRibbon.line.frame(height: 5) }
         .environment(\.colorScheme, .dark)
         .dynamicTypeSize(.large)
     }

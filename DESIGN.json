@@ -6,50 +6,66 @@
     "colorMeta": {
       "accent": {
         "role": "primary",
-        "displayName": "Solar Gold",
+        "displayName": "Ocean",
         "colorSetName": "AccentColor",
         "hasDarkVariant": true,
         "tonalRamp": [
-          "#2E2210",
-          "#4A3718",
-          "#664D20",
-          "#846328",
-          "#A8843F",
-          "#C9A257",
-          "#E0B86A",
-          "#F0D9A6"
+          "#001D30",
+          "#003754",
+          "#03527B",
+          "#046A9D",
+          "#388EC4",
+          "#6AB3E6",
+          "#A2D1F3",
+          "#D1E8FA"
         ]
       },
       "signal": {
         "role": "primary",
-        "displayName": "Solar Gold",
+        "displayName": "Ocean",
         "colorSetName": "Signal",
         "hasDarkVariant": true,
         "tonalRamp": [
-          "#2E2210",
-          "#4A3718",
-          "#664D20",
-          "#846328",
-          "#A8843F",
-          "#C9A257",
-          "#E0B86A",
-          "#F0D9A6"
+          "#001D30",
+          "#003754",
+          "#03527B",
+          "#046A9D",
+          "#388EC4",
+          "#6AB3E6",
+          "#A2D1F3",
+          "#D1E8FA"
         ]
       },
       "agent": {
         "role": "secondary",
-        "displayName": "Coach Blue",
+        "displayName": "Coach Violet",
         "colorSetName": "Agent",
         "hasDarkVariant": true,
         "tonalRamp": [
-          "#16222E",
-          "#243749",
-          "#365069",
-          "#496B8C",
-          "#6689AA",
-          "#88A9C8",
-          "#AFC6DB",
-          "#D6E2EE"
+          "#25083D",
+          "#44136C",
+          "#64249A",
+          "#7C3BB9",
+          "#A061E1",
+          "#C28DFF",
+          "#D8BBFE",
+          "#EBDEFF"
+        ]
+      },
+      "train": {
+        "role": "secondary",
+        "displayName": "Training Teal",
+        "colorSetName": "Train",
+        "hasDarkVariant": true,
+        "tonalRamp": [
+          "#00201C",
+          "#003C34",
+          "#025A4F",
+          "#017466",
+          "#0C9B8A",
+          "#59BFAE",
+          "#9BD9CD",
+          "#CEECE6"
         ]
       },
       "ember": {
@@ -58,14 +74,14 @@
         "colorSetName": "Ember",
         "hasDarkVariant": true,
         "tonalRamp": [
-          "#35190A",
-          "#582C14",
-          "#7B4324",
-          "#9D5B34",
-          "#B97546",
-          "#D48E5A",
-          "#E4B38E",
-          "#F3D9C6"
+          "#380015",
+          "#62002A",
+          "#900041",
+          "#B31555",
+          "#DD4677",
+          "#FE799D",
+          "#FEB2C2",
+          "#FFD9E1"
         ]
       },
       "destructive": {
@@ -86,18 +102,18 @@
       },
       "background": {
         "role": "neutral",
-        "displayName": "Paper / Night",
+        "displayName": "Cool White / Night",
         "colorSetName": "Background",
         "hasDarkVariant": true,
         "tonalRamp": [
-          "#0C111B",
-          "#141C2A",
-          "#1E2A3E",
-          "#374156",
-          "#A7AFBC",
-          "#D8D1C4",
-          "#ECE7DD",
-          "#F5F2EB"
+          "#0B111C",
+          "#121C2B",
+          "#1B2A40",
+          "#3F424D",
+          "#AAADBB",
+          "#D3D7E5",
+          "#EEF0F6",
+          "#FBFAFF"
         ]
       },
       "foreground": {
@@ -106,14 +122,14 @@
         "colorSetName": "Foreground",
         "hasDarkVariant": true,
         "tonalRamp": [
-          "#0C111B",
-          "#111A29",
-          "#1E2A3E",
-          "#374156",
-          "#5C6474",
-          "#A7AFBC",
-          "#ECE7DD",
-          "#F5F2EB"
+          "#0B111C",
+          "#10172B",
+          "#1B2A40",
+          "#3E4250",
+          "#5F6272",
+          "#A9ADBE",
+          "#E7E7EE",
+          "#F3F3F9"
         ]
       }
     },
@@ -239,7 +255,7 @@
       "swiftAPI": "Button(\"Start Workout\") { }.northProminentButton().controlSize(.large)",
       "description": "The one prominent action on a screen. Accent fill, PrimaryForeground label.",
       "html": "<button class=\"ds-btn\">Start Workout</button>",
-      "css": ".ds-btn{background:#846328;color:#F5F2EB;font:600 17px -apple-system,sans-serif;padding:14px 20px;border:none;border-radius:12px;width:100%}.ds-btn:active{opacity:.8}.ds-btn:disabled{background:#e5e5ea;color:#8e8e93}@media (prefers-color-scheme:dark){.ds-btn{background:#E0B86A;color:#0C111B}}"
+      "css": ".ds-btn{background:#076798;color:#FBFAFF;font:600 17px -apple-system,sans-serif;padding:14px 20px;border:none;border-radius:12px;width:100%}.ds-btn:active{opacity:.8}.ds-btn:disabled{background:#e5e5ea;color:#8e8e93}@media (prefers-color-scheme:dark){.ds-btn{background:#E0B86A;color:#0B111C}}"
     },
     {
       "name": "Surface Card",
@@ -266,7 +282,7 @@
       "swiftAPI": "VaultTextField(title: \"Email address\", systemImage: \"envelope.fill\", text: $email, submitLabel: .next)",
       "description": "Sign-in field with a leading symbol and an accent focus ring.",
       "html": "<input class=\"ds-field\" placeholder=\"Email address\">",
-      "css": ".ds-field{background:#f2f2f7;border:1.5px solid transparent;border-radius:12px;padding:14px 16px;font:17px -apple-system,sans-serif;width:100%;box-sizing:border-box;transition:border-color .15s}.ds-field:focus{outline:none;border-color:#846328}"
+      "css": ".ds-field{background:#f2f2f7;border:1.5px solid transparent;border-radius:12px;padding:14px 16px;font:17px -apple-system,sans-serif;width:100%;box-sizing:border-box;transition:border-color .15s}.ds-field:focus{outline:none;border-color:#076798}"
     },
     {
       "name": "Social Sign-in Button",
@@ -284,23 +300,28 @@
       "swiftAPI": "Text(\"Next\").northEyebrow(NorthColor.signal)",
       "description": "Small uppercase tracked label; quiet unless given a colour.",
       "html": "<span class=\"ds-eyebrow-signal\">Next</span>",
-      "css": ".ds-eyebrow-signal{font:500 12px Geist,-apple-system,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#846328}"
+      "css": ".ds-eyebrow-signal{font:500 12px Geist,-apple-system,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#076798}"
     }
   ],
   "narrative": {
     "northStar": "The Instrument, Not the Show",
-    "overview": "Rumosol reads like a well-made training log kept by someone who knows the science: warm paper in the light, deep navy at night, and a single gold that points at what matters. Data and the user's own words lead. Chrome recedes into system materials and semantic colours, so the app feels native first and branded second. The brand speaks in three places only: the coach, the sports and trackers, and the rare highlight.\n\nDensity is moderate and task-shaped. Today is a single scrolling column of cards, each one answering one question. Training, Settings and every editing surface are plain `List` and `Form`, because those are the honest affordances. Motion is `.snappy` and conveys state; nothing loops, nothing celebrates by default. Every animation checks `accessibilityReduceMotion`. At accessibility text sizes, side-by-side layouts stack.\n\nThis system rejects gym-bro energy (neon on black, flames, streak shaming, all-caps motivation), gamified wellness clutter (confetti, decorative badges), generic SaaS dashboards (hero-metric tiles, identical card grids, gradient accents), chatbot-first screens where the data hides behind bubbles, and the default SwiftUI tutorial stack of shadowed white cards.",
+    "overview": "Rumosol reads like a well-made training log kept by someone who knows the science: cool white in the light, deep navy at night, and an ocean blue that points at what matters. The colours are the orbit logo's. Data and the user's own words lead. Chrome recedes into system materials and semantic colours, so the app feels native first and branded second. The brand speaks in three places only: the coach, the sports and trackers, and the rare highlight.\n\nDensity is moderate and task-shaped. Today is a single scrolling column of cards, each one answering one question. Training, Settings and every editing surface are plain `List` and `Form`, because those are the honest affordances. Motion is `.snappy` and conveys state; nothing loops, nothing celebrates by default. Every animation checks `accessibilityReduceMotion`. At accessibility text sizes, side-by-side layouts stack.\n\nThis system rejects gym-bro energy (neon on black, flames, streak shaming, all-caps motivation), gamified wellness clutter (confetti, decorative badges), generic SaaS dashboards (hero-metric tiles, identical card grids, gradient accents), chatbot-first screens where the data hides behind bubbles, and the default SwiftUI tutorial stack of shadowed white cards.",
     "keyCharacteristics": [
       "Colour tokens are the web app's, generated from its CSS by `scripts/sync-theme.py`. Edit the CSS, never the catalog.",
       "System chrome, brand content: `List`, `Form`, toolbars and sheets stay stock.",
-      "One gold accent, used for links, the Next badge, and the one prominent button.",
+      "One ocean accent, used for links, the Next badge, and the one prominent button. Training data has its own teal.",
       "Flat surfaces separated by tone and a hairline, never by shadow.",
       "Geist for content, SF Pro for system controls, Marcellus for the wordmark and nothing else."
     ],
     "rules": [
       {
         "name": "The Three Voices Rule",
-        "body": "Colour means signal (gold), coach (blue) or effort (ember and the sport and day hues). A colour that is none of these is decoration and is prohibited.",
+        "body": "Colour means signal (ocean), coach (violet) or an area of life (training teal, food orange, sleep blue, ember, and the sport and day hues). A colour that is none of these is decoration and is prohibited. Colour never carries meaning alone: it always has a symbol, label or value beside it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Brand Moments Rule",
+        "body": "Gradients exist only in `NorthBrandMoments`: `NorthWash` behind sign-in, onboarding, the top of Today and celebrations, and `NorthRibbon` as one thin line or ring. Never on a card, list, chart or button. Quiet text on the wash uses `NorthColor.mutedForeground`, not `.secondary`.",
         "section": "colors"
       },
       {
@@ -352,14 +373,14 @@
     "donts": [
       "**Don't** ship gym-bro energy: neon on black, flames, aggressive streak shaming, all-caps motivational copy.",
       "**Don't** ship gamified wellness clutter: confetti on every action, badges as decoration, points everywhere.",
-      "**Don't** build generic SaaS dashboards: hero-metric tiles, identical card grids, gradient accents.",
+      "**Don't** build generic SaaS dashboards: hero-metric tiles, identical card grids, gradient accents outside `NorthBrandMoments`.",
       "**Don't** make chatbot-first screens where everything is a chat bubble and the data is hidden.",
       "**Don't** reach for the default SwiftUI tutorial stack: white `cornerRadius` cards with a drop shadow, a `List` for everything, system blue as the only brand expression.",
       "**Don't** use `Color(red:green:blue:)`, hex, `.white` or `.black` on a surface.",
       "**Don't** use `.font(.system(size:))`; it breaks Dynamic Type.",
       "**Don't** add a shadow to a card, or a material to anything that does not float.",
       "**Don't** set anything but the wordmark and brand moments in Marcellus, and never bold it.",
-      "**Don't** put `Ember` on text over a light surface; it fails contrast.",
+      "**Don't** put a mark colour (`Train` or a `Day` hue) on small text; use its `Text` step. `ThemeContrastTests` checks both.",
       "**Don't** edit `Theme.xcassets` by hand. Change the web CSS and run `scripts/sync-theme.py`.",
       "**Don't** use em dashes in copy."
     ]

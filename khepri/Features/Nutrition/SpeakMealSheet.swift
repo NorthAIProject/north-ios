@@ -1,4 +1,5 @@
 import NorthAPI
+import NorthKit
 import SwiftUI
 
 /// A meal read out of one sentence: what was heard, which ingredient each
@@ -156,7 +157,7 @@ private struct SpokenPortionRow: View {
                     if row.uncertain {
                         Label("Amount estimated", systemImage: "questionmark.circle")
                             .font(.caption)
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(NorthColor.warning)
                     }
                 }
             }
