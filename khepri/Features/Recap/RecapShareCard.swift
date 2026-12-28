@@ -53,7 +53,7 @@ struct RecapShareCard: View {
             RecapLegend(palette: .share)
                 .padding(.top, 10)
 
-            Text(verbatim: "kheprios.com")
+            Text(verbatim: "rumosol.com")
                 .font(.system(size: 13, weight: .medium))
                 .foregroundStyle(Self.ink.opacity(0.7))
                 .padding(.top, 14)

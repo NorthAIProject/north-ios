@@ -105,7 +105,7 @@ struct HorizonShareCard: View {
                 .foregroundStyle(Self.ink.opacity(0.7))
                 .lineLimit(4)
                 .fixedSize(horizontal: false, vertical: true)
-            Text(verbatim: "kheprios.com")
+            Text(verbatim: "rumosol.com")
                 .font(.system(size: 13, weight: .medium))
                 .foregroundStyle(Self.ink.opacity(0.7))
                 .padding(.top, 10)
