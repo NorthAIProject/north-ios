@@ -70,7 +70,7 @@ private struct ChoiceRow<Intent: AppIntent>: View {
             }
         }
         .buttonStyle(.bordered)
-        .tint(NorthColor.signal)
+        .tint(NorthColor.signalText)
     }
 }
 

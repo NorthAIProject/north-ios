@@ -20,14 +20,14 @@ struct TrendsSection: View {
                     ForEach(Array(trends.fasts.enumerated()), id: \.offset) { _, fast in
                         HStack {
                             Text(fast.startedAt, format: .dateTime.weekday(.abbreviated).day().month(.abbreviated))
-                                .font(.caption).foregroundStyle(.secondary)
+                                .font(.caption).foregroundStyle(NorthColor.mutedForeground)
                                 .frame(width: 80, alignment: .leading)
                             Gauge(value: min(fast.hours / Double(max(fast.targetHours, 1)), 1)) { EmptyView() }
                                 .gaugeStyle(.linearCapacity)
                                 .tint(NorthColor.Day.food)
                             Text("\(fast.hours, format: .number.precision(.fractionLength(1)))h")
                                 .font(.caption.monospacedDigit())
-                                .foregroundStyle(fast.met ? NorthColor.success : .secondary)
+                                .foregroundStyle(fast.met ? NorthColor.success : NorthColor.mutedForeground)
                                 .frame(width: 44, alignment: .trailing)
                         }
                     }
@@ -47,10 +47,10 @@ private struct TrendCard: View {
             HStack {
                 Text(title).font(.caption.weight(.semibold))
                 Spacer()
-                Text(meta).font(.caption2).foregroundStyle(.secondary)
+                Text(meta).font(.caption2).foregroundStyle(NorthColor.mutedForeground)
             }
             (Text(trend.headline, format: .number.precision(.fractionLength(decimals)))
-                + Text(" \(trend.unit)").font(.caption).foregroundStyle(.secondary))
+                + Text(" \(trend.unit)").font(.caption).foregroundStyle(NorthColor.mutedForeground))
                 .font(.title3.weight(.semibold).monospacedDigit())
             Chart(Array(trend.points.enumerated()), id: \.offset) { _, point in
                 LineMark(x: .value("Date", point.at), y: .value("Value", point.value))

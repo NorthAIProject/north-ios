@@ -90,6 +90,18 @@ enum DayCardKind: String, CaseIterable, Identifiable {
         case .streak: NorthColor.ember
         }
     }
+
+    /// The same hue for the card's title, which is small text.
+    var textColor: Color {
+        switch self {
+        case .fast, .nutrients, .food: NorthColor.Day.foodText
+        case .water: NorthColor.Day.waterText
+        case .activity: NorthColor.Day.moveText
+        case .sleep: NorthColor.Day.sleepText
+        case .workouts: NorthColor.trainText
+        case .streak: NorthColor.ember
+        }
+    }
 }
 
 // MARK: - Vitals
@@ -132,14 +144,14 @@ private struct VitalTile: View {
             Group {
                 if let value {
                     Text(value).font(.subheadline.weight(.semibold).monospacedDigit())
-                        + Text(" \(unit)").font(.caption2).foregroundStyle(.secondary)
+                        + Text(" \(unit)").font(.caption2).foregroundStyle(NorthColor.mutedForeground)
                 } else {
                     Text("—").font(.subheadline.weight(.semibold))
                 }
             }
             .lineLimit(1)
             .minimumScaleFactor(0.7)
-            Text(label).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+            Text(label).font(.caption2).foregroundStyle(NorthColor.mutedForeground).lineLimit(1)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 10)
@@ -159,9 +171,9 @@ private struct DayCardView: View {
             HStack {
                 Label(kind.title, systemImage: kind.symbol)
                     .font(.subheadline.weight(.medium))
-                    .foregroundStyle(kind.color)
+                    .foregroundStyle(kind.textColor)
                 Spacer(minLength: 4)
-                Text(meta).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                Text(meta).font(.caption.monospacedDigit()).foregroundStyle(NorthColor.mutedForeground)
             }
             content
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
@@ -194,11 +206,11 @@ private struct DayCardView: View {
                 .frame(width: 84, height: 84)
                 .frame(maxWidth: .infinity)
             } else {
-                Text("Not fasting.").font(.subheadline).foregroundStyle(.secondary)
+                Text("Not fasting.").font(.subheadline).foregroundStyle(NorthColor.mutedForeground)
             }
         case .nutrients:
             VStack(alignment: .leading, spacing: 4) {
-                (Text(day.nutrients.covered.count, format: .number) + Text("/\(day.nutrients.total)").font(.subheadline).foregroundStyle(.secondary))
+                (Text(day.nutrients.covered.count, format: .number) + Text("/\(day.nutrients.total)").font(.subheadline).foregroundStyle(NorthColor.mutedForeground))
                     .font(.title.weight(.semibold).monospacedDigit())
                 if !day.nutrients.missing.isEmpty {
                     Text(day.nutrients.missing.prefix(3).map(DayMath.nutrientName).joined(separator: ", "))
@@ -220,7 +232,7 @@ private struct DayCardView: View {
             HStack(alignment: .bottom) {
                 VStack(alignment: .leading) {
                     Text(day.water.totalMl, format: .number).font(.title.weight(.semibold).monospacedDigit())
-                    Text("ml today").font(.caption).foregroundStyle(.secondary)
+                    Text("ml today").font(.caption).foregroundStyle(NorthColor.mutedForeground)
                 }
                 Spacer()
                 WaterGlass(fraction: DayMath.fraction(Double(day.water.totalMl), Double(day.water.targetMl)))
@@ -247,14 +259,14 @@ private struct DayCardView: View {
                     }
                 }
             } else {
-                Text("Not logged").font(.subheadline).foregroundStyle(.secondary)
+                Text("Not logged").font(.subheadline).foregroundStyle(NorthColor.mutedForeground)
             }
         case .workouts:
             VStack(alignment: .leading, spacing: 4) {
-                (Text(day.workouts.minutes, format: .number) + Text(" min").font(.subheadline).foregroundStyle(.secondary))
+                (Text(day.workouts.minutes, format: .number) + Text(" min").font(.subheadline).foregroundStyle(NorthColor.mutedForeground))
                     .font(.title.weight(.semibold).monospacedDigit())
                 if !day.workouts.labels.isEmpty {
-                    Text(day.workouts.labels.joined(separator: " · ")).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                    Text(day.workouts.labels.joined(separator: " · ")).font(.caption).foregroundStyle(NorthColor.mutedForeground).lineLimit(1)
                 }
             }
         case .streak:
@@ -295,7 +307,7 @@ private struct MacroLine: View {
     var body: some View {
         HStack(spacing: 5) {
             RingKey(color: color)
-            Text(letter).font(.caption2).foregroundStyle(.secondary)
+            Text(letter).font(.caption2).foregroundStyle(NorthColor.mutedForeground)
             Text(grams, format: .number.precision(.fractionLength(0))).font(.subheadline.weight(.semibold).monospacedDigit())
         }
     }
@@ -332,7 +344,7 @@ private struct DayCardDetail: View {
             case .fast:
                 if let fast = day.fast {
                     Text(DayMath.clock(fast.elapsedMinutes)).font(.largeTitle.weight(.semibold).monospacedDigit())
-                    Text("\(DayMath.phaseName(fast.phase)) · target \(fast.targetHours)h").foregroundStyle(.secondary)
+                    Text("\(DayMath.phaseName(fast.phase)) · target \(fast.targetHours)h").foregroundStyle(NorthColor.mutedForeground)
                 }
                 if let store {
                     if day.fast?.endedAt == nil && day.fast != nil && day.isToday {
@@ -352,7 +364,7 @@ private struct DayCardDetail: View {
                 if !day.nutrients.missing.isEmpty {
                     Text("Still missing").northEyebrow()
                     Text(day.nutrients.missing.map(DayMath.nutrientName).joined(separator: " · "))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(NorthColor.mutedForeground)
                 }
             case .food:
                 Grid(alignment: .leading, verticalSpacing: 8) {
@@ -362,12 +374,12 @@ private struct DayCardDetail: View {
                     FoodRow(label: "Fat", value: day.food.fatG, goal: day.food.goal?.fatG, unit: String(localized: "g", comment: "Grams, unit"), color: NorthColor.Day.fat)
                 }
                 if day.food.goal == nil {
-                    Text("Set a calorie goal in Body and goal to see how today compares.").font(.subheadline).foregroundStyle(.secondary)
+                    Text("Set a calorie goal in Body and goal to see how today compares.").font(.subheadline).foregroundStyle(NorthColor.mutedForeground)
                 }
             case .water:
                 (Text(Double(day.water.totalMl) / 1000, format: .number.precision(.fractionLength(1))) + Text(" L"))
                     .font(.largeTitle.weight(.semibold).monospacedDigit())
-                Text("of \(day.water.targetMl) ml").foregroundStyle(.secondary)
+                Text("of \(day.water.targetMl) ml").foregroundStyle(NorthColor.mutedForeground)
             case .activity:
                 Grid(alignment: .leading, verticalSpacing: 8) {
                     RingRow(label: "Move", ring: day.activity.move, unit: String(localized: "kcal"), color: NorthColor.Day.move)
@@ -379,7 +391,7 @@ private struct DayCardDetail: View {
                     Text(DayMath.duration(sleep.totalMinutes)).font(.largeTitle.weight(.semibold).monospacedDigit())
                     if let start = sleep.start, let end = sleep.end {
                         Text("\(start.formatted(date: .omitted, time: .shortened)) – \(end.formatted(date: .omitted, time: .shortened))")
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(NorthColor.mutedForeground)
                     }
                     if !sleep.blocks.isEmpty {
                         Hypnogram(blocks: DayMath.hypnogram(sleep)).frame(height: 64)
@@ -389,17 +401,17 @@ private struct DayCardDetail: View {
                                     Label(DayMath.stageName(stage), systemImage: "circle.fill")
                                         .labelStyle(StageLabelStyle(color: DayMath.stageColor(stage)))
                                     Text("\(sleep.stages.additionalProperties[stage] ?? 0) min")
-                                        .foregroundStyle(.secondary).gridColumnAlignment(.trailing)
+                                        .foregroundStyle(NorthColor.mutedForeground).gridColumnAlignment(.trailing)
                                 }
                             }
                         }
                     }
                 } else {
-                    Text("No sleep recorded for last night.").foregroundStyle(.secondary)
+                    Text("No sleep recorded for last night.").foregroundStyle(NorthColor.mutedForeground)
                 }
             case .workouts:
                 if day.workouts.labels.isEmpty {
-                    Text("No workouts on this day.").foregroundStyle(.secondary)
+                    Text("No workouts on this day.").foregroundStyle(NorthColor.mutedForeground)
                 } else {
                     ForEach(Array(day.workouts.labels.enumerated()), id: \.offset) { _, label in Text(label) }
                 }
@@ -433,11 +445,11 @@ private struct FoodRow: View {
         GridRow {
             HStack(spacing: 6) {
                 if let color { RingKey(color: color) }
-                Text(label).foregroundStyle(.secondary)
+                Text(label).foregroundStyle(NorthColor.mutedForeground)
             }
             Text("\(value, format: .number.precision(.fractionLength(0))) \(unit)").monospacedDigit()
             Text(goal.map { "\($0.formatted(.number.precision(.fractionLength(0)))) \(unit)" } ?? "")
-                .foregroundStyle(.secondary).gridColumnAlignment(.trailing)
+                .foregroundStyle(NorthColor.mutedForeground).gridColumnAlignment(.trailing)
         }
     }
 }
@@ -452,7 +464,7 @@ private struct RingRow: View {
         GridRow {
             HStack(spacing: 6) {
                 RingKey(color: color)
-                Text(label).foregroundStyle(.secondary)
+                Text(label).foregroundStyle(NorthColor.mutedForeground)
             }
             Text("\(ring.value, format: .number.precision(.fractionLength(0))) / \(ring.goal, format: .number.precision(.fractionLength(0))) \(unit)")
                 .monospacedDigit()
@@ -490,10 +502,10 @@ private struct BodyCard: View {
             }
             figure
             if let soreness, showsSoreness {
-                Text("Reported soreness. Tap a muscle to log it.").font(.caption).foregroundStyle(.secondary)
+                Text("Reported soreness. Tap a muscle to log it.").font(.caption).foregroundStyle(NorthColor.mutedForeground)
                 if !soreness.strip.isEmpty { SorenessStrip(figure: soreness) }
             } else if let caption {
-                Text(caption).font(.caption).foregroundStyle(.secondary)
+                Text(caption).font(.caption).foregroundStyle(NorthColor.mutedForeground)
             }
             chips
             if !measurements.soreness.isEmpty {
@@ -504,7 +516,7 @@ private struct BodyCard: View {
                 .frame(maxWidth: .infinity)
             Button("See where this is heading") { router.open(.horizon) }
                 .font(.north(.footnote))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(NorthColor.mutedForeground)
                 .accessibilityIdentifier("body-horizon")
         }
         .padding(16)
@@ -542,10 +554,10 @@ private struct BodyCard: View {
             if let weight = measurements.weightKg {
                 Chip {
                     VStack(alignment: .leading, spacing: 0) {
-                        Text(weight, format: .number.precision(.fractionLength(1))) + Text(" kg").font(.caption).foregroundStyle(.secondary)
+                        Text(weight, format: .number.precision(.fractionLength(1))) + Text(" kg").font(.caption).foregroundStyle(NorthColor.mutedForeground)
                         if let toGoal = measurements.toGoalKg {
                             Text("\(toGoal.formatted(.number.precision(.fractionLength(1)))) kg to goal")
-                                .font(.caption).foregroundStyle(.secondary)
+                                .font(.caption).foregroundStyle(NorthColor.mutedForeground)
                         }
                     }
                 }
@@ -553,7 +565,7 @@ private struct BodyCard: View {
             if let bmi = measurements.bmi {
                 Chip {
                     VStack(alignment: .leading, spacing: 0) {
-                        Text("BMI ").font(.caption).foregroundStyle(.secondary) + Text(bmi, format: .number.precision(.fractionLength(1)))
+                        Text("BMI ").font(.caption).foregroundStyle(NorthColor.mutedForeground) + Text(bmi, format: .number.precision(.fractionLength(1)))
                         if let category = measurements.bmiCategory {
                             Text(DayMath.bmiName(category)).font(.caption.weight(.medium)).foregroundStyle(DayMath.bmiColor(category))
                         }
@@ -563,16 +575,16 @@ private struct BodyCard: View {
                 // A weight from Apple Health with no height: no BMI to show,
                 // so say what would make one rather than guess.
                 Button { edit(nil) } label: {
-                    Chip { Text("BMI ").font(.caption).foregroundStyle(.secondary) + Text("Add height") }
+                    Chip { Text("BMI ").font(.caption).foregroundStyle(NorthColor.mutedForeground) + Text("Add height") }
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("body-add-height")
             }
             if let bp = measurements.bloodPressure {
-                Chip { Text("\(bp.systolic)/\(bp.diastolic)") + Text(" mmHg").font(.caption).foregroundStyle(.secondary) }
+                Chip { Text("\(bp.systolic)/\(bp.diastolic)") + Text(" mmHg").font(.caption).foregroundStyle(NorthColor.mutedForeground) }
             }
             if measurements.weightKg == nil {
-                Text("No weight recorded yet.").font(.subheadline).foregroundStyle(.secondary)
+                Text("No weight recorded yet.").font(.subheadline).foregroundStyle(NorthColor.mutedForeground)
             }
             Spacer(minLength: 0)
         }
@@ -599,7 +611,7 @@ private struct SorenessStrip: View {
                 }
             }
             Text("Sore on \(figure.soreDays) of the last \(figure.strip.count) days")
-                .font(.caption2).foregroundStyle(.secondary)
+                .font(.caption2).foregroundStyle(NorthColor.mutedForeground)
         }
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("soreness-strip")
@@ -629,7 +641,7 @@ private struct MuscleCallout: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(BodyMapText.name(id)).font(.headline)
-            Text(BodyMapText.lastTrained(lastTrainedOn)).font(.subheadline).foregroundStyle(.secondary)
+            Text(BodyMapText.lastTrained(lastTrainedOn)).font(.subheadline).foregroundStyle(NorthColor.mutedForeground)
             Button("Open in Training", action: openInTraining)
                 .northProminentButton()
                 .accessibilityIdentifier("body-open-training")
@@ -679,13 +691,13 @@ struct DayTimeline: View {
             Text("Timeline").northEyebrow()
                 .padding(.bottom, 8)
             if rows.isEmpty {
-                Text("Nothing logged on this day yet.").font(.subheadline).foregroundStyle(.secondary)
+                Text("Nothing logged on this day yet.").font(.subheadline).foregroundStyle(NorthColor.mutedForeground)
             }
             ForEach(rows) { row in
                 HStack(alignment: .center, spacing: 8) {
                     Text(row.at, format: .dateTime.hour().minute())
                         .font(.caption2.monospacedDigit())
-                        .foregroundStyle(isNow(row) ? NorthColor.Day.nowText : .secondary)
+                        .foregroundStyle(isNow(row) ? NorthColor.Day.nowText : NorthColor.mutedForeground)
                         .frame(width: 40, alignment: .trailing)
                     BandGutter(bands: row.bands)
                     content(row)
@@ -716,7 +728,7 @@ struct DayTimeline: View {
                 VStack(alignment: .leading, spacing: 1) {
                     Text(entry.title).font(.subheadline.weight(.medium)).lineLimit(1)
                     if let detail = entry.detail, !detail.isEmpty {
-                        Text(detail).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                        Text(detail).font(.caption).foregroundStyle(NorthColor.mutedForeground).lineLimit(1)
                     }
                 }
                 Spacer(minLength: 0)
@@ -729,8 +741,8 @@ struct DayTimeline: View {
             .accessibilityElement(children: .combine)
         case .marker(let marker):
             HStack(spacing: 8) {
-                Line().stroke(style: StrokeStyle(lineWidth: 1, dash: [3, 3])).foregroundStyle(.secondary).frame(height: 1)
-                Text(marker.label).font(.caption2).foregroundStyle(.secondary)
+                Line().stroke(style: StrokeStyle(lineWidth: 1, dash: [3, 3])).foregroundStyle(NorthColor.mutedForeground).frame(height: 1)
+                Text(marker.label).font(.caption2).foregroundStyle(NorthColor.mutedForeground)
             }
             .opacity(marker.passed ? 0.5 : 1)
             .padding(.vertical, 6)

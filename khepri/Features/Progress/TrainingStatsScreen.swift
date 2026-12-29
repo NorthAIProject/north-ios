@@ -244,7 +244,7 @@ private struct LiftRow: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             if lift.hasLine {
                 if lift.points.count > 1 {
-                    ValuesSparkline(values: lift.points.map(\.e1rmKg))
+                    ValuesSparkline(values: lift.points.map(\.e1rmKg), color: NorthColor.train)
                         .chartYScale(domain: trainingStatsDomain(lift.points.map(\.e1rmKg)))
                         .frame(width: 72, height: 32)
                         .accessibilityHidden(true)

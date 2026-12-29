@@ -127,7 +127,7 @@ public struct LoginScreen: View {
         } label: {
             Text(title)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(isSelected ? .primary : .secondary)
+                .foregroundStyle(isSelected ? NorthColor.signalText : NorthColor.mutedForeground)
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .background {
                     if isSelected {

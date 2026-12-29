@@ -65,7 +65,7 @@ private struct FoodLogView: View {
                         if let goal = log.progress?.goal {
                             Gauge(value: min(log.totals.calories, goal.calories), in: 0...max(goal.calories, 1)) { EmptyView() }
                                 .gaugeStyle(.linearCapacity)
-                                .tint(NorthColor.signal)
+                                .tint(NorthColor.Day.food)
                         }
                         MacroRow(macros: log.totals, goal: log.progress?.goal)
                         if let summary = log.progress?.summary { Text(summary).font(.subheadline).foregroundStyle(.secondary) }

@@ -363,12 +363,13 @@ struct Sparkline: View {
 /// A run of values as a quiet line.
 struct ValuesSparkline: View {
     let values: [Double]
+    var color: Color = NorthColor.signal
 
     var body: some View {
         Chart(Array(values.enumerated()), id: \.offset) { index, value in
             LineMark(x: .value("Day", index), y: .value("Value", value))
                 .interpolationMethod(.monotone)
-                .foregroundStyle(NorthColor.signal)
+                .foregroundStyle(color)
         }
         .chartXAxis(.hidden)
         .chartYAxis(.hidden)
