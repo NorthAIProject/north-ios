@@ -30,7 +30,7 @@ public struct LoginScreen: View {
 
                         Text(NorthBrand.tagline)
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(NorthColor.mutedForeground)
                             .multilineTextAlignment(.center)
                     }
 
@@ -105,6 +105,7 @@ public struct LoginScreen: View {
                 .animation(reduceMotion ? nil : .snappy, value: viewModel.errorMessage)
                 .animation(reduceMotion ? nil : .snappy, value: viewModel.infoMessage)
             }
+            .northWash(height: 380)
             .scrollDismissesKeyboard(.interactively)
             .toolbar(.hidden, for: .navigationBar)
             .sensoryFeedback(.error, trigger: viewModel.errorMessage) { _, message in message != nil }
@@ -126,7 +127,7 @@ public struct LoginScreen: View {
         } label: {
             Text(title)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(isSelected ? .primary : .secondary)
+                .foregroundStyle(isSelected ? NorthColor.signalText : NorthColor.mutedForeground)
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .background {
                     if isSelected {

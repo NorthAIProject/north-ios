@@ -285,7 +285,7 @@ private struct StepsCard: View {
                         Text(FitnessFormat.signed(delta))
                             .font(.north(.subheadline).weight(.medium))
                             .monospacedDigit()
-                            .foregroundStyle(delta > 0 ? NorthColor.signal
+                            .foregroundStyle(delta > 0 ? NorthColor.success
                                              : delta < 0 ? NorthColor.destructive : Color.secondary)
                     }
                 }
@@ -329,7 +329,7 @@ private struct Vo2MaxCard: View {
                         .foregroundStyle(.tertiary)
                 }
             }
-            TrendChart(series: series, tint: NorthColor.ember, fromZero: false)
+            TrendChart(series: series, tint: NorthColor.train, fromZero: false)
                 .frame(height: 100)
         }
         .northSurfaceCard()
@@ -340,9 +340,9 @@ extension VO2Rating {
     var tint: Color {
         switch self {
         case .poor: NorthColor.destructive
-        case .fair: NorthColor.ember
-        case .good: NorthColor.signal
-        case .excellent: NorthColor.signal
+        case .fair: NorthColor.warning
+        case .good: NorthColor.success
+        case .excellent: NorthColor.success
         }
     }
 }

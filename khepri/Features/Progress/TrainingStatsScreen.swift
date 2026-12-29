@@ -97,8 +97,8 @@ private struct PlanSection: View {
                     PlanWeeksChart(plan: plan).frame(height: 180)
                     TrainingStatsKeys {
                         TrainingStatsKey(mark: .bar(PlanWeeksChart.planned), label: "Planned sessions")
-                        TrainingStatsKey(mark: .bar(NorthColor.signal), label: "Done")
-                        TrainingStatsKey(mark: .bar(NorthColor.signal.opacity(PlanWeeksChart.unfinished)), label: "This week, so far")
+                        TrainingStatsKey(mark: .bar(NorthColor.train), label: "Done")
+                        TrainingStatsKey(mark: .bar(NorthColor.train.opacity(PlanWeeksChart.unfinished)), label: "This week, so far")
                     }
                 }
                 .trainingStatsChartRow()
@@ -134,7 +134,7 @@ private struct PlanWeeksChart: View {
                     .cornerRadius(2)
                 BarMark(x: .value("Week", week.weekStart), y: .value("Sessions", week.done))
                     .position(by: .value("Kind", "done"))
-                    .foregroundStyle(NorthColor.signal.opacity(week.weekStart == running ? Self.unfinished : 1))
+                    .foregroundStyle(NorthColor.train.opacity(week.weekStart == running ? Self.unfinished : 1))
                     .cornerRadius(2)
             }
         }
@@ -244,7 +244,7 @@ private struct LiftRow: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             if lift.hasLine {
                 if lift.points.count > 1 {
-                    ValuesSparkline(values: lift.points.map(\.e1rmKg))
+                    ValuesSparkline(values: lift.points.map(\.e1rmKg), color: NorthColor.train)
                         .chartYScale(domain: trainingStatsDomain(lift.points.map(\.e1rmKg)))
                         .frame(width: 72, height: 32)
                         .accessibilityHidden(true)

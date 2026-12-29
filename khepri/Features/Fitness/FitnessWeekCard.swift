@@ -77,7 +77,7 @@ private struct WeekBars: View {
             Chart(days) { day in
                 if day.steps > 0 {
                     BarMark(x: .value("Day", day.date, unit: .day), y: .value("Steps", day.steps))
-                        .foregroundStyle(day.active ? AnyShapeStyle(NorthColor.ember) : AnyShapeStyle(Color(.systemGray3)))
+                        .foregroundStyle(day.active ? AnyShapeStyle(NorthColor.train) : AnyShapeStyle(Color(.systemGray3)))
                         .cornerRadius(4)
                 } else {
                     // A thin track keeps empty and future days in the row.
@@ -98,7 +98,7 @@ private struct WeekBars: View {
                             .font(.north(.caption).weight(day.isToday ? .semibold : .regular))
                             .foregroundStyle(day.isToday ? AnyShapeStyle(.primary) : AnyShapeStyle(.secondary))
                         Circle()
-                            .fill(day.isToday ? NorthColor.ember : .clear)
+                            .fill(day.isToday ? NorthColor.train : .clear)
                             .frame(width: 5, height: 5)
                     }
                     .frame(maxWidth: .infinity)

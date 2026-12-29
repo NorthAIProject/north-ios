@@ -252,7 +252,7 @@ struct CrewAvatar: View {
     var body: some View {
         Text(name.first.map { String($0).uppercased() } ?? "?")
             .font(.subheadline.weight(.semibold))
-            .foregroundStyle(NorthColor.signal)
+            .foregroundStyle(NorthColor.signalText)
             .frame(width: 36, height: 36)
             .background(NorthColor.signal.opacity(0.15), in: .circle)
             .accessibilityHidden(true)

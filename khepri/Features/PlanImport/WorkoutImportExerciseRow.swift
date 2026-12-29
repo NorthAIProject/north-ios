@@ -1,4 +1,5 @@
 import NorthAPI
+import NorthKit
 import SwiftUI
 
 /// One imported exercise, every field editable and blank when the file was silent.
@@ -20,7 +21,7 @@ struct WorkoutImportExerciseRow: View {
                 .font(.subheadline)
                 .lineLimit(1...3)
             ForEach(exercise.flags ?? [], id: \.self) { flag in
-                Label(flag, systemImage: "exclamationmark.triangle").font(.caption).foregroundStyle(.orange)
+                Label(flag, systemImage: "exclamationmark.triangle").font(.caption).foregroundStyle(NorthColor.warning)
             }
         }
         .padding(.vertical, 4)

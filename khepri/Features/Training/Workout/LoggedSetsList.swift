@@ -56,12 +56,12 @@ private struct LoggedSetRow: View {
         }
         .font(.caption.weight(.semibold).monospacedDigit())
         .frame(width: 24, height: 24)
-        .foregroundStyle(isWarmup ? AnyShapeStyle(.secondary) : AnyShapeStyle(NorthColor.signal))
+        .foregroundStyle(isWarmup ? AnyShapeStyle(.secondary) : AnyShapeStyle(NorthColor.trainText))
         .background {
             if isWarmup {
                 Circle().strokeBorder(.secondary, style: StrokeStyle(lineWidth: 1, dash: [3, 2]))
             } else {
-                Circle().fill(NorthColor.signal.opacity(0.15))
+                Circle().fill(NorthColor.train.opacity(0.12))
             }
         }
         .accessibilityHidden(true)

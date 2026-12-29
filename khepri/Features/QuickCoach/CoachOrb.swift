@@ -51,7 +51,7 @@ struct CoachOrb: View {
             .padding(10)
             .frame(width: Self.size, height: Self.size)
             .background(.regularMaterial, in: Circle())
-            .overlay { Circle().strokeBorder(NorthColor.agent.opacity(0.6), lineWidth: 1.5) }
+            .overlay { Circle().strokeBorder(NorthRibbon.ring, lineWidth: 2) }
             .shadow(color: .black.opacity(0.18), radius: 10, y: 4)
             .contentShape(Circle())
             .scaleEffect(touching && !reduceMotion ? 0.92 : 1)

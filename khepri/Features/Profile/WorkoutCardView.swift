@@ -13,7 +13,7 @@ struct WorkoutCardView: View {
             let stats = WorkoutCardFormat.stats(card)
             if !stats.isEmpty {
                 Text(stats.joined(separator: " · "))
-                    .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                    .font(.caption.monospacedDigit()).foregroundStyle(NorthColor.mutedForeground)
             }
             ForEach(Array(WorkoutCardFormat.top(card).enumerated()), id: \.offset) { _, exercise in
                 HStack(alignment: .firstTextBaseline) {
@@ -21,7 +21,7 @@ struct WorkoutCardView: View {
                     Spacer(minLength: 8)
                     if let best = exercise.best, !best.isEmpty {
                         Text(WorkoutCardFormat.best(best))
-                            .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                            .font(.caption.monospacedDigit()).foregroundStyle(NorthColor.mutedForeground)
                     }
                 }
             }
@@ -65,7 +65,7 @@ struct PRBadge: View {
             .font(.caption2.weight(.semibold))
             .padding(.horizontal, 8).padding(.vertical, 3)
             .background(NorthColor.signal.opacity(0.15), in: .capsule)
-            .foregroundStyle(NorthColor.signal)
+            .foregroundStyle(NorthColor.signalText)
             .lineLimit(1)
     }
 }

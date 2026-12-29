@@ -186,7 +186,7 @@ struct MarkdownBlocksView: View {
             HStack(alignment: .firstTextBaseline, spacing: 10) {
                 Text(number)
                     .font(.northMono(.caption).weight(.medium))
-                    .foregroundStyle(NorthColor.signal)
+                    .foregroundStyle(NorthColor.signalText)
                     .padding(.horizontal, 7)
                     .padding(.vertical, 2)
                     .background(NorthColor.signal.opacity(0.12), in: .capsule)

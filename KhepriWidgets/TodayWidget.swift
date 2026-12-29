@@ -84,7 +84,7 @@ struct TodayMediumView: View {
                 }
                 .font(.caption.weight(.medium))
                 .buttonStyle(.bordered)
-                .tint(NorthColor.signal)
+                .tint(NorthColor.signalText)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
@@ -161,7 +161,7 @@ private struct WaterBar: View {
     var body: some View {
         Gauge(value: glance.waterFraction) { EmptyView() }
             .gaugeStyle(.linearCapacity)
-            .tint(NorthColor.signal)
+            .tint(NorthColor.Day.water)
             .accessibilityLabel("Water, \(glance.waterML) of \(glance.waterTargetML) ml")
     }
 }

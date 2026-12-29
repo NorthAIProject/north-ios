@@ -19,12 +19,12 @@ struct BodyMapTests {
     }
 
     /// Untrained is idle; the faintest heat is already a little way up the
-    /// ramp, and full heat is ember.
+    /// ramp, and full heat is its top.
     @MainActor @Test func heatRampStartsAboveTheFloor() {
         let palette = BodyFigure.Palette(.dark)
         #expect(palette.color(heat: 0) == palette.idle)
-        #expect(palette.color(heat: 1) == mixed(palette.heatLow, palette.ember, 1))
-        #expect(palette.color(heat: 0.001) == mixed(palette.heatLow, palette.ember, 0.15 + 0.85 * 0.001))
+        #expect(palette.color(heat: 1) == mixed(palette.heatLow, palette.heatHigh, 1))
+        #expect(palette.color(heat: 0.001) == mixed(palette.heatLow, palette.heatHigh, 0.15 + 0.85 * 0.001))
     }
 
     private func mixed(_ from: UIColor, _ to: UIColor, _ fraction: CGFloat) -> UIColor {

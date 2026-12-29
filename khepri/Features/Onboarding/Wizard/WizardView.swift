@@ -26,6 +26,8 @@ struct WizardView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .animation(.snappy, value: model.step)
+        // Behind the top bar too, so the wash has no edge under it.
+        .northWash(height: 420)
     }
 
     private var topBar: some View {
@@ -97,7 +99,7 @@ struct WizardChrome<Content: View>: View {
                     .font(.title.weight(.semibold))
                 if let subhead {
                     Text(subhead)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(NorthColor.mutedForeground)
                 }
                 content
                     .padding(.top, 12)

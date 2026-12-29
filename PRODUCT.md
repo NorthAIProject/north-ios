@@ -18,19 +18,19 @@ The iOS app is the capture-first surface: Today, the coach, training sessions, c
 
 ## Brand Personality
 
-Precise, calm, knowledgeable. A sports scientist with a long memory: data-led, quiet confidence, never hype. Motto "A brighter you": optimism is carried by the solar brand (navy and gold, ring and sun emblem, Marcellus wordmark), not by exclamation marks. The coach speaks plainly, cites what it knows about the user, and admits uncertainty.
+Precise, calm, knowledgeable. A sports scientist with a long memory: data-led, quiet confidence, never hype. Motto "A brighter you": optimism is carried by the brand (the orbit figure in teal, orange, blue and violet, on navy or cool white, with the Marcellus wordmark), not by exclamation marks. The coach speaks plainly, cites what it knows about the user, and admits uncertainty.
 
 ## Anti-references
 
 - Gym-bro energy: neon on black, flames, aggressive streak shaming, all-caps motivational copy.
 - Gamified wellness clutter: confetti on every action, badges as decoration, points everywhere.
-- Generic SaaS dashboards: hero-metric tiles, identical card grids, gradient accents.
+- Generic SaaS dashboards: hero-metric tiles, identical card grids, gradient accents outside brand moments.
 - Chatbot-first UIs where everything is a chat bubble and the data is hidden.
 - The default SwiftUI tutorial stack: white `cornerRadius` cards with a drop shadow, a `List` for everything, system blue as the only brand expression.
 
 ## Design Principles
 
-1. **The instrument, not the show.** Data and the user's own words lead; chrome recedes. Every colour and motion has a job (signal, coach, effort).
+1. **The instrument, not the show.** Data and the user's own words lead; chrome recedes. Every colour and motion has a job (signal, coach, or an area of life).
 2. **Memory is visible.** Show what the coach knows and why it suggests something; context beats cleverness.
 3. **Earned familiarity.** Standard iOS affordances, one component vocabulary across all screens; delight is saved for moments (a finished week, a recap), not pages.
 4. **Calm by default.** No urgency theatre; nudges are rare, specific and dismissible.

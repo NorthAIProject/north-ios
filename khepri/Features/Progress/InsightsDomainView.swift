@@ -266,7 +266,7 @@ private struct PlanWeekStrip: View {
                     .foregroundStyle(.secondary)
             }
             ProgressView(value: Double(plan.done), total: Double(max(plan.planned, 1)))
-                .tint(NorthColor.signal)
+                .tint(NorthColor.train)
             HStack(spacing: 6) {
                 ForEach(plan.days, id: \.date) { day in
                     VStack(spacing: 4) {
@@ -274,7 +274,7 @@ private struct PlanWeekStrip: View {
                             .font(.caption2.monospaced())
                             .foregroundStyle(day.today ? .primary : .secondary)
                         Image(systemName: day.done ? "checkmark.circle.fill" : "circle")
-                            .foregroundStyle(day.done ? NorthColor.signal : Color.secondary.opacity(0.5))
+                            .foregroundStyle(day.done ? NorthColor.train : Color.secondary.opacity(0.5))
                         Text(day.focus)
                             .font(.caption2)
                             .foregroundStyle(.secondary)

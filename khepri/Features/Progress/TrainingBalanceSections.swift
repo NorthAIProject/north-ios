@@ -49,7 +49,7 @@ private struct MuscleDoseSection: View {
                 Text("Nothing planned or trained in this week.").font(.subheadline).foregroundStyle(.secondary)
             } else {
                 TrainingStatsKeys {
-                    TrainingStatsKey(mark: .bar(NorthColor.signal.opacity(isRunning ? MuscleDoseRow.unfinished : 1)), label: "Sets done")
+                    TrainingStatsKey(mark: .bar(NorthColor.train.opacity(isRunning ? MuscleDoseRow.unfinished : 1)), label: "Sets done")
                     if doses.contains(where: { ($0.planned ?? 0) > 0 }) {
                         TrainingStatsKey(mark: .bar(MuscleDoseRow.band), label: "Planned range")
                     }
@@ -115,7 +115,7 @@ private struct MuscleDoseRow: View {
                             .offset(x: low * scale)
                     }
                     Capsule()
-                        .fill(NorthColor.signal.opacity(isRunning ? Self.unfinished : 1))
+                        .fill(NorthColor.train.opacity(isRunning ? Self.unfinished : 1))
                         .frame(width: dose.sets * scale, height: 6)
                     if dose.previousSets > 0 {
                         Rectangle()
@@ -175,7 +175,7 @@ private struct PairRow: View {
                     }
                     .font(.subheadline)
                     GeometryReader { proxy in
-                        Capsule().fill(NorthColor.signal)
+                        Capsule().fill(NorthColor.train)
                             .frame(width: proxy.size.width * CGFloat(side.sets) / CGFloat(max(pair.a.sets, pair.b.sets, 1)))
                     }
                     .frame(height: 6)
@@ -206,8 +206,8 @@ private struct LoadSection: View {
                 VStack(alignment: .leading, spacing: 12) {
                     LoadChart(load: load).frame(height: 180)
                     TrainingStatsKeys {
-                        TrainingStatsKey(mark: .bar(NorthColor.signal), label: "Working sets")
-                        TrainingStatsKey(mark: .bar(NorthColor.signal.opacity(MuscleDoseRow.unfinished)), label: "This week, so far")
+                        TrainingStatsKey(mark: .bar(NorthColor.train), label: "Working sets")
+                        TrainingStatsKey(mark: .bar(NorthColor.train.opacity(MuscleDoseRow.unfinished)), label: "This week, so far")
                         TrainingStatsKey(mark: .line(.primary), label: "Your usual week")
                     }
                 }
@@ -225,7 +225,7 @@ private struct LoadChart: View {
         Chart {
             ForEach(load.weekly, id: \.weekStart) { week in
                 BarMark(x: .value("Week", week.weekStart), y: .value("Sets", week.sets), width: .ratio(0.6))
-                    .foregroundStyle(NorthColor.signal.opacity(week.weekStart == running ? MuscleDoseRow.unfinished : 1))
+                    .foregroundStyle(NorthColor.train.opacity(week.weekStart == running ? MuscleDoseRow.unfinished : 1))
                     .cornerRadius(2)
             }
             ForEach(load.usualWeeks, id: \.weekStart) { week in

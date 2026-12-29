@@ -72,8 +72,8 @@ private struct NudgesList: View {
                             Circle().fill(nudge.unread ? NorthColor.signal : .clear).frame(width: 8, height: 8).padding(.top, 6)
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(nudge.title).font(.headline).foregroundStyle(.primary)
-                                Text(nudge.body).font(.subheadline).foregroundStyle(.secondary)
-                                Text(nudge.createdAt.formatted(.relative(presentation: .named))).font(.caption).foregroundStyle(.tertiary)
+                                Text(nudge.body).font(.subheadline).foregroundStyle(NorthColor.mutedForeground)
+                                Text(nudge.createdAt.formatted(.relative(presentation: .named))).font(.caption).foregroundStyle(NorthColor.mutedForeground)
                             }
                         }
                     }

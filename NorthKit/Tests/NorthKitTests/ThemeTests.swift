@@ -7,7 +7,10 @@ import UIKit
 struct ThemeTests {
     @Test func everyTokenResolvesFromTheCatalog() {
         let names = ["Background", "Foreground", "Card", "Primary", "Signal", "Agent", "Ember", "SportRun", "SportStrength",
-                     "DayWater", "DayFood", "DayMove", "DaySleep", "DayNow"]
+                     "DayWater", "DayFood", "DayMove", "DaySleep", "DayNow", "SignalText", "AgentText", "Train", "TrainText",
+                     "Success", "Warning", "DayWaterText", "DayFoodText", "DayFatText", "DaySleepText", "DayMoveText",
+                     "DayNowText", "HeatHigh", "BrandTeal", "BrandBlue", "BrandViolet", "BrandCoral", "BrandOrange",
+                     "WashTeal", "WashOrange", "WashViolet"]
         for name in names {
             #expect(UIColor(named: name, in: NorthKitBundle.bundle, compatibleWith: nil) != nil, "missing colour set \(name)")
         }

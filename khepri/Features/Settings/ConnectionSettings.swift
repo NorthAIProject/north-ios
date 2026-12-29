@@ -25,7 +25,7 @@ struct AIProviderSettings: View {
                         LabeledContent("Coach tools") {
                             switch current.supportsTools {
                             case true?: Text("Supported")
-                            case false?: Text("Not supported").foregroundStyle(.orange)
+                            case false?: Text("Not supported").foregroundStyle(NorthColor.warning)
                             case nil: Text("Checking…").foregroundStyle(.secondary)
                             }
                         }
@@ -436,7 +436,7 @@ private struct ActivityList: View {
                             Spacer()
                             Text(Self.outcome(execution))
                                 .font(.caption)
-                                .foregroundStyle(execution.outcome == .executed ? AnyShapeStyle(.secondary) : AnyShapeStyle(.orange))
+                                .foregroundStyle(execution.outcome == .executed ? AnyShapeStyle(.secondary) : AnyShapeStyle(NorthColor.warning))
                         }
                         Text("\(execution.surface == "mcp" ? String(localized: "Agent") : String(localized: "Coach")) · \(execution.createdAt.formatted(date: .abbreviated, time: .shortened))")
                             .font(.caption)

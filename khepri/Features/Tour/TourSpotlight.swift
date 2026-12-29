@@ -80,15 +80,15 @@ private struct TourCallout: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(progress)
-                .northEyebrow(NorthColor.signal)
+                .northEyebrow(NorthColor.signalText)
             Text(step.title)
                 .font(.north(.headline))
             Text(step.message)
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(NorthColor.mutedForeground)
             HStack {
                 Button("Skip tour", action: onSkip)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(NorthColor.mutedForeground)
                 Spacer()
                 Button(step == TourStep.allCases.last ? String(localized: "Done") : String(localized: "Next"), action: onNext)
                     .northProminentButton()

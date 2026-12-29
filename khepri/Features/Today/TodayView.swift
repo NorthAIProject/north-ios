@@ -94,6 +94,7 @@ struct TodayView: View {
             .padding(.bottom, 24)
             .animation(reduceMotion ? nil : .snappy, value: fitness.snapshot)
         }
+        .northWash(height: 260)
         .task {
             // A slow answer does not hold the rest back for long.
             let patience = Task {
@@ -142,7 +143,7 @@ private struct Header: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(Date.now, format: .dateTime.weekday(.wide).month(.wide).day())
-                .northEyebrow()
+                .northEyebrow(NorthColor.mutedForeground)
             if let briefing, !briefing.isEmpty {
                 Text(briefing)
                     .font(.north(.title3).weight(.medium))
@@ -279,7 +280,7 @@ private struct StatTile: View {
             if let caption {
                 Text(caption)
                     .font(.north(.caption))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(NorthColor.mutedForeground)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }
@@ -303,7 +304,7 @@ private struct GoalsCard: View {
             if goals.isEmpty {
                 Text("No active goals yet.")
                     .font(.north(.subheadline))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(NorthColor.mutedForeground)
             } else {
                 NorthInsetList(goals, id: \.id) { GoalRow(goal: $0) }
             }
@@ -333,7 +334,7 @@ private struct NextStepCard: View {
                 .font(.north(.title2).weight(.bold))
             Text(step.body)
                 .font(.north(.subheadline))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(NorthColor.mutedForeground)
             Button(step.cta, action: action)
                 .northProminentButton()
                 .buttonBorderShape(.capsule)
@@ -354,7 +355,7 @@ private struct GoalRow: View {
                     .font(.north(.body).weight(.medium))
                 Text(FocusArea(rawValue: goal.category)?.title ?? goal.category.capitalized)
                     .font(.north(.caption))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(NorthColor.mutedForeground)
             }
             Spacer()
             if let progress = goal.progress {
@@ -372,7 +373,7 @@ private struct GoalRow: View {
             } else if goal.milestoneTotal > 0 {
                 Text("\(goal.milestoneDone)/\(goal.milestoneTotal)")
                     .font(.north(.subheadline))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(NorthColor.mutedForeground)
                     .monospacedDigit()
             }
         }
@@ -393,13 +394,13 @@ private struct TimelineRow: View {
                 if let detail = entry.detail, !detail.isEmpty {
                     Text(detail)
                         .font(.north(.subheadline))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(NorthColor.mutedForeground)
                 }
             }
             Spacer(minLength: 8)
             Text(entry.at, style: .time)
                 .font(.north(.subheadline).monospacedDigit())
-                .foregroundStyle(.secondary)
+                .foregroundStyle(NorthColor.mutedForeground)
         }
         .padding(.vertical, 8)
         .accessibilityElement(children: .combine)

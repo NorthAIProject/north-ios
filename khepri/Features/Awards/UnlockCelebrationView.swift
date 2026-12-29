@@ -48,6 +48,7 @@ struct UnlockCelebrationView: View {
             .padding(.horizontal, 24)
             .padding(.bottom, 16)
         }
+        .northWash(height: 460)
         .background(Color(.systemBackground))
         // The queue empties as soon as Done is pressed, while the cover is still
         // sliding away, so what it pages through is kept here: new arrivals join,
@@ -71,7 +72,7 @@ private struct UnlockPage: View {
         // are not clipped.
         GeometryReader { proxy in
             ScrollView {
-                content.frame(minHeight: proxy.size.height)
+                content.frame(maxWidth: .infinity, minHeight: proxy.size.height)
             }
         }
         .sensoryFeedback(.success, trigger: arrived)
@@ -88,19 +89,19 @@ private struct UnlockPage: View {
             Text("Award earned")
                 .font(.subheadline.weight(.semibold))
                 .textCase(.uppercase)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(NorthColor.mutedForeground)
             AwardCoin(award: award, size: 200)
                 .modifier(CoinEntrance(arrived: arrived, reduceMotion: reduceMotion))
                 .padding(.vertical, 12)
                 .accessibilityHidden(true)
             Text(award.name).font(.title.weight(.semibold)).multilineTextAlignment(.center)
-            Text(award.description).foregroundStyle(.secondary).multilineTextAlignment(.center)
+            Text(award.description).foregroundStyle(NorthColor.mutedForeground).multilineTextAlignment(.center)
             if let earnedAt = award.earnedAt {
                 Text("Earned \(earnedAt.formatted(date: .abbreviated, time: .omitted))").font(.subheadline)
             }
             if let rarity = award.rarity, !rarity.isEmpty {
                 Text("Earned by \(rarity) of Rumosol members")
-                    .font(.footnote).foregroundStyle(.secondary)
+                    .font(.footnote).foregroundStyle(NorthColor.mutedForeground)
             }
             Spacer(minLength: 0)
         }

@@ -98,14 +98,13 @@ struct RecapPalette {
         }
     }
 
-    static let app = RecapPalette(training: NorthColor.signal, food: NorthColor.Day.food, checkIn: NorthColor.ember,
+    static let app = RecapPalette(training: NorthColor.train, food: NorthColor.Day.food, checkIn: NorthColor.ember,
                                   track: Color(.tertiarySystemFill), label: .secondary)
 
-    /// On the navy share card: ivory segments, with Solar Gold for the
-    /// check-ins so the one accent marks the habit the card celebrates.
-    static let share = RecapPalette(training: RecapShareCard.ivory, food: RecapShareCard.ivory.opacity(0.55),
-                                    checkIn: Color(red: 0.910, green: 0.714, blue: 0.361),
-                                    track: RecapShareCard.ivory.opacity(0.14), label: RecapShareCard.ivory.opacity(0.7))
+    /// On the navy share card: the app's own area colours, which the card
+    /// resolves in dark, on the card's ink.
+    static let share = RecapPalette(training: NorthColor.train, food: NorthColor.Day.food, checkIn: NorthColor.ember,
+                                    track: RecapShareCard.ink.opacity(0.14), label: RecapShareCard.ink.opacity(0.75))
 }
 
 /// The three areas as coloured dots with names.

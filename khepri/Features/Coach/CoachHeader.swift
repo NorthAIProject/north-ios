@@ -102,6 +102,7 @@ enum CoachHeaderMetrics {
     /// How far below the header the scrim fades out.
     static let fadeHeight: CGFloat = 24
     static let ringWidth: CGFloat = 3
+    static let idleRingWidth: CGFloat = 2
     static let ringInset: CGFloat = 5
     /// Pills, the circle button and the avatar's plate: a fill that reads on
     /// both the plain and the grouped background.
@@ -139,7 +140,8 @@ struct CoachAvatar: View {
 
 /// The ring around the mark. Working: an arc going round (a full static ring
 /// under Reduce Motion). Listening: a faint full ring. Celebrating: a full
-/// ring. Idle: none. In the coach's colour, as everything the coach does is.
+/// ring. All three in the coach's colour, as everything the coach does is. Idle:
+/// a thinner ring in the logo's ribbon.
 struct CoachRing: View {
     let mood: CoachMood
 
@@ -149,7 +151,7 @@ struct CoachRing: View {
         ZStack {
             switch mood {
             case .idle:
-                EmptyView()
+                Circle().stroke(NorthRibbon.ring, lineWidth: CoachHeaderMetrics.idleRingWidth)
             case .listening:
                 Circle().stroke(NorthColor.agent.opacity(0.45), lineWidth: CoachHeaderMetrics.ringWidth)
             case .celebrating:

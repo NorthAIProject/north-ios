@@ -85,12 +85,13 @@ enum DayMath {
         }
     }
 
+    /// Drawn as small text, so every one is a text step.
     static func bmiColor(_ c: Components.Schemas.DayBody.BmiCategoryPayload) -> Color {
         switch c {
-        case .underweight: NorthColor.Day.water
-        case .healthy: NorthColor.Day.food
-        case .overweight: NorthColor.Day.fat
-        case .obese: NorthColor.Day.move
+        case .underweight: NorthColor.Day.waterText
+        case .healthy: NorthColor.success
+        case .overweight: NorthColor.warning
+        case .obese: NorthColor.Day.moveText
         }
     }
 
@@ -99,12 +100,12 @@ enum DayMath {
         case "food": NorthColor.Day.food
         case "hydration": NorthColor.Day.water
         case "sleep": NorthColor.Day.sleep
-        case "activity": NorthColor.Day.fat
+        case "activity": NorthColor.train
         case "checkin", "habit": NorthColor.ember
         case "journal": NorthColor.agent
         case "caffeine": NorthColor.Day.caffeine
         case "supplement": NorthColor.Day.protein
-        case "fasting": NorthColor.Day.fat
+        case "fasting": NorthColor.Day.food
         default: NorthColor.signal
         }
     }
@@ -135,7 +136,7 @@ enum DayMath {
         let end: Date
         let open: Bool
 
-        var color: Color { kind == "sleep" ? NorthColor.Day.sleep : NorthColor.Day.fat }
+        var color: Color { kind == "sleep" ? NorthColor.Day.sleep : NorthColor.Day.food }
         func covers(_ date: Date) -> Bool { date >= start && date <= end }
     }
 

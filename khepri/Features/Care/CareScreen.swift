@@ -125,7 +125,7 @@ struct CareScreen: View {
                 }
                 Gauge(value: Double(min(water.totalMl, water.targetMl)), in: 0...Double(max(water.targetMl, 1))) { EmptyView() }
                     .gaugeStyle(.linearCapacity)
-                    .tint(NorthColor.signal)
+                    .tint(NorthColor.Day.water)
                     .accessibilityLabel("\(water.totalMl) of \(water.targetMl) millilitres")
                 HStack(spacing: 12) {
                     ForEach([250, 500], id: \.self) { ml in

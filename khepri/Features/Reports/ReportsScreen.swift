@@ -96,7 +96,7 @@ private struct ReportRow: View {
         HStack(spacing: 12) {
             Image(systemName: report.kindSymbol)
                 .font(.body.weight(.semibold))
-                .foregroundStyle(NorthColor.agent)
+                .foregroundStyle(NorthColor.agentText)
                 .frame(width: 36, height: 36)
                 .background(NorthColor.agent.opacity(0.12), in: .rect(cornerRadius: NorthRadius.medium, style: .continuous))
                 .accessibilityHidden(true)

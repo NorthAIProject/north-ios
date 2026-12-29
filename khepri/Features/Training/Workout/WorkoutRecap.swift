@@ -181,7 +181,7 @@ struct WorkoutRecapChart: View {
             .cornerRadius(3)
         }
         .chartForegroundStyleScale([
-            WorkoutRecapModel.Series.now.label: NorthColor.signal,
+            WorkoutRecapModel.Series.now.label: NorthColor.train,
             WorkoutRecapModel.Series.before.label: Color.secondary.opacity(0.35)
         ])
         .chartLegend(model.hasComparison ? .visible : .hidden)
@@ -248,7 +248,7 @@ struct WorkoutRecapCard: View {
                     }
                     if let change = exercise.changeKg, abs(change) >= 0.05 {
                         Text(changeText(change))
-                            .foregroundStyle(change > 0 ? AnyShapeStyle(NorthColor.signal) : AnyShapeStyle(.secondary))
+                            .foregroundStyle(change > 0 ? AnyShapeStyle(NorthColor.trainText) : AnyShapeStyle(.secondary))
                     }
                 }
             }

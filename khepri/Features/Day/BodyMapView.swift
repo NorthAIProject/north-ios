@@ -85,7 +85,7 @@ struct BodyMapView: View {
     }
 }
 
-/// What the figure's colours mean: recent training, from idle up to ember, or
+/// What the figure's colours mean: recent training, from idle up to the training teal, or
 /// reported soreness, from a muted rose up to red.
 enum BodyRamp: Sendable {
     case training, soreness
@@ -268,7 +268,7 @@ enum BodyFigure {
         let rim: UIColor
         let rimStrength: Float
         let heatLow: UIColor
-        let ember: UIColor
+        let heatHigh: UIColor
         let soreLow: UIColor
         let sore: UIColor
         let dark: Bool
@@ -284,7 +284,7 @@ enum BodyFigure {
                 : UIColor(red: 0x2B / 255, green: 0x3A / 255, blue: 0x52 / 255, alpha: 1)
             rimStrength = scheme == .dark ? 0.3 : 0.15
             heatLow = UIColor(NorthColor.Body.heatLow).resolvedColor(with: traits)
-            ember = UIColor(NorthColor.ember).resolvedColor(with: traits)
+            heatHigh = UIColor(NorthColor.Body.heatHigh).resolvedColor(with: traits)
             soreLow = UIColor(NorthColor.Body.soreLow).resolvedColor(with: traits)
             sore = UIColor(NorthColor.Body.soreHigh).resolvedColor(with: traits)
             dark = scheme == .dark
@@ -296,7 +296,7 @@ enum BodyFigure {
             guard heat > 0 else { return idle }
             let fraction = CGFloat(0.15 + 0.85 * min(heat, 1))
             switch ramp {
-            case .training: return mix(heatLow, ember, fraction)
+            case .training: return mix(heatLow, heatHigh, fraction)
             case .soreness: return mix(soreLow, sore, fraction)
             }
         }

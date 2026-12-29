@@ -45,6 +45,9 @@ public struct SocialAuthSection: View {
                     style: colorScheme == .dark ? .white : .black,
                     action: onApple
                 )
+                // The style is fixed when the button is made, so a change of
+                // appearance needs a new one.
+                .id(colorScheme)
                 .frame(minHeight: 50)
 
                 // Google Button

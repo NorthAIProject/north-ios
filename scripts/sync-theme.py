@@ -25,12 +25,10 @@ OUT = ROOT / "NorthKit/Sources/NorthKit/Resources/Theme.xcassets"
 # The app's global tint (buttons, links, toggles) follows the web's signal colour.
 ACCENT = ROOT / "khepri/Assets.xcassets/AccentColor.colorset/Contents.json"
 ACCENT_TOKEN = "north-signal"
-# Tokens the app keeps as they are even though the web defines them: the web
-# body map moved to its own palette, and the iOS body map has not been checked
-# against the new values. Remove a token from here once it has.
-# body-shell joined them on 2026-10-30: the SvelteKit value differs from the
-# one iOS draws, and the brand resync was not the place to change the figure.
-PINNED = {"north-body-idle", "north-heat-low", "north-body-shell"}
+# Tokens the app keeps as they are even though the web defines them. The skin's
+# outline differs from the web's on purpose. The other body tokens were unpinned
+# with the orbit palette, whose proof sheet covered the figure in both modes.
+PINNED = {"north-body-shell"}
 
 # CSS token -> colour set name. Only tokens the native app uses; templUI's
 # sidebar and popover variants have no iOS counterpart.
@@ -49,7 +47,13 @@ TOKENS = {
     "border": "Border",
     "ring": "Ring",
     "north-signal": "Signal",
+    "north-signal-text": "SignalText",
     "north-agent": "Agent",
+    "north-agent-text": "AgentText",
+    "north-train": "Train",
+    "north-train-text": "TrainText",
+    "north-success": "Success",
+    "north-warning": "Warning",
     "north-ember": "Ember",
     "north-surface": "Surface",
     "north-hairline": "Hairline",
@@ -72,13 +76,28 @@ TOKENS = {
     "north-day-sun": "DaySun",
     "north-day-screen": "DayScreen",
     "north-day-now": "DayNow",
+    "north-day-water-text": "DayWaterText",
+    "north-day-food-text": "DayFoodText",
+    "north-day-fat-text": "DayFatText",
+    "north-day-sleep-text": "DaySleepText",
+    "north-day-move-text": "DayMoveText",
+    "north-day-now-text": "DayNowText",
     "north-body-idle": "BodyIdle",
     "north-body-shell": "BodyShell",
     "north-body-core": "BodyCore",
     "north-heat-low": "HeatLow",
+    "north-heat-high": "HeatHigh",
     "north-body-base": "BodyBase",
     "north-sore-low": "SoreLow",
     "north-sore-high": "SoreHigh",
+    "north-brand-teal": "BrandTeal",
+    "north-brand-blue": "BrandBlue",
+    "north-brand-violet": "BrandViolet",
+    "north-brand-coral": "BrandCoral",
+    "north-brand-orange": "BrandOrange",
+    "north-wash-teal": "WashTeal",
+    "north-wash-orange": "WashOrange",
+    "north-wash-violet": "WashViolet",
 }
 
 OKLCH = re.compile(r"oklch\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*(?:/\s*([\d.]+)%)?\s*\)")

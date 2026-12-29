@@ -92,7 +92,7 @@ private struct CaptureItemRow: View {
                 } else if item.uncertain == true {
                     Label("Not sure, check this", systemImage: "questionmark.circle")
                         .font(.caption)
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(NorthColor.warning)
                 }
             }
         }
