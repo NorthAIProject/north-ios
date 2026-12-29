@@ -97,11 +97,11 @@ struct DecisionsScreen: View {
                         Text(decision.title).font(.headline).foregroundStyle(.primary)
                         (decision.outcome.isEmpty ? Text("How did it turn out? Tap to add.") : Text(decision.outcome))
                             .font(.subheadline)
-                            .foregroundStyle(decision.outcome.isEmpty ? NorthColor.signal : .secondary)
+                            .foregroundStyle(decision.outcome.isEmpty ? NorthColor.signal : NorthColor.mutedForeground)
                             .lineLimit(2)
                         Text(decision.decidedAt.formatted(date: .abbreviated, time: .omitted))
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(NorthColor.mutedForeground)
                     }
                     .padding(.vertical, 2)
                 }

@@ -214,10 +214,10 @@ struct GoalDetailView: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(milestone.title)
                                     .strikethrough(milestone.status == .completed)
-                                    .foregroundStyle(milestone.status == .completed ? .secondary : .primary)
+                                    .foregroundStyle(milestone.status == .completed ? NorthColor.mutedForeground : NorthColor.signal)
                                 if let day = milestone.targetDate.flatMap(CalendarDay.date(from:)) {
                                     Text("By \(day.formatted(date: .abbreviated, time: .omitted))")
-                                        .font(.caption).foregroundStyle(.secondary)
+                                        .font(.caption).foregroundStyle(NorthColor.mutedForeground)
                                 }
                             }
                         } icon: {
