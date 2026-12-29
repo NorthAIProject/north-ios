@@ -26,6 +26,8 @@ struct WizardView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .animation(.snappy, value: model.step)
+        // Behind the top bar too, so the wash has no edge under it.
+        .northWash(height: 420)
     }
 
     private var topBar: some View {
@@ -107,7 +109,6 @@ struct WizardChrome<Content: View>: View {
             .padding(.top, 24)
             .padding(.bottom, 24)
         }
-        .northWash(height: 320)
         .scrollBounceBehavior(.basedOnSize)
         .scrollDismissesKeyboard(.interactively)
         // Pinned with safeAreaInset rather than stacked under the scroll view:

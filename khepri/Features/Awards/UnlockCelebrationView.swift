@@ -72,7 +72,7 @@ private struct UnlockPage: View {
         // are not clipped.
         GeometryReader { proxy in
             ScrollView {
-                content.frame(minHeight: proxy.size.height)
+                content.frame(maxWidth: .infinity, minHeight: proxy.size.height)
             }
         }
         .sensoryFeedback(.success, trigger: arrived)
