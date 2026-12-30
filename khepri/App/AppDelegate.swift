@@ -74,7 +74,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
     /// A tap, or the Start Workout button, opens where the notification says.
     /// A mood button on a check-in nudge asks for energy in a second banner,
     /// and an energy button files the check-in, both without opening the app.
-    /// The nudge is still opened, so the server counts the tap.
+    /// Whatever was tapped, the nudge is opened, so the server counts it.
     nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
         let content = response.notification.request.content
         let thread = content.threadIdentifier.isEmpty ? "checkin" : content.threadIdentifier
@@ -85,10 +85,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
             await CheckInNotificationFlow.askEnergy(
                 mood: mood, day: day, thread: thread,
                 post: { try? await center.add($0) },
-                countOpen: {
-                    guard let href else { return }
-                    await PushRegistration.open(href: href) { _ in }
-                }
+                countOpen: { await PushRegistration.countOpen(href: href) }
             )
             return
         case let .file(mood, energy):
@@ -104,12 +101,14 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         // also without opening the app.
         if response.actionIdentifier == FirstWeekActions.doneAction {
             _ = try? await FirstWeekService().markDone()
+            await PushRegistration.countOpen(href: content.userInfo["href"] as? String)
             return
         }
         // A button under the coach's message answers it where it stands,
         // without opening the app.
         if let answer = CoachActions.answer(forAction: response.actionIdentifier) {
             _ = try? await OutreachService().answer(id: "today", action: answer)
+            await PushRegistration.countOpen(href: content.userInfo["href"] as? String)
             return
         }
         // Text typed under a crew message goes to its channel, also without
