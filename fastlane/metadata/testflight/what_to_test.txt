@@ -1,8 +1,5 @@
-Rumosol has a new logo. Please check:
-1. The Home Screen icon, in light, dark and tinted (hold the Home Screen, then Edit > Customize).
-2. The logo when the app opens, on the sign-in screen, at the top of the coach, and on the round coach button on Today.
-3. The logo on a shared Horizon or recap card.
-
-Tell us if you still see the old ring and sun anywhere.
+Tapping a notification used to close the app as it opened. Please check:
+1. Tap a notification with the app in the background, then with the app closed. Each time it should open and stay open, on the page the notification is about.
+2. Answer a check-in reminder with its buttons: hold the notification, choose a mood, then an energy level.
 
 Anything confusing, broken or missing: use TestFlight's feedback (screenshot and send).

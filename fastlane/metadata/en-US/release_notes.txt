@@ -1,5 +1,3 @@
-Rumosol has new colors to match its logo. Blue marks what you can tap, and each part of your day has its own: teal for training, orange for food, deep blue for sleep and violet for your coach.
+Tapping a notification opens the app and takes you to the right page again. In earlier versions the app could close as soon as it opened.
 
-Small text is easier to read in many places, in light and dark mode. If you use Increase Contrast or Reduce Transparency, the color behind the page turns off.
-
-We also fixed award pages that sat off to one side, and a Sign in with Apple button that could disappear in dark mode.
+If you have notifications on, Rumosol now also asks for your check-in in the morning, on training days and rest days. You can turn this off in Settings, under notifications.
