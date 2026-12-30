@@ -71,11 +71,25 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         return [.banner, .sound]
     }
 
+    /// Not the `async` form of this method: Swift finishes that one on a
+    /// background thread, where UIKit's own completion handler asserts, and
+    /// the app is killed as it opens. The request that counts the tap died
+    /// with it. The handler is called on the main thread here.
+    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+                                            withCompletionHandler completionHandler: @escaping () -> Void) {
+        nonisolated(unsafe) let response = response
+        nonisolated(unsafe) let finish = completionHandler
+        Task { @MainActor in
+            await handle(response, from: center)
+            finish()
+        }
+    }
+
     /// A tap, or the Start Workout button, opens where the notification says.
     /// A mood button on a check-in nudge asks for energy in a second banner,
     /// and an energy button files the check-in, both without opening the app.
     /// Whatever was tapped, the nudge is opened, so the server counts it.
-    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
+    private func handle(_ response: UNNotificationResponse, from center: UNUserNotificationCenter) async {
         let content = response.notification.request.content
         let thread = content.threadIdentifier.isEmpty ? "checkin" : content.threadIdentifier
         switch CheckInNotificationFlow.next(action: response.actionIdentifier, userInfo: content.userInfo,
@@ -122,15 +136,14 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         }
         // A nudge from the server carries the web's link in `href`.
         if let href = response.notification.request.content.userInfo["href"] as? String {
-            await MainActor.run { [href] in
-                Task { @MainActor in await PushRegistration.open(href: href) { self.onOpenURL?($0) } }
-            }
+            // Not awaited: iOS should not wait for the network to finish the tap.
+            Task { await PushRegistration.open(href: href) { onOpenURL?($0) } }
             return
         }
         guard let link = response.notification.request.content.userInfo["url"] as? String, var url = URL(string: link) else { return }
         if response.actionIdentifier == WorkoutReminders.startActionIdentifier {
             url.append(component: "start")
         }
-        await MainActor.run { [url] in onOpenURL?(url) }
+        onOpenURL?(url)
     }
 }
