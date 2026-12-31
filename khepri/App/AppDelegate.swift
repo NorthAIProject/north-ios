@@ -71,11 +71,25 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         return [.banner, .sound]
     }
 
+    /// Not the `async` form of this method: Swift finishes that one on a
+    /// background thread, where UIKit's own completion handler asserts, and
+    /// the app is killed as it opens. The request that counts the tap died
+    /// with it. The handler is called on the main thread here.
+    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+                                            withCompletionHandler completionHandler: @escaping () -> Void) {
+        nonisolated(unsafe) let response = response
+        nonisolated(unsafe) let finish = completionHandler
+        Task { @MainActor in
+            await handle(response, from: center)
+            finish()
+        }
+    }
+
     /// A tap, or the Start Workout button, opens where the notification says.
     /// A mood button on a check-in nudge asks for energy in a second banner,
     /// and an energy button files the check-in, both without opening the app.
-    /// The nudge is still opened, so the server counts the tap.
-    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
+    /// Whatever was tapped, the nudge is opened, so the server counts it.
+    private func handle(_ response: UNNotificationResponse, from center: UNUserNotificationCenter) async {
         let content = response.notification.request.content
         let thread = content.threadIdentifier.isEmpty ? "checkin" : content.threadIdentifier
         switch CheckInNotificationFlow.next(action: response.actionIdentifier, userInfo: content.userInfo,
@@ -85,10 +99,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
             await CheckInNotificationFlow.askEnergy(
                 mood: mood, day: day, thread: thread,
                 post: { try? await center.add($0) },
-                countOpen: {
-                    guard let href else { return }
-                    await PushRegistration.open(href: href) { _ in }
-                }
+                countOpen: { await PushRegistration.countOpen(href: href) }
             )
             return
         case let .file(mood, energy):
@@ -104,12 +115,14 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         // also without opening the app.
         if response.actionIdentifier == FirstWeekActions.doneAction {
             _ = try? await FirstWeekService().markDone()
+            await PushRegistration.countOpen(href: content.userInfo["href"] as? String)
             return
         }
         // A button under the coach's message answers it where it stands,
         // without opening the app.
         if let answer = CoachActions.answer(forAction: response.actionIdentifier) {
             _ = try? await OutreachService().answer(id: "today", action: answer)
+            await PushRegistration.countOpen(href: content.userInfo["href"] as? String)
             return
         }
         // Text typed under a crew message goes to its channel, also without
@@ -123,15 +136,14 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         }
         // A nudge from the server carries the web's link in `href`.
         if let href = response.notification.request.content.userInfo["href"] as? String {
-            await MainActor.run { [href] in
-                Task { @MainActor in await PushRegistration.open(href: href) { self.onOpenURL?($0) } }
-            }
+            // Not awaited: iOS should not wait for the network to finish the tap.
+            Task { await PushRegistration.open(href: href) { onOpenURL?($0) } }
             return
         }
         guard let link = response.notification.request.content.userInfo["url"] as? String, var url = URL(string: link) else { return }
         if response.actionIdentifier == WorkoutReminders.startActionIdentifier {
             url.append(component: "start")
         }
-        await MainActor.run { [url] in onOpenURL?(url) }
+        onOpenURL?(url)
     }
 }

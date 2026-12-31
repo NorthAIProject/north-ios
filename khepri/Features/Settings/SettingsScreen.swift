@@ -429,7 +429,7 @@ private struct NotificationSettings: View {
         Loaded(editable: settings) { value in
             Form {
                 Section {
-                    Toggle("Missed check-in", isOn: bind(\.nudgeMissedCheckIn))
+                    Toggle("Check-in reminders", isOn: bind(\.nudgeMissedCheckIn))
                     Toggle("Goal deadlines", isOn: bind(\.nudgeGoalDeadline))
                     Toggle("Training reminders", isOn: bind(\.trainingReminders))
                     Toggle("Coach activity", isOn: bind(\.coachActivity))

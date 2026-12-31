@@ -76,6 +76,14 @@ enum PushRegistration {
         }
     }
 
+    /// Counts a nudge answered from its banner, without going anywhere. Called
+    /// after the answer is sent: an app woken in the background may be
+    /// suspended before a slow call returns, and the answer matters more.
+    static func countOpen(href: String?) async {
+        guard let href else { return }
+        await open(href: href) { _ in }
+    }
+
     /// A tapped nudge: marks it opened from push, then goes where it leads.
     /// The payload's `href` is the web's `/app/nudges/<id>/open?from=push`.
     static func open(href: String, router: (URL) -> Void) async {

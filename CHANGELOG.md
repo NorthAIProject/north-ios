@@ -3,6 +3,22 @@
 What each App Store build of Rumosol (Khepri until 1.0.4) contains. TestFlight beta builds (the
 separate `.beta` app) ship every merge to `main` and are not listed here.
 
+## 1.0.7 — tapping a notification no longer closes the app
+
+- **Notifications open the app again.** The tap handler was the `async` form of
+  `userNotificationCenter(_:didReceive:)`, which Swift finishes on a background
+  thread; UIKit asserts there and the app was killed as it opened. Every version
+  before this one has it. The request that counts the open could die with it.
+- The coach's buttons and Done on a first-week message count as an open too.
+- Settings: "Missed check-in" is now "Check-in reminders", as on the web. It
+  controls the daily 6 am reminder.
+
+## 1.0.6 — the logo's colours
+
+- **New colours**: blue for what can be tapped, teal for training, orange for
+  food, deep blue for sleep and violet for the coach. Small text is easier to
+  read in light and dark.
+
 ## 1.0.5 — new logo
 
 - **New logo**: the app icon (light, dark and tinted), launch mark, emblem and
