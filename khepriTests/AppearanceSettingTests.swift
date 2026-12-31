@@ -134,13 +134,15 @@ struct AppModelAppearanceTests {
 /// The profile and the appearance save; nothing else in Settings is used.
 final class FakeProfileSettings: SettingsServicing, @unchecked Sendable {
     var profileAppearance: String?
+    var profileTimeZone = "Europe/Lisbon"
+    private(set) var savedProfiles: [SettingsModel.Profile] = []
     private(set) var savedAppearances: [AppearanceSetting] = []
 
     struct Unused: Error {}
 
     func profile() async throws -> SettingsModel.Profile {
         var json: [String: Any] = [
-            "email": "ana@example.com", "displayName": "Ana", "timezone": "Europe/Lisbon",
+            "email": "ana@example.com", "displayName": "Ana", "timezone": profileTimeZone,
             "locale": "en", "coachingStyle": "", "coachingTone": "direct"
         ]
         json["appearance"] = profileAppearance
@@ -155,7 +157,12 @@ final class FakeProfileSettings: SettingsServicing, @unchecked Sendable {
         savedAppearances.append(appearance)
     }
 
-    func save(_ profile: SettingsModel.Profile) async throws -> SettingsModel.Profile { throw Unused() }
+    func save(_ profile: SettingsModel.Profile) async throws -> SettingsModel.Profile {
+        if failSaves { throw Offline() }
+        savedProfiles.append(profile)
+        profileTimeZone = profile.timezone
+        return profile
+    }
     func preferences() async throws -> SettingsModel.Preferences { throw Unused() }
     func save(_ preferences: SettingsModel.Preferences) async throws -> SettingsModel.Preferences { throw Unused() }
     func notifications() async throws -> SettingsModel.NotificationSettings { throw Unused() }
