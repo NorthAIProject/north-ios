@@ -32,14 +32,20 @@ final class NotificationAccessUITests: XCTestCase {
         app.launchArguments = ["-uitest-skip-tour", "-uitest-ask-notifications",
                                "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
-        openTab(app, "More")
+        XCTAssertTrue(app.buttons["Add to your day"].waitForExistence(timeout: 30), "the app did not open on Today")
         XCTAssertFalse(headline.exists, "asked again after an answer")
+        openTab(app, "More")
 
         let settings = app.buttons["Settings"].firstMatch
         for _ in 0..<5 where !settings.isHittable { app.swipeUp() }
         tap(settings)
-        tap(app.buttons["Notifications"].firstMatch)
+        XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 15))
+        let row = app.buttons["Notifications"].firstMatch
+        for _ in 0..<6 where !(row.exists && row.isHittable) { app.swipeUp() }
+        tap(row)
         XCTAssertTrue(app.staticTexts["Notifications are off on this iPhone"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.buttons["Open Settings"].exists)
+        XCTAssertTrue(app.switches["Check-in reminders"].exists, "the settings themselves did not load")
         attach(app, "02-off")
     }
 }
