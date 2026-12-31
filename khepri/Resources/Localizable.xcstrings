@@ -793,6 +793,28 @@
         }
       }
     },
+    "How you feel today, on training days and rest days alike." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cómo te sientes hoy, tanto en días de entreno como de descanso."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como você se sente hoje, em dias de treino e de descanso."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como te sentes hoje, em dias de treino e de descanso."
+          }
+        }
+      }
+    },
     "Last Week" : {
       "localizations" : {
         "es" : {
@@ -877,6 +899,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Marcar como feito"
+          }
+        }
+      }
+    },
+    "Morning check-in" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registro de la mañana"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registro da manhã"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registo da manhã"
           }
         }
       }
@@ -1057,6 +1101,28 @@
         }
       }
     },
+    "Notifications are off on this iPhone" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las notificaciones están desactivadas en este iPhone"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As notificações estão desativadas neste iPhone"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As notificações estão desligadas neste iPhone"
+          }
+        }
+      }
+    },
     "On the plate" : {
       "localizations" : {
         "es" : {
@@ -1119,6 +1185,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Funciona melhor com um só prato, visto de cima ou em ângulo."
+          }
+        }
+      }
+    },
+    "Only reminders about your own day. Nothing promotional." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo recordatorios sobre tu día. Nada promocional."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só lembretes sobre o seu dia. Nada promocional."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só lembretes sobre o teu dia. Nada promocional."
           }
         }
       }
@@ -1361,6 +1449,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dia de recorde"
+          }
+        }
+      }
+    },
+    "Reminders cannot reach your Lock Screen until you allow notifications for Rumosol in iPhone Settings." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los recordatorios no pueden llegar a tu pantalla bloqueada hasta que permitas las notificaciones de Rumosol en los Ajustes del iPhone."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os lembretes não chegam à sua Tela Bloqueada até você permitir as notificações do Rumosol nos Ajustes do iPhone."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os lembretes não chegam ao teu ecrã bloqueado até permitires as notificações do Rumosol nas Definições do iPhone."
           }
         }
       }
@@ -30414,28 +30524,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Só foram verificados os contactos que escolheste para o Rumosol."
-          }
-        }
-      }
-    },
-    "Only the reminders you set up. Nothing promotional." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Solo los recordatorios que configures. Nada promocional."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Só os lembretes que você configurar. Nada promocional."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Só os lembretes que configurares. Nada promocional."
           }
         }
       }

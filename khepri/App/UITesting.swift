@@ -36,4 +36,13 @@ enum UITesting {
         false
         #endif
     }()
+
+    /// A test of the notifications question itself (`-uitest-ask-notifications`).
+    static let asksNotifications: Bool = {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("-uitest-ask-notifications")
+        #else
+        false
+        #endif
+    }()
 }
