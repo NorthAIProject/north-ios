@@ -34,9 +34,10 @@ struct KhepriApp: App {
                         guard case .signedIn = app.phase else { return }
                         Task { await crewUnread.refresh() }
                     }
-                    // Read before the first screen is chosen, so nobody sees the
-                    // app and then has it replaced by the question.
-                    await notifications.refresh()
+                    // Beside the start, never before it: iOS usually answers at
+                    // once, but just after a restart it may not answer for a
+                    // long time, and the app must open regardless.
+                    Task { await notifications.refresh() }
                     await app.start()
                 }
                 // Badges belong to whoever is signed in.
