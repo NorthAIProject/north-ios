@@ -422,12 +422,25 @@ private struct DietSettings: View {
 private struct NotificationSettings: View {
     let service: SettingsServicing
     @State private var settings = Editable<SettingsModel.NotificationSettings>()
+    @Environment(NotificationAccess.self) private var access
+    @Environment(\.openURL) private var openURL
 
     private typealias Cadence = SettingsModel.NotificationSettings.StatsDigestCadencePayload
 
     var body: some View {
         Loaded(editable: settings) { value in
             Form {
+                if access.state == .off {
+                    Section {
+                        Label("Notifications are off on this iPhone", systemImage: "bell.slash")
+                        Button("Open Settings") {
+                            if let url = URL(string: UIApplication.openNotificationSettingsURLString) { openURL(url) }
+                        }
+                    } footer: {
+                        Text("Reminders cannot reach your Lock Screen until you allow notifications for Rumosol in iPhone Settings.")
+                    }
+                }
+
                 Section {
                     Toggle("Check-in reminders", isOn: bind(\.nudgeMissedCheckIn))
                     Toggle("Goal deadlines", isOn: bind(\.nudgeGoalDeadline))

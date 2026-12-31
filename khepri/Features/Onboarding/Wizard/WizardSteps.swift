@@ -228,26 +228,27 @@ struct HealthStep: View {
     }
 }
 
+/// Shown by onboarding, and on its own to somebody signed in on an install that
+/// was never asked.
 struct NotificationsStep: View {
     let next: () -> Void
-    @State private var asking = false
+    @Environment(NotificationAccess.self) private var access
 
     var body: some View {
         WizardChrome(
             headline: String(localized: "A nudge before it matters"),
-            subhead: String(localized: "Only the reminders you set up. Nothing promotional."),
+            subhead: String(localized: "Only reminders about your own day. Nothing promotional."),
             primary: String(localized: "Continue"),
-            isWorking: asking,
+            isWorking: access.isAsking,
             onPrimary: {
                 Task {
-                    asking = true
-                    await Permissions.requestNotifications()
-                    asking = false
+                    await access.ask()
                     next()
                 }
             }
         ) {
             PrimingList(items: [
+                ("sun.horizon", String(localized: "Morning check-in"), String(localized: "How you feel today, on training days and rest days alike.")),
                 ("figure.strengthtraining.traditional", String(localized: "Before a workout"), String(localized: "At the time you plan it, with a button to start.")),
                 ("drop", String(localized: "Care reminders"), String(localized: "Water, meals and habits, at the times you choose.")),
             ])
