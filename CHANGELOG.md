@@ -3,6 +3,18 @@
 What each App Store build of Rumosol (Khepri until 1.0.4) contains. TestFlight beta builds (the
 separate `.beta` app) ship every merge to `main` and are not listed here.
 
+## 1.0.8 — asks about notifications where it never had
+
+- **Asks once per install.** iOS keeps the notification permission per install,
+  but the app asked for it only in onboarding, which runs once per account.
+  Anybody who signed up on the web, reinstalled or changed phones was never
+  asked, and no reminder could reach them. They now see the notifications step
+  once after signing in.
+- Settings > Notifications says when they are off, with a button to iPhone
+  Settings. Turning them on there works on return, not at the next launch.
+- The step names the morning check-in. It used to promise only reminders the
+  person had set up.
+
 ## 1.0.7 — tapping a notification no longer closes the app
 
 - **Notifications open the app again.** The tap handler was the `async` form of
