@@ -12275,6 +12275,28 @@
         }
       }
     },
+    "Check-in reminders" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recordatorios de registro"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lembretes de registro"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lembretes de registo"
+          }
+        }
+      }
+    },
     "Check-in streak" : {
       "localizations" : {
         "es" : {
@@ -25705,28 +25727,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Minutos: %lld"
-          }
-        }
-      }
-    },
-    "Missed check-in" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Registro diario perdido"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Registro perdido"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Registo em falta"
           }
         }
       }
