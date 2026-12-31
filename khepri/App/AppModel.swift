@@ -39,6 +39,7 @@ final class AppModel {
     private let notifications: NotificationCenter
     private let settings: SettingsServicing
     private let defaults: UserDefaults
+    private let deviceTimeZone: () -> TimeZone
     /// Watching for the phone to unlock; present only while waiting for it.
     private var unlockObservers: [any NSObjectProtocol] = []
     private var restoring = false
@@ -55,13 +56,15 @@ final class AppModel {
         sessions: AuthSessionManaging = AuthSessionManager.shared,
         notifications: NotificationCenter = .default,
         settings: SettingsServicing? = nil,
-        defaults: UserDefaults = .standard
+        defaults: UserDefaults = .standard,
+        deviceTimeZone: @escaping () -> TimeZone = { .current }
     ) {
         self.auth = auth
         self.sessions = sessions
         self.notifications = notifications
         self.settings = settings ?? SettingsService()
         self.defaults = defaults
+        self.deviceTimeZone = deviceTimeZone
         appearance = .stored(in: defaults)
     }
 
@@ -211,6 +214,7 @@ final class AppModel {
         let before = appearance
         guard let profile = try? await settings.profile() else { return }
         AppLanguage.apply(profile.locale, defaults: defaults)
+        await adoptTimeZone(for: profile)
         // A choice that never reached the account is sent now rather than
         // replaced by the account's older one.
         if defaults.bool(forKey: Self.appearancePendingKey) {
@@ -222,6 +226,21 @@ final class AppModel {
         if let value = profile.appearance, appearance == before {
             adopt(AppearanceSetting(profileValue: value))
         }
+    }
+
+    /// Signing up with Apple or Google leaves the account on UTC, because
+    /// neither tells the server where the person is. Reminders then arrive at
+    /// six in UTC, not at their six, so this iPhone's zone replaces it. A zone
+    /// that is not UTC was chosen, and is never touched: a trip abroad must
+    /// not move it.
+    private func adoptTimeZone(for profile: SettingsModel.Profile) async {
+        let here = deviceTimeZone()
+        guard profile.timezone == "UTC", !["UTC", "GMT", "Etc/UTC"].contains(here.identifier) else { return }
+        var profile = profile
+        profile.timezone = here.identifier
+        // Best effort: the next launch tries again.
+        guard let saved = try? await settings.save(profile) else { return }
+        AppTimeZone.current = TimeZone(identifier: saved.timezone) ?? .current
     }
 
     private func adopt(_ choice: AppearanceSetting) {

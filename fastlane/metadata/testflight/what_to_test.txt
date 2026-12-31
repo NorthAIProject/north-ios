@@ -2,5 +2,6 @@ Rumosol now asks about notifications on an iPhone where it never has. Please che
 1. If you have never been asked on this iPhone, one screen explains the reminders and the iOS question follows. Whatever you answer, the app opens and does not ask again.
 2. Turn notifications off for Rumosol in iPhone Settings, then open More, Settings, Notifications in the app. It should say they are off, with a button to iPhone Settings. Turn them on there and come back: the message goes away.
 3. Tap a notification with the app in the background, then with the app closed. It should open and stay open.
+4. If you signed up with Apple or Google, More, Settings, Account should show your own time zone, not UTC.
 
 Anything confusing, broken or missing: use TestFlight's feedback (screenshot and send).

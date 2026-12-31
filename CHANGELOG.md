@@ -12,6 +12,9 @@ separate `.beta` app) ship every merge to `main` and are not listed here.
   once after signing in.
 - Settings > Notifications says when they are off, with a button to iPhone
   Settings. Turning them on there works on return, not at the next launch.
+- **Reminders at your own six o'clock.** An account made with Apple or Google
+  starts on UTC, so its morning reminder came at six in UTC. The app now sets
+  this iPhone's time zone on such an account. A zone already set is kept.
 - The step names the morning check-in. It used to promise only reminders the
   person had set up.
 

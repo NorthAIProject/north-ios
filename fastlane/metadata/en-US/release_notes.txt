@@ -1,3 +1,5 @@
 Reminders now reach more people. If you signed up on the web, changed phones or reinstalled Rumosol, it may never have asked whether it could send you notifications. It now asks once.
 
 If notifications are off, Settings, then Notifications, tells you and takes you to the right place in iPhone Settings. Turn them on there and they work as soon as you come back.
+
+If you signed up with Apple or Google, your reminders now follow your own time zone.
