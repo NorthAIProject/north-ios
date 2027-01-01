@@ -5,7 +5,8 @@ import Testing
 @testable import khepri
 
 /// Answers with a fixed recap and records each post.
-actor StubRecap: PeriodRecapServicing {
+@MainActor
+final class StubRecap: PeriodRecapServicing {
     var trainingShared: Bool
     private(set) var posts: [(RecapRange, Bool)] = []
 

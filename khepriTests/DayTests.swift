@@ -1,5 +1,6 @@
 import Foundation
 import NorthAPI
+import NorthKit
 import Testing
 @testable import khepri
 
@@ -31,7 +32,8 @@ private func response(date: String = "2026-09-26", isToday: Bool = true) -> DayR
     )
 }
 
-actor FakeDayService: DayServicing {
+@MainActor
+final class FakeDayService: DayServicing {
     private(set) var asked: [String?] = []
     var fail = false
 
@@ -140,7 +142,8 @@ struct DayMathTests {
     }
 }
 
-actor RecordingActions: DayActing {
+@MainActor
+final class RecordingActions: DayActing {
     private(set) var calls: [String] = []
     func logWater(_ ml: Int) async throws { calls.append("water \(ml)") }
     func logCaffeine(preset: String) async throws { calls.append("caffeine \(preset)") }

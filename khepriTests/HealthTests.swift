@@ -158,6 +158,7 @@ struct SleepNightsTests {
     }
 }
 
+@MainActor
 struct HealthSyncTests {
     @Test func firstSyncReadsAMonthThenEachSyncRereadsTwoDays() async throws {
         let source = FakeHealthSource()
@@ -251,7 +252,8 @@ struct WorkoutHealthTests {
 
 // MARK: - Fakes
 
-actor FakeHealthSource: HealthDataSource {
+@MainActor
+final class FakeHealthSource: HealthDataSource {
     private(set) var starts: [Date] = []
     private let result: HealthSnapshot
 
@@ -265,7 +267,8 @@ actor FakeHealthSource: HealthDataSource {
     }
 }
 
-actor FakeUploader: HealthUploading {
+@MainActor
+final class FakeUploader: HealthUploading {
     private(set) var forgot = false
 
     func sync(_ request: HealthSyncRequest) async throws -> Components.Schemas.HealthSyncResult {
@@ -275,7 +278,8 @@ actor FakeUploader: HealthUploading {
     func forget() async throws { forgot = true }
 }
 
-actor FakeHealthWriter: HealthWorkoutWriting {
+@MainActor
+final class FakeHealthWriter: HealthWorkoutWriting {
     private(set) var saved: [DateInterval] = []
 
     func saveStrengthWorkout(start: Date, end: Date) async {

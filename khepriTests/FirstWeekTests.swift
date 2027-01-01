@@ -116,7 +116,8 @@ private func reviewed(status: String) -> FirstWeek {
     return finished
 }
 
-private actor CountingFirstWeek: FirstWeekServicing {
+@MainActor
+private final class CountingFirstWeek: FirstWeekServicing {
     let refusesFinish: Bool
     let hasReview: Bool
     private(set) var finishes = 0

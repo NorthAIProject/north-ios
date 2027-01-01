@@ -200,7 +200,8 @@ struct HorizonModelTests {
 }
 
 /// Answers in the order the test releases them, to stage a slow first reply.
-private actor StagedForecasts: HorizonServicing {
+@MainActor
+private final class StagedForecasts: HorizonServicing {
     private var waiting: [Int: CheckedContinuation<Void, Never>] = [:]
     private(set) var asked: [Int] = []
     var failing = false

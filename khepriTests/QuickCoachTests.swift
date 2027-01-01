@@ -358,7 +358,8 @@ private final class FakeSpeaker: ReplySpeaking {
 }
 
 /// Hears one phrase, settled when the hold ends; nil hears only silence.
-private actor HeldTranscriber: SpeechTranscribing {
+@MainActor
+private final class HeldTranscriber: SpeechTranscribing {
     private let phrase: String?
     private let available: Bool
     private let startDelay: Duration?
