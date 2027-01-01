@@ -192,7 +192,8 @@ final class TrainingStore {
     // MARK: Edits
 
     /// Renames the plan or its days, or rewrites its notes.
-    func describe(_ description: Components.Schemas.PlanDescription) async {
+    /// False, with the reason in `notice`, when it was not saved.
+    func describe(_ description: Components.Schemas.PlanDescription) async -> Bool {
         await edit { plan in try await self.service.describe(plan: plan, as: description) }
     }
 
@@ -224,8 +225,9 @@ final class TrainingStore {
 
     /// Runs one edit against the version on screen. Every edit makes a new
     /// version; the one returned replaces what is shown, and reminders follow.
-    private func edit(_ run: (String) async throws -> PlanEditResult) async {
-        guard let current = plan, !isEditing else { return }
+    @discardableResult
+    private func edit(_ run: (String) async throws -> PlanEditResult) async -> Bool {
+        guard let current = plan, !isEditing else { return false }
         isEditing = true
         defer { isEditing = false }
         do {
@@ -234,13 +236,16 @@ final class TrainingStore {
                 notice = nil
                 replace(current.id, with: updated.id)
                 await show(updated)
+                return true
             case .superseded(let newest):
                 notice = String(localized: "This plan changed on another device. You're looking at the latest version; try that again if it still needs doing.")
                 replace(current.id, with: newest.id)
                 await show(newest)
+                return false
             }
         } catch {
             notice = error.localizedDescription
+            return false
         }
     }
 }

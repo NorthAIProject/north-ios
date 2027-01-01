@@ -8,6 +8,7 @@ struct NutritionScreen: View {
     @State private var store: MealsStore
     @State private var sheet: Sheet?
     @Environment(AppRouter.self) private var router
+    @Environment(\.scenePhase) private var scenePhase
 
     init(service: NutritionServicing = NutritionService()) {
         _store = State(initialValue: MealsStore(service: service))
@@ -43,6 +44,14 @@ struct NutritionScreen: View {
         .task(id: router.dataVersion) { await store.load() }
         // A plan built or imported here is the one to follow now.
         .onChange(of: sheet) { _, now in if now == nil { Task { await store.load() } } }
+        // The tab keeps this screen alive: a new day, or food logged somewhere
+        // else, shows on coming back to it.
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { Task { await store.load() } }
+        }
+        .onChange(of: router.selectedTab) { _, tab in
+            if tab == .plan { Task { await store.load() } }
+        }
         .refreshable { await store.load() }
     }
 
@@ -98,7 +107,7 @@ struct NutritionScreen: View {
         Section {
             if let plan = today.plan {
                 NavigationLink(value: MealsRoute.plan(plan.id)) {
-                    LabeledContent("Following", value: plan.name)
+                    LabeledContent(MealPlanSummary.followingTitle, value: plan.name)
                 }
                 .accessibilityIdentifier("meals-followed-plan")
             } else {

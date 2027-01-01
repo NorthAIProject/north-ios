@@ -171,6 +171,7 @@ final class FakeTraining: TrainingServicing, @unchecked Sendable {
         return week
     }
     func describe(plan: String, as description: Components.Schemas.PlanDescription) async throws -> PlanEditResult {
+        if let refusal { throw NSError(domain: "test", code: 422, userInfo: [NSLocalizedDescriptionKey: refusal]) }
         var renamed = Self.plan("v2")
         renamed.name = description.name ?? renamed.name
         return .saved(renamed)
@@ -231,6 +232,19 @@ struct TrainingWeekStoreTests {
         await store.load()
         #expect(store.week?.custom == true)
         #expect(weeks == [2], "this week and next")
+    }
+
+    /// The details sheet closes only on a true.
+    @Test func detailsThatWereNotSavedSaySo() async {
+        let service = FakeTraining()
+        let store = TrainingStore(service: service, activity: FakeActivity(), timeZone: { .gmt }, reschedule: { _, _, _ in })
+        await store.load()
+        service.refusal = "Too long"
+        #expect(await store.describe(.init(name: "New")) == false)
+        #expect(store.notice == "Too long")
+        service.refusal = nil
+        #expect(await store.describe(.init(name: "New")))
+        #expect(store.plan?.name == "New")
     }
 
     @Test func followingAnotherPlanReloads() async {

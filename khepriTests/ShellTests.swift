@@ -187,6 +187,19 @@ struct RouterTests {
         #expect(router.coachContext == .knowledge)
     }
 
+    /// Plan leaves an open workout for a link to a segment, but not for a link
+    /// to a workout, which opens its own.
+    @Test func onlyALinkToASegmentClearsWhatPlanHasOpen() {
+        let router = AppRouter(defaults: .ephemeral())
+        router.open(.trainingDay(0))
+        router.open(.startWorkout(1))
+        #expect(router.planLinks == 0)
+        router.open(.plan(.meals))
+        #expect(router.planLinks == 1)
+        router.open(.plan(.meals))
+        #expect(router.planLinks == 2, "the same link again still lands")
+    }
+
     @Test func planComesBackOnTheSegmentLastChosen() {
         let defaults = UserDefaults.ephemeral()
         #expect(AppRouter(defaults: defaults).planSegment == .training)

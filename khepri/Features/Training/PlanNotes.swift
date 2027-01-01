@@ -43,6 +43,7 @@ struct PlanDetailsSheet: View {
     @State private var notes: String
     @State private var days: [String]
     @State private var saving = false
+    @State private var failed = false
     @Environment(\.dismiss) private var dismiss
 
     init(store: TrainingStore, plan: PlanDetail) {
@@ -56,6 +57,7 @@ struct PlanDetailsSheet: View {
     var body: some View {
         NavigationStack {
             Form {
+                if failed { ErrorRow(store.notice ?? String(localized: "That was not saved. Try again.")) }
                 Section("Name") {
                     TextField("Plan name", text: $name)
                 }
@@ -78,8 +80,8 @@ struct PlanDetailsSheet: View {
                     Button("Save") {
                         saving = true
                         Task {
-                            await store.describe(changes)
-                            dismiss()
+                            // Not saved keeps the sheet, and what was typed.
+                            if await store.describe(changes) { dismiss() } else { saving = false; failed = true }
                         }
                     }
                     .disabled(saving || !isComplete)

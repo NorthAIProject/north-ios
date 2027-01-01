@@ -28,6 +28,18 @@ struct ChatListTests {
         #expect(list.chats.count == 5)
     }
 
+    /// Coming back from an old chat reloads the list; it must not shrink.
+    @Test func aReloadKeepsTheOlderPagesShowing() async {
+        let (list, coach) = store((1...80).map { chat("\($0)") })
+        coach.pageSize = nil
+        await list.load()
+        #expect(list.chats.count == 50)
+        await list.loadMore()
+        #expect(list.chats.count == 80)
+        await list.load()
+        #expect(list.chats.count == 80)
+    }
+
     @Test func aSearchReplacesTheListAndClearingItBringsItBack() async {
         let (list, _) = store([chat("1", "Shoulder pain"), chat("2", "Dinner")])
         list.query = " Shoulder "

@@ -165,14 +165,10 @@ struct WeekScreen: View {
     /// What can be done about a session that did not happen on its day, in
     /// plain sight rather than behind a swipe.
     private func actions(_ session: WeekSession, _ board: WeekBoard) -> some View {
-        HStack(spacing: 8) {
-            if session.sessionState.leftItsDay {
-                Button("Undo") { change { await store.undoChange(session.weekday) } }
-            } else {
-                if !board.openDays.isEmpty { Button("Move") { moving = session } }
-                Button("Skip") { change { await store.skip(session.weekday) } }
-                Button("Mark done") { markingDone = session }
-            }
+        // Side by side while the words fit, one under another when they don't.
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) { actionButtons(session, board) }
+            VStack(alignment: .leading, spacing: 8) { actionButtons(session, board) }
         }
         .buttonStyle(.bordered)
         .buttonBorderShape(.capsule)
@@ -184,11 +180,27 @@ struct WeekScreen: View {
         .accessibilityLabel(WeekdayName.display(session.weekday))
     }
 
+    @ViewBuilder
+    private func actionButtons(_ session: WeekSession, _ board: WeekBoard) -> some View {
+        if session.sessionState.leftItsDay {
+            Button("Undo") { change { await store.undoChange(session.weekday) } }
+        } else {
+            if !board.openDays.isEmpty { Button(moveTitle) { moving = session } }
+            Button("Skip") { change { await store.skip(session.weekday) } }
+            Button("Mark done") { markingDone = session }
+        }
+    }
+
+    /// Its own key: "Move" alone is the activity ring, a noun in other languages.
+    private var moveTitle: String {
+        String(localized: "week.move", defaultValue: "Move", comment: "Button: moves a training session to another day")
+    }
+
     /// A session still to come can move or go too, one step further away.
     @ViewBuilder
     private func menu(_ session: WeekSession, _ board: WeekBoard) -> some View {
         if session.sessionState == .planned {
-            if !board.openDays.isEmpty { Button("Move", systemImage: "arrow.right") { moving = session } }
+            if !board.openDays.isEmpty { Button(moveTitle, systemImage: "arrow.right") { moving = session } }
             Button("Skip", systemImage: "forward.end") { change { await store.skip(session.weekday) } }
         }
     }

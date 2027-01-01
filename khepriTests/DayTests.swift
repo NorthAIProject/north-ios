@@ -131,7 +131,6 @@ struct DayMathTests {
         let rings = DayMath.activityRings(day.activity)
         #expect(rings.map(\.fraction) == [0.5, 1, 0])
         #expect(DayMath.fraction(10, 0) == 0)
-        #expect(DayMath.macroRings(day.food).map(\.fraction) == [0.5, 0.5, 1])
     }
 
     @Test func theTimelineReadsLatestFirstWithNowAndMarkersInPlace() {
@@ -256,6 +255,48 @@ struct WaterTests {
         #expect(store.waterMl == 500)
         #expect(store.actionError != nil)
         #expect(store.writes == 0)
+    }
+
+    /// Yesterday's name over today's numbers would be worse than an error.
+    @Test func aDayThatDidNotLoadShowsNoOtherDaysNumbers() async {
+        let service = FakeDayService()
+        let store = DayStore(service: service)
+        await store.load()
+        service.failNext()
+        await store.step(-1)
+        #expect(store.live == nil)
+        #expect(store.day == nil)
+        #expect(store.error != nil)
+    }
+
+    /// Two loads of the same day: the one asked last is the one that counts.
+    @Test func aSlowLoadDoesNotReplaceANewerOne() async {
+        let service = FakeDayService()
+        let store = DayStore(service: service)
+        service.duringLive = {
+            service.duringLive = nil
+            service.waterMl = 500
+            await store.load()
+        }
+        await store.load()
+        #expect(store.live?.water.totalMl == 500)
+    }
+
+    /// Today is the account's: on Kiritimati it is often tomorrow already.
+    @Test(arguments: ["Pacific/Kiritimati", "Pacific/Pago_Pago"])
+    func steppingStartsFromTheAccountsToday(_ name: String) async throws {
+        let zone = try #require(TimeZone(identifier: name))
+        let service = FakeDayService()
+        let store = DayStore(service: service, timeZone: { zone })
+        await store.step(-1)
+        var account = Calendar(identifier: .gregorian)
+        account.timeZone = zone
+        let parts = account.dateComponents([.year, .month, .day], from: try #require(account.date(byAdding: .day, value: -1, to: .now)))
+        let expected = String(format: "%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
+        #expect(service.asked == [expected])
+        #expect(store.isYesterday)
+        await store.step(1)
+        #expect(service.asked.last == .some(nil))
     }
 
     /// An answer for the day just left must not land on the one now showing.

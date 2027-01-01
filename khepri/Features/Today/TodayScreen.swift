@@ -21,7 +21,7 @@ struct TodayScreen: View {
 
     init(auth: AuthServicing = AuthService.shared, day: DayServicing = DayService()) {
         self.auth = auth
-        _dayStore = State(initialValue: DayStore(service: day))
+        _dayStore = State(initialValue: DayStore(service: day, timeZone: { AppTimeZone.current }))
     }
 
     var body: some View {
@@ -80,9 +80,11 @@ struct TodayScreen: View {
                 .accessibilityLabel("Choose a day")
                 .accessibilityIdentifier("today-calendar")
                 .popover(isPresented: $pickingDate) {
-                    DayPicker(date: dayStore.date ?? .now) { date in
+                    DayPicker(date: dayStore.date ?? dayStore.today) { date in
                         pickingDate = false
-                        Task { await dayStore.go(to: date) }
+                        Task {
+                            if let date { await dayStore.go(to: date) } else { await dayStore.goToToday() }
+                        }
                     }
                 }
             Button { Task { await dayStore.step(1) } } label: { Image(systemName: "chevron.right") }
@@ -123,7 +125,8 @@ struct TodayScreen: View {
 /// A month to jump to a day in, and the way back to today.
 private struct DayPicker: View {
     @State var date: Date
-    let onPick: (Date) -> Void
+    /// Nil goes back to today.
+    let onPick: (Date?) -> Void
 
     var body: some View {
         VStack(spacing: 8) {
@@ -131,7 +134,7 @@ private struct DayPicker: View {
                 .datePickerStyle(.graphical)
                 .labelsHidden()
                 .onChange(of: date) { _, picked in onPick(picked) }
-            Button("Today") { onPick(.now) }
+            Button("Today") { onPick(nil) }
                 .buttonStyle(.bordered)
         }
         .padding(16)

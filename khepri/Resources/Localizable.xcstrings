@@ -177,46 +177,24 @@
         }
       }
     },
-    "%lld memories" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld recuerdos"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld memórias"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld memórias"
-          }
-        }
-      }
-    },
     "%lld missed this week" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld sin hacer esta semana"
+            "value" : "Sin hacer esta semana: %lld"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld perdidos esta semana"
+            "value" : "Perdidos esta semana: %lld"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld por fazer esta semana"
+            "value" : "Falhados esta semana: %lld"
           }
         }
       }
@@ -1414,19 +1392,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Todos los chats en un solo lugar. Pregunta por hoy, tu plan o cómo fue tu semana. El mismo coach que en Telegram, con más espacio."
+            "value" : "Todos los chats en un solo lugar. Pregunta por hoy, tu plan o cómo fue tu semana. El mismo entrenador que en Telegram, con más espacio."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Todas as conversas em um só lugar. Pergunte sobre hoje, seu plano ou como foi sua semana. O mesmo coach do Telegram, com mais espaço."
+            "value" : "Todas as conversas em um só lugar. Pergunte sobre hoje, seu plano ou como foi sua semana. O mesmo treinador do Telegram, com mais espaço."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Todas as conversas num só lugar. Pergunta sobre hoje, o teu plano ou como correu a semana. O mesmo coach do Telegram, com mais espaço."
+            "value" : "Todas as conversas num só lugar. Pergunta sobre hoje, o teu plano ou como correu a semana. O mesmo treinador do Telegram, com mais espaço."
           }
         }
       }
@@ -1436,13 +1414,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Listo"
+            "value" : "Terminado"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pronto"
+            "value" : "Concluído"
           }
         },
         "pt-PT" : {
@@ -1480,19 +1458,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De tu coach"
+            "value" : "De tu entrenador"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Do seu coach"
+            "value" : "Do seu treinador"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Do teu coach"
+            "value" : "Do teu treinador"
           }
         }
       }
@@ -1999,6 +1977,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Refeições"
+          }
+        }
+      }
+    },
+    "meals.following" : {
+      "comment" : "The meal plan being followed, as a label",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Following"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan actual"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plano seguido"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plano seguido"
           }
         }
       }
@@ -2729,6 +2737,28 @@
         }
       }
     },
+    "P %@ · F %@ · C %@ g" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "P %1$@ · G %2$@ · C %3$@ g"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "P %1$@ · G %2$@ · C %3$@ g"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "P %1$@ · G %2$@ · C %3$@ g"
+          }
+        }
+      }
+    },
     "Photos of food can't be read right now. Describe what you ate in Log Food instead." : {
       "localizations" : {
         "es" : {
@@ -3174,19 +3204,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reorganizar con el coach"
+            "value" : "Reorganizar con el entrenador"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reorganizar com o coach"
+            "value" : "Reorganizar com o treinador"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reorganizar com o coach"
+            "value" : "Reorganizar com o treinador"
           }
         }
       }
@@ -3460,19 +3490,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dilo como te salga. Tu coach pregunta y lo resume cuando termines."
+            "value" : "Dilo como te salga. Tu entrenador pregunta y lo resume cuando termines."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diga como vier. Seu coach pergunta e resume quando você terminar."
+            "value" : "Diga como vier. Seu treinador pergunta e resume quando você terminar."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diz como te sair. O coach pergunta e resume quando terminares."
+            "value" : "Diz como te sair. O treinador pergunta e resume quando terminares."
           }
         }
       }
@@ -3900,19 +3930,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toca para registrar cómo estás"
+            "value" : "Registra cómo estás"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toque para fazer o registro"
+            "value" : "Registre como você está"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toca para fazer o registo"
+            "value" : "Regista como estás"
           }
         }
       }
@@ -4001,6 +4031,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parece uma ementa ou uma receita. Tira uma fotografia à comida."
+          }
+        }
+      }
+    },
+    "That was not saved. Try again." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha guardado. Inténtalo de nuevo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi salvo. Tente de novo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi guardado. Tenta outra vez."
           }
         }
       }
@@ -4555,6 +4607,36 @@
         }
       }
     },
+    "week.move" : {
+      "comment" : "Button: moves a training session to another day",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover"
+          }
+        }
+      }
+    },
     "Weight of %@" : {
       "localizations" : {
         "es" : {
@@ -5044,19 +5126,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tu coach propone"
+            "value" : "Tu entrenador propone"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seu coach sugere"
+            "value" : "Seu treinador sugere"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O teu coach sugere"
+            "value" : "O teu treinador sugere"
           }
         }
       }

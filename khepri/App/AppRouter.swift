@@ -124,6 +124,9 @@ final class AppRouter {
     /// Set when a link asks for the next session; the Plan tab resolves
     /// it once the plan has loaded, and clears it. True starts the workout.
     var opensNextWorkout: Bool?
+    /// Goes up with every link to one of Plan's segments, so Plan leaves the
+    /// screen it was on and shows the segment itself.
+    private(set) var planLinks = 0
     /// Set when a link asks for a More section; the More tab opens it and
     /// clears it.
     var openSection: String?
@@ -187,6 +190,12 @@ final class AppRouter {
     /// More's sections, by the path the web uses for them.
     static let sections: Set<String> = ["care", "mind", "decisions", "friends", "crews", "inbox", "daily"]
 
+    /// Plan on Training, for a link that then opens a screen of its own there.
+    private func showTraining() {
+        planSegment = .training
+        selectedTab = .plan
+    }
+
     func open(_ destination: AppDestination) {
         switch destination {
         case .tab(let tab):
@@ -194,6 +203,7 @@ final class AppRouter {
         case .plan(let segment):
             planSegment = segment
             selectedTab = .plan
+            planLinks += 1
         case .progress(let section):
             selectedTab = .progress
             openProgress = section
@@ -204,10 +214,10 @@ final class AppRouter {
             selectedTab = .more
             showsSettings = true
         case .trainingDay(let day):
-            open(.plan(.training))
+            showTraining()
             openTrainingDay = day
         case .startWorkout(let day):
-            open(.plan(.training))
+            showTraining()
             startsWorkout = true
             openTrainingDay = day
         case .nextWorkout(let start):

@@ -24,6 +24,8 @@ struct TodayView: View {
     /// The cards that load after the snapshot arrive together, so the page
     /// shifts once rather than once per card.
     @State private var cardsReady = false
+    /// The date those cards were loaded for.
+    @State private var cardsDate: String?
 
     private enum Sheet: Identifiable, Hashable {
         case meal, logSleep, sleep, weight, more, recovery, recap
@@ -75,6 +77,13 @@ struct TodayView: View {
         .onChange(of: lighter.day?.tookItLighter) { old, _ in if old != nil { changed() } }
         // The review sheet closes the week; a log may have done today's action.
         .onChange(of: router.dataVersion) { Task { await firstWeek.load() } }
+        // The breakdown behind the pill says what the pill says.
+        .onChange(of: live.recovery) { if live.isToday { Task { await recovery.load() } } }
+        // Left open past midnight: these cards are about one day too.
+        .onChange(of: live.date) { _, date in
+            guard live.isToday, date != cardsDate else { return }
+            Task { await loadCards() }
+        }
         .sheet(item: $sheet) { sheetContent($0) }
     }
 
@@ -116,9 +125,9 @@ struct TodayView: View {
 
     private var title: String {
         if live.isToday { return String(localized: "Today") }
-        let date = store.date ?? .now
-        return Calendar.current.isDateInYesterday(date) ? String(localized: "Yesterday")
-            : date.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))
+        if store.isYesterday { return String(localized: "Yesterday") }
+        let date = store.date ?? store.today
+        return date.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))
     }
 
     private func quickLog(_ kind: QuickLogStrip.Kind) {
@@ -170,6 +179,7 @@ struct TodayView: View {
 
 extension TodayView {
     private func loadCards() async {
+        if live.isToday { cardsDate = live.date }
         async let activity: Void = fitness.loadActivity()
         async let recoveryLoad: Void = recovery.load()
         async let lighterLoad: Void = lighter.load()

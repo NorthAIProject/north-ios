@@ -70,19 +70,24 @@ struct PlanScreen: View {
             router.openTrainingDay = nil
             path = NavigationPath([DayRoute.day(day)])
         }
-        // Start Today's Workout names no day; the week decides which is
-        // next, and the plan's own days when there is no week.
-        .onChange(of: [router.opensNextWorkout != nil, store.plan != nil], initial: true) {
-            guard let start = router.opensNextWorkout, let plan = store.plan else { return }
+        // A link to Meals or Week shows it, not the workout left open here.
+        .onChange(of: router.planLinks) { path = NavigationPath() }
+        // Start Today's Workout names no day; the week decides which is next,
+        // and the plan's own days when there is no week. The week is read
+        // first: a session moved a moment ago, or a new day, changes which one
+        // it is, and the workout is credited to the weekday it starts under.
+        .task(id: router.opensNextWorkout) {
+            guard router.opensNextWorkout != nil else { return }
+            await store.load()
+            guard !Task.isCancelled, let start = router.opensNextWorkout else { return }
             router.opensNextWorkout = nil
             if let next = store.week?.next {
                 router.startsWorkout = start
                 path = NavigationPath([DayRoute.session(planID: next.planId, dayIndex: next.dayIndex, weekday: next.weekday)])
-                return
+            } else if let day = store.plan?.nextDayIndex {
+                router.startsWorkout = start
+                path = NavigationPath([DayRoute.day(day)])
             }
-            guard let day = plan.nextDayIndex else { return }
-            router.startsWorkout = start
-            path = NavigationPath([DayRoute.day(day)])
         }
     }
 }

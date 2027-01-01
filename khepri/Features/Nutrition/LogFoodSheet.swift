@@ -13,6 +13,7 @@ struct LogFoodSheet: View {
     @State private var picked: Ingredient?
     @State private var grams = 100.0
     @State private var error: String?
+    @State private var logging = false
     /// The entry id each meal was sent under: a second try after a lost
     /// answer is the same meal, not another one.
     @State private var entryIDs: [String: String] = [:]
@@ -28,6 +29,7 @@ struct LogFoodSheet: View {
                         LabeledContent("Calories", value: String(localized: "\(Int(picked.per100g.calories * grams / 100)) kcal"))
                         Button("Log It") { log { try await service.logFood(picked.id, grams: grams) } }
                             .northProminentButton()
+                            .disabled(logging)
                     }
                 }
                 if picked == nil, query.isEmpty {
@@ -94,8 +96,13 @@ struct LogFoodSheet: View {
         log { try await service.logMeal(id, entryID: entryID) }
     }
 
+    /// One at a time: a second tap while the first is on its way would eat it
+    /// twice.
     private func log(_ action: @escaping () async throws -> FoodLog) {
+        guard !logging else { return }
+        logging = true
         Task {
+            defer { logging = false }
             do { onLogged(try await action()); dismiss() } catch { self.error = error.localizedDescription }
         }
     }

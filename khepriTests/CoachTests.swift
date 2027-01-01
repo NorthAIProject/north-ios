@@ -391,13 +391,15 @@ final class FakeCoach: CoachServicing, @unchecked Sendable {
         return history[0]
     }
 
-    /// Chats the list pages through, two at a time.
+    /// Chats the list pages through, two at a time, or as many as were asked
+    /// for when `pageSize` is nil.
     var chats: [ConversationSummary] = []
+    var pageSize: Int? = 2
     var deleteError: Error?
-    func conversations(matching query: String, before: String?) async throws -> ConversationPage {
+    func conversations(matching query: String, before: String?, limit: Int) async throws -> ConversationPage {
         let found = chats.filter { query.isEmpty || $0.title.contains(query) }
         let start = before.flatMap(Int.init) ?? 0
-        let end = min(start + 2, found.count)
+        let end = min(start + (pageSize ?? limit), found.count)
         return .init(conversations: Array(found[start..<end]), nextBefore: end < found.count ? "\(end)" : nil)
     }
     func rename(_ id: String, to title: String) async throws -> ConversationSummary {

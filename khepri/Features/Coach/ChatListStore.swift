@@ -15,6 +15,8 @@ final class ChatListStore {
     /// What the search field says. Tell `queryChanged()` about each edit.
     var query = ""
 
+    private static let pageSize = 50
+    private var loadedSearch = ""
     private var nextBefore: String?
     private var isPaging = false
     /// Goes up with every fresh list, so an older page cannot land in it.
@@ -30,9 +32,14 @@ final class ChatListStore {
         generation += 1
         let asked = generation
         defer { if asked == generation { isLoading = false } }
+        let asking = search
+        // As many as are showing, so coming back from an older chat does not
+        // cut the list short above it.
+        let limit = asking == loadedSearch ? min(max(chats.count, Self.pageSize), 100) : Self.pageSize
         do {
-            let page = try await coach.conversations(matching: search, before: nil)
+            let page = try await coach.conversations(matching: asking, before: nil, limit: limit)
             guard asked == generation else { return }
+            loadedSearch = asking
             chats = page.conversations
             nextBefore = page.nextBefore
             hasMore = nextBefore != nil
@@ -56,7 +63,7 @@ final class ChatListStore {
         defer { isPaging = false }
         let asked = generation
         // A failed page is asked for again the next time its row shows.
-        guard let page = try? await coach.conversations(matching: search, before: before), asked == generation else { return }
+        guard let page = try? await coach.conversations(matching: search, before: before, limit: Self.pageSize), asked == generation else { return }
         let known = Set(chats.map(\.id))
         chats += page.conversations.filter { !known.contains($0.id) }
         nextBefore = page.nextBefore

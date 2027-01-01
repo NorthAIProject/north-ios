@@ -20,7 +20,7 @@ struct MealPlansView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         HStack(spacing: 8) {
                             Text(plan.name)
-                            if plan.following { Text("Following").northEyebrow(NorthColor.signal) }
+                            if plan.following { Text(MealPlanSummary.followingTitle).northEyebrow(NorthColor.signal) }
                         }
                         Text("\(plan.planType.title) · \(plan.dayCount == 1 ? String(localized: "1 day") : String(localized: "\(plan.dayCount) days")) · \(plan.mode.title)")
                             .font(.caption)
@@ -219,6 +219,13 @@ extension MealPlanType {
         case .highCarb: String(localized: "High carb")
         case .custom: String(localized: "Custom", comment: "Meal plan type with a custom carb share")
         }
+    }
+}
+
+extension MealPlanSummary {
+    /// Marks the plan today's meals come from.
+    static var followingTitle: String {
+        String(localized: "meals.following", defaultValue: "Following", comment: "The meal plan being followed, as a label")
     }
 }
 

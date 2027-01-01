@@ -100,7 +100,7 @@ struct CoachScreen: View {
                 }
             }
             .accessibilityLabel("What the coach knows")
-            .accessibilityValue(memories.map { String(localized: "\($0) memories") } ?? "")
+            .accessibilityValue(memories.map { $0.formatted() } ?? "")
             .accessibilityIdentifier("coach-context")
         }
         ToolbarItem(placement: .principal) {

@@ -80,12 +80,18 @@ final class DayStore {
 
     private let service: DayServicing
     let actions: DayActing
-    private let calendar: Calendar
+    /// Dates here are only names for days, kept in the phone's calendar.
+    private let calendar = Calendar.current
+    /// The account's zone, which decides what today is, as on the server.
+    private let timeZone: () -> TimeZone
 
-    init(service: DayServicing = DayService(), actions: DayActing = DayActions(), calendar: Calendar = .current) {
+    init(
+        service: DayServicing = DayService(), actions: DayActing = DayActions(),
+        timeZone: @escaping () -> TimeZone = { .current }
+    ) {
         self.service = service
         self.actions = actions
-        self.calendar = calendar
+        self.timeZone = timeZone
     }
 
     /// Counts writes that succeeded. The day reloads itself; the screen
@@ -99,6 +105,8 @@ final class DayStore {
             try await action(actions)
             actionError = nil
             writes += 1
+            // Whatever was asked before this write does not count it.
+            shownLoad = loads
         } catch {
             actionError = error.localizedDescription
         }
@@ -135,35 +143,63 @@ final class DayStore {
             }
         }
         sendingWater = false
-        if wrote { writes += 1 }
+        if wrote {
+            writes += 1
+            shownLoad = loads
+        }
         await load()
     }
 
     var isToday: Bool { live?.isToday ?? day?.isToday ?? (date == nil) }
 
+    /// Counts loads, so a slow one cannot put old numbers over newer ones.
+    private var loads = 0
+    private var shownLoad = 0
+
+    /// Whether an answer is for the day asked about; nil asks about today.
+    private static func isAbout(_ asked: String?, _ date: String, _ isToday: Bool) -> Bool {
+        asked.map { $0 == date } ?? isToday
+    }
+
     func load() async {
         let asked = date
-        async let loadedLive = service.live(asked.map(CalendarDay.string(from:)))
+        let askedKey = asked.map(CalendarDay.string(from:))
+        loads += 1
+        let number = loads
+        async let loadedLive = service.live(askedKey)
         async let loadedTrends = try? service.trends()
         async let loadedBodyMap = try? service.bodyMap(days: 7)
         async let loadedShape = try? service.bodyShape()
         async let loadedMuscles = try? service.sorenessFigure()
         async let loadedHistory = try? service.sorenessHistory(days: 14)
-        async let loadedDay = try? service.day(asked.map(CalendarDay.string(from:)))
+        async let loadedDay = try? service.day(askedKey)
         do {
             let fresh = try await loadedLive
             // Stepped to another date meanwhile, or a glass is on its way:
             // that load has the answer.
-            if asked == date, !sendingWater {
+            if asked == date, !sendingWater, number > shownLoad {
+                shownLoad = number
                 live = fresh
                 pendingWaterMl = 0
                 error = nil
             }
         } catch {
-            // Keep what is on screen if a refresh fails.
-            if live == nil { self.error = error.localizedDescription }
+            // Keep what is on screen if a refresh fails, but never another
+            // day's numbers under this one's name.
+            if asked == date, number > shownLoad, !Task.isCancelled,
+               !(live.map { Self.isAbout(askedKey, $0.date, $0.isToday) } ?? false) {
+                live = nil
+                self.error = error.localizedDescription
+            }
         }
-        if let fresh = await loadedDay, asked == date { day = fresh }
+        let freshDay = await loadedDay
+        if asked == date, number >= shownLoad {
+            if let freshDay {
+                day = freshDay
+            } else if let shown = day, !Self.isAbout(askedKey, shown.date, shown.isToday) {
+                day = nil
+            }
+        }
         if let fresh = await loadedTrends { trends = fresh }
         if let fresh = await loadedBodyMap { bodyMap = fresh }
         if let fresh = await loadedShape { bodyShape = fresh }
@@ -178,13 +214,24 @@ final class DayStore {
         return SorenessFigure(entries: day.body.soreness, figure: sorenessMuscles, history: sorenessHistory)
     }
 
+    /// The account's today, which near midnight is not always the phone's.
+    var today: Date {
+        var account = Calendar(identifier: .gregorian)
+        account.timeZone = timeZone()
+        let parts = account.dateComponents([.year, .month, .day], from: .now)
+        return calendar.date(from: parts).map(calendar.startOfDay(for:)) ?? calendar.startOfDay(for: .now)
+    }
+
+    var isYesterday: Bool {
+        guard let date else { return false }
+        return calendar.date(byAdding: .day, value: -1, to: today) == date
+    }
+
     /// Moves a day back or forward. Stepping onto today goes back to "today"
     /// rather than pinning the date.
     func step(_ days: Int) async {
-        let base = date ?? calendar.startOfDay(for: .now)
-        let next = calendar.date(byAdding: .day, value: days, to: base) ?? base
-        date = calendar.isDateInToday(next) ? nil : next
-        await load()
+        let base = date ?? today
+        await go(to: calendar.date(byAdding: .day, value: days, to: base) ?? base)
     }
 
     func goToToday() async {
@@ -193,7 +240,8 @@ final class DayStore {
     }
 
     func go(to day: Date) async {
-        date = calendar.isDateInToday(day) ? nil : calendar.startOfDay(for: day)
+        let day = calendar.startOfDay(for: day)
+        date = day == today ? nil : day
         await load()
     }
 }

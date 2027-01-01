@@ -28,12 +28,12 @@ struct TodayTiles: View {
     }
 
     private var nutrition: some View {
-        Tile(title: "Nutrition", systemImage: "fork.knife", tint: NorthColor.Day.food) {
-            router.open(.plan(.meals))
-        } content: {
+        Tile(title: "Nutrition", systemImage: "fork.knife", tint: NorthColor.Day.food, action: live.isToday ? { router.open(.plan(.meals)) } : nil) {
             if live.nutrition.logged {
                 TileValue(whole(live.nutrition.calories), unit: live.nutrition.goal.map { String(localized: "of \(whole($0.calories)) kcal") } ?? String(localized: "kcal"))
-                TileCaption(live.nutrition.goal.map { String(localized: "Protein \(whole(live.nutrition.proteinG)) of \(whole($0.proteinG)) g") }
+                // A day that is over has no screen behind it, so it says it all here.
+                TileCaption(!live.isToday ? String(localized: "P \(whole(live.nutrition.proteinG)) · F \(whole(live.nutrition.fatG)) · C \(whole(live.nutrition.carbG)) g", comment: "Protein, fat and carbs eaten that day, in grams")
+                    : live.nutrition.goal.map { String(localized: "Protein \(whole(live.nutrition.proteinG)) of \(whole($0.proteinG)) g") }
                     ?? String(localized: "Protein \(whole(live.nutrition.proteinG)) g"))
             } else {
                 TileValue("—")
@@ -45,9 +45,7 @@ struct TodayTiles: View {
     }
 
     private var water: some View {
-        Tile(title: "Water", systemImage: "drop.fill", tint: NorthColor.Day.water) {
-            router.open(.section("care"))
-        } content: {
+        Tile(title: "Water", systemImage: "drop.fill", tint: NorthColor.Day.water, action: live.isToday ? { router.open(.section("care")) } : nil) {
             TileValue(litres(waterMl), unit: String(localized: "of \(litres(live.water.targetMl)) L", comment: "Water drunk today out of the target, in litres"))
                 .contentTransition(.numericText())
             TileCaption(waterCaption)
@@ -93,9 +91,8 @@ struct TodayTiles: View {
     }
 
     private var checkIn: some View {
-        Tile(title: "Check-in", systemImage: live.checkIn == nil ? "circle.dashed" : "checkmark.circle.fill", tint: NorthColor.signal) {
-            if live.isToday { router.open(.checkInFlow) } else { router.open(.progress(.checkIns)) }
-        } content: {
+        Tile(title: "Check-in", systemImage: live.checkIn == nil ? "circle.dashed" : "checkmark.circle.fill", tint: NorthColor.signal,
+             action: { router.open(live.isToday ? .checkInFlow : .progress(.checkIns)) }) {
             if let checkIn = live.checkIn {
                 TileValue(String(localized: "Mood \(checkIn.mood)/5"))
                 TileCaption(String(localized: "Energy \(checkIn.energy)/5"))
@@ -117,26 +114,33 @@ private struct Tile<Content: View>: View {
     let title: LocalizedStringKey
     let systemImage: String
     let tint: Color
-    let action: () -> Void
+    /// Where a tap leads; nil leaves the tile to be read.
+    let action: (() -> Void)?
     @ViewBuilder let content: Content
 
     var body: some View {
-        Button(action: action) {
-            VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 6) {
-                    Image(systemName: systemImage).font(.footnote.weight(.semibold)).foregroundStyle(tint)
-                    Text(title).northEyebrow()
-                }
-                .padding(.bottom, 2)
-                content
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .northSurfaceCard(padding: 14)
-            .contentShape(.rect)
+        if let action {
+            Button(action: action) { card }
+                .buttonStyle(.plain)
+                .accessibilityElement(children: .combine)
+                .accessibilityAddTraits(.isButton)
+        } else {
+            card.accessibilityElement(children: .combine)
         }
-        .buttonStyle(.plain)
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isButton)
+    }
+
+    private var card: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 6) {
+                Image(systemName: systemImage).font(.footnote.weight(.semibold)).foregroundStyle(tint)
+                Text(title).northEyebrow()
+            }
+            .padding(.bottom, 2)
+            content
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .northSurfaceCard(padding: 14)
+        .contentShape(.rect)
     }
 }
 
@@ -162,12 +166,13 @@ private struct TileValue: View {
 private struct TileCaption: View {
     let text: String
     init(_ text: String) { self.text = text }
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         Text(verbatim: text)
             .font(.north(.caption))
             .foregroundStyle(NorthColor.mutedForeground)
-            .lineLimit(1)
+            .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
             .minimumScaleFactor(0.8)
     }
 }

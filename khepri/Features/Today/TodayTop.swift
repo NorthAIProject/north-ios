@@ -144,29 +144,39 @@ struct TodayWorkoutCard: View {
         // No plan and nothing trained on another day is nothing to say.
         if workout.status != "none" || trained || live.isToday {
             HStack(alignment: .center, spacing: 12) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(eyebrow).northEyebrow(tint)
-                    Text(headline)
-                        .font(.north(.title3).weight(.semibold))
-                        .fixedSize(horizontal: false, vertical: true)
-                    if !detail.isEmpty {
-                        Text(detail)
-                            .font(.north(.subheadline))
-                            .foregroundStyle(NorthColor.mutedForeground)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
-                .accessibilityElement(children: .combine)
+                // The words are the card's button, so VoiceOver can open it;
+                // a touch anywhere else on the card does the same.
+                Button(action: open) { words }
+                    .buttonStyle(.plain)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityAddTraits(.isButton)
                 Spacer(minLength: 0)
                 button
             }
             .contentShape(.rect)
-            .onTapGesture { router.open(hasSession ? .nextWorkout(start: false) : .plan(.training)) }
+            .onTapGesture(perform: open)
             .northSurfaceCard(padding: 16)
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("today-workout")
         }
     }
+
+    private var words: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(eyebrow).northEyebrow(tint)
+            Text(headline)
+                .font(.north(.title3).weight(.semibold))
+                .fixedSize(horizontal: false, vertical: true)
+            if !detail.isEmpty {
+                Text(detail)
+                    .font(.north(.subheadline))
+                    .foregroundStyle(NorthColor.mutedForeground)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    private func open() { router.open(hasSession ? .nextWorkout(start: false) : .plan(.training)) }
 
     @ViewBuilder
     private var button: some View {
@@ -228,7 +238,7 @@ struct TodayWorkoutCard: View {
             return join([
                 String(localized: "\(workout.exerciseCount) exercises"),
                 workout.minutes.map { String(localized: "about \($0) min") } ?? "",
-                workout.startTime ?? "",
+                workout.startTime.map { ClockTime.date(from: $0).formatted(date: .omitted, time: .shortened) } ?? "",
                 workout.lighter ? String(localized: "lighter today") : "",
             ])
         }
