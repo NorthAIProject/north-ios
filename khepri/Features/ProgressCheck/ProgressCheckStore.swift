@@ -10,18 +10,23 @@ final class ProgressCheckStore {
     private(set) var list: ProgressChecks?
     /// nil until loaded; a failure leaves the numbers and kept photos only.
     private(set) var assist: ProgressAssist?
-    private(set) var person = ProgressPerson()
+    private(set) var person: ProgressPerson
     private(set) var units = TrainingStatsUnits("metric")
     private(set) var scans: [BodyScan] = []
+    /// The person and their units are known. A check started before that would
+    /// take pounds for kilograms.
+    private(set) var isReady = false
     private(set) var error: String?
     private(set) var comparing = false
     private(set) var compareError: String?
     private(set) var scanError: String?
 
     let service: ProgressCheckServicing
+    private var listedAt: Date?
 
     init(service: ProgressCheckServicing = ProgressCheckService()) {
         self.service = service
+        person = ProgressPerson()
     }
 
     var checks: [ProgressCheck] { list?.checks ?? [] }
@@ -33,26 +38,35 @@ final class ProgressCheckStore {
 
     func load() async {
         async let loadedAssist = try? service.assist()
-        async let loadedPerson = try? service.person()
-        async let loadedUnits = try? service.units()
+        async let loadedPerson = service.person()
+        async let loadedUnits = service.units()
         async let loadedScans = try? service.scans()
         do {
             list = try await service.checks()
+            listedAt = .now
             error = nil
         } catch {
             if list == nil { self.error = error.localizedDescription }
         }
         if let fresh = await loadedAssist { assist = fresh }
-        if let fresh = await loadedPerson { person = fresh }
-        if let fresh = await loadedUnits { units = fresh }
         if let fresh = await loadedScans { scans = fresh }
+        do {
+            (person, units) = try await (loadedPerson, loadedUnits)
+            isReady = true
+        } catch {
+            if !isReady { self.error = error.localizedDescription }
+        }
     }
 
-    /// Brings a saved check into the list, even when the list itself can't be
-    /// loaded just then.
-    func include(_ check: ProgressCheck) async {
-        await load()
-        if self.check(check.id) == nil { list?.checks.insert(check, at: 0) }
+    /// Photo links last two hours; a screen left open gets new ones.
+    func refreshLinks() async {
+        if let listedAt, listedAt.timeIntervalSinceNow < -3600 { await load() }
+    }
+
+    /// Puts a saved check in its place at once, ahead of the next load.
+    func insert(_ check: ProgressCheck) {
+        let place = checks.firstIndex { $0.measuredOn <= check.measuredOn } ?? checks.endIndex
+        list?.checks.insert(check, at: place)
     }
 
     func compare() async {

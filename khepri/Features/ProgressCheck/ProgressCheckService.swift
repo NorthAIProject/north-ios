@@ -60,8 +60,9 @@ struct ProgressCheckService: ProgressCheckServicing {
     /// Estimates and comparisons wait on a model reading photos.
     var generationAPI: Client = API.generation
 
+    /// As many as the server gives, so trends reach back a year of weeks.
     func checks() async throws -> ProgressChecks {
-        try await NorthAPI.call { try await api.listProgressChecks().ok.body.json }
+        try await NorthAPI.call { try await api.listProgressChecks(query: .init(limit: 52)).ok.body.json }
     }
 
     func assist() async throws -> ProgressAssist {

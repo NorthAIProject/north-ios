@@ -16,6 +16,7 @@ struct NewProgressCheckSheet: View {
     @State private var model: NewCheckModel
     @State private var addingPhotos = false
     @State private var showsMore = false
+    @State private var discarding = false
     @FocusState private var focus: ProgressCheckDraft.Field?
 
     init(store: ProgressCheckStore, lock: ProgressPhotoLock, onSaved: @escaping (String) -> Void) {
@@ -32,7 +33,13 @@ struct NewProgressCheckSheet: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button("Cancel") { dismiss() }.disabled(model.isBusy)
+                        Button("Cancel") {
+                            if model.hasContent { discarding = true } else { dismiss() }
+                        }
+                        .disabled(model.isBusy)
+                        .confirmationDialog("Discard this check?", isPresented: $discarding, titleVisibility: .visible) {
+                            Button("Discard", role: .destructive) { dismiss() }
+                        }
                     }
                     ToolbarItemGroup(placement: .keyboard) {
                         Spacer()
@@ -74,7 +81,6 @@ struct NewProgressCheckSheet: View {
                 DisclosureGroup("More measurements", isExpanded: $showsMore) {
                     ForEach(model.draft.moreFields) { field($0) }
                 }
-                .accessibilityIdentifier("progress-more")
             } footer: {
                 Text("Optional. Chest also shapes the figure on Today.")
             }
@@ -164,11 +170,12 @@ struct NewProgressCheckSheet: View {
     private func save(_ what: NewCheckModel.Saving) async {
         focus = nil
         guard let check = await model.save(what) else { return showProblem() }
-        await store.include(check)
-        // Today's figure takes its shape from the new check.
-        router.dataChanged()
+        store.insert(check)
         onSaved(check.id)
         dismiss()
+        // Today's figure takes its shape from the new check.
+        router.dataChanged()
+        await store.load()
     }
 }
 

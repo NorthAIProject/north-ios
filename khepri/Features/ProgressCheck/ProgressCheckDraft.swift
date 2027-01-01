@@ -110,8 +110,9 @@ struct ProgressCheckDraft: Equatable {
 
     static func number(_ text: String) -> Double? {
         let trimmed = text.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: ",", with: ".")
-        guard !trimmed.isEmpty, let value = Double(trimmed), value.isFinite else { return nil }
-        return value
+        // Digits and one mark only: Double alone also reads "1e2" and "0x10".
+        guard trimmed.wholeMatch(of: #/\d+\.?\d*|\.\d+/#) != nil else { return nil }
+        return Double(trimmed)
     }
 
     /// A field in kilograms or centimetres, or nil when it is blank, not a
@@ -173,10 +174,11 @@ struct ProgressCheckDraft: Equatable {
 
     /// What is saved. Nothing on this form is filled in from a photo, so the
     /// list of such fields is always empty. A pose belongs to photos: on a
-    /// check without any it would only move it to another trend.
-    func input(withPhotos: Bool, estimateID: String? = nil) -> ProgressCheckInput {
+    /// check without any it would only move it to another trend. Today is left
+    /// for the server to fill in: the account's day can differ from the phone's.
+    func input(today: Date = .now, withPhotos: Bool, estimateID: String? = nil) -> ProgressCheckInput {
         ProgressCheckInput(
-            measuredOn: CalendarDay.string(from: measuredOn),
+            measuredOn: Calendar.current.isDate(measuredOn, inSameDayAs: today) ? nil : CalendarDay.string(from: measuredOn),
             weightKg: number(.weight),
             waistCm: number(.waist),
             hipsCm: number(.hips),

@@ -18,7 +18,6 @@ struct ProgressCheckScreen: View {
     @State private var route: Route?
     @State private var deleting: ProgressCheck?
     @State private var deletingPhotos = false
-    @Environment(\.scenePhase) private var scenePhase
 
     init(service: ProgressCheckServicing = ProgressCheckService()) {
         _store = State(initialValue: ProgressCheckStore(service: service))
@@ -42,9 +41,7 @@ struct ProgressCheckScreen: View {
         .navigationTitle("Progress check")
         .task { await store.load() }
         .refreshable { await store.load() }
-        .onChange(of: scenePhase) { _, phase in
-            if phase == .background { lock.close() }
-        }
+        .keepsPhotoLinksFresh(store, lock)
         .onDisappear { if route == nil { lock.close() } }
         .sheet(isPresented: $addingCheck, onDismiss: showSaved) {
             NewProgressCheckSheet(store: store, lock: lock) { saved = $0 }
@@ -98,6 +95,7 @@ struct ProgressCheckScreen: View {
             Button { addingCheck = true } label: {
                 Label("New check", systemImage: "plus.circle.fill")
             }
+            .disabled(!store.isReady)
             .accessibilityIdentifier("progress-new")
             if !store.checks.isEmpty {
                 Button { route = .trends } label: {
@@ -197,9 +195,13 @@ private struct PhotoPrivacySection: View {
                 .accessibilityIdentifier("progress-unlock")
             }
             Toggle("Lock photos on this iPhone", isOn: Binding(
-                get: { lock.isOn }, set: { on in Task { await lock.set(on: on) } }
+                get: { lock.isGuarding }, set: { on in Task { await lock.set(on: on) } }
             ))
+            .disabled(!lock.isAvailable)
             .accessibilityIdentifier("progress-lock")
+            if !lock.isAvailable {
+                Text("Set a passcode on this iPhone to use the photo lock.").font(.caption).foregroundStyle(.secondary)
+            }
             if let problem = lock.problem { ErrorRow(problem) }
             Button("Delete all photos", role: .destructive, action: onDelete)
                 .accessibilityIdentifier("progress-wipe")
@@ -272,7 +274,7 @@ private struct ProgressCheckRow: View {
                         Chip(
                             title: chip.field.title,
                             value: "\(ProgressCheckText.number(chip.value)) \(chip.field.isMass ? units.weightUnit : units.lengthUnit)",
-                            delta: chip.delta.map(ProgressCheckText.delta), carried: chip.carried
+                            delta: chip.delta.map { ProgressCheckText.delta($0) }, carried: chip.carried
                         )
                     }
                 }

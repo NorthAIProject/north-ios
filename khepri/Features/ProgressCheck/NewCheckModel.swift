@@ -19,9 +19,11 @@ final class NewCheckModel {
     enum Phase { case editing, reading, saving }
 
     var draft: ProgressCheckDraft
-    /// Photos can't change while they are being sent: the views are disabled
-    /// outside `editing`, so the estimate and the kept photos are the same.
+    /// Photos can't change while they are being sent, so the one that is read
+    /// is the one that is kept.
     private(set) var photos: [ProgressPose: CheckPhoto] = [:]
+    /// The poses whose photo is still being fetched or prepared.
+    var preparing: Set<ProgressPose> = []
     var hidesFace = true
     var keepsPhotos = false
 
@@ -69,13 +71,17 @@ final class NewCheckModel {
     var hasContent: Bool { !photos.isEmpty || draft.values.values.contains { !$0.isEmpty } }
 
     func setPhoto(_ photo: CheckPhoto?, for pose: ProgressPose) {
+        guard !isBusy else { return }
         photos[pose] = photo
         // Other photos, so what was said about the last ones no longer holds.
         rejection = nil
         message = nil
     }
 
-    func setBox(_ box: FaceBox, for pose: ProgressPose) { photos[pose]?.box = box }
+    func setBox(_ box: FaceBox, for pose: ProgressPose) {
+        guard !isBusy else { return }
+        photos[pose]?.box = box
+    }
 
     func retake() {
         photos = [:]
@@ -94,35 +100,42 @@ final class NewCheckModel {
         return fieldErrors.isEmpty
     }
 
-    /// The saved check, or nil when something has to be put right first.
+    /// The saved check, or nil when something has to be put right first. Once
+    /// saved, the model stays busy: a second tap must not save it twice.
     func save(_ what: Saving) async -> ProgressCheck? {
-        guard !isBusy, numbersAreSound() else { return nil }
+        guard !isBusy, what == .numbers || preparing.isEmpty, numbersAreSound() else { return nil }
         if what == .numbers || (photos.isEmpty && what == .photos), !draft.hasMeasurement {
             message = String(localized: "Enter at least one number, or add a photo.")
             return nil
         }
         // A reading belongs to the day it was made, so it is not paid for
-        // when the check is for another.
-        if what == .estimate, !Calendar.current.isDate(draft.measuredOn, inSameDayAs: today()) {
+        // when the check is for another. The server takes yesterday too, for
+        // a check begun just before midnight.
+        let calendar = Calendar.current
+        let yesterday = calendar.date(byAdding: .day, value: -1, to: today()) ?? today()
+        if what == .estimate, calendar.startOfDay(for: draft.measuredOn) < calendar.startOfDay(for: yesterday) {
             dateError = String(localized: "Photos can only be estimated for today. Use today's date, or save the numbers only.")
             return nil
         }
         rejection = nil
-        defer { phase = .editing }
         do {
             if what == .estimate {
                 phase = .reading
-                guard try await readPhotos() else { return nil }
+                guard try await readPhotos() else {
+                    phase = .editing
+                    return nil
+                }
             }
             phase = .saving
             let kept = what == .photos || (what == .estimate && keepsPhotos)
             let input = draft.input(
-                withPhotos: what != .numbers && !photos.isEmpty,
+                today: today(), withPhotos: what != .numbers && !photos.isEmpty,
                 estimateID: what == .estimate ? reading?.id : nil
             )
             return try await service.save(input, photos: kept ? try await files(longestSide: CheckPhoto.keepSide) : [:])
         } catch {
             explain(error)
+            phase = .editing
             return nil
         }
     }

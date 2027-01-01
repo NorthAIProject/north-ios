@@ -50,7 +50,7 @@ struct ProgressResultScreen: View {
             }
         }
         .navigationTitle(ProgressCheckText.date(check.measuredOn))
-        .accessibilityIdentifier("progress-result")
+        .keepsPhotoLinksFresh(store, lock)
         .confirmationDialog("Delete this check?", isPresented: $confirming, titleVisibility: .visible) {
             Button("Delete", role: .destructive) {
                 Task {

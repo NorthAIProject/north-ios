@@ -60,7 +60,9 @@ final class ProgressCheckUITests: XCTestCase {
         for _ in 0..<6 where !slider.isHittable { app.swipeUp() }
         let weight = app.staticTexts["target-weight"]
         let before = weight.label
-        slider.adjust(toNormalizedSliderPosition: 0)
+        // Dragged, not adjusted: its spoken value carries the weight too, and
+        // `adjust` can only read a plain number.
+        slider.swipeLeft()
         XCTAssertNotEqual(weight.label, before, "the slider changed nothing")
         attach(app, "05-result-slider")
         app.navigationBars.buttons.firstMatch.tap()
@@ -161,7 +163,9 @@ final class ProgressCheckUITests: XCTestCase {
         )).firstMatch
         XCTAssertTrue(photo.waitForExistence(timeout: 20), "no photo in the library")
         photo.tap()
-        XCTAssertTrue(app.buttons["Bigger box"].firstMatch.waitForExistence(timeout: 20), "no preview")
+        // The button says "Preparing…" until the face has been looked for.
+        let ready = app.buttons.matching(NSPredicate(format: "identifier == %@ AND label == 'Change'", "pose-\(pose)")).firstMatch
+        XCTAssertTrue(ready.waitForExistence(timeout: 20), "no preview")
     }
 
     /// The body card sits below the day's cards; scroll until the whole

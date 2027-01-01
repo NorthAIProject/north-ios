@@ -62,6 +62,7 @@ struct ProgressCheckDraftTests {
         #expect(draft.number(.waist) == 82.5)
         #expect(draft.number(.hips) == 98.4)
         #expect(draft.number(.chest) == nil)
+        #expect(ProgressCheckDraft.number("1e2") == nil && ProgressCheckDraft.number("80,") == 80)
         #expect(Array(draft.problems.keys) == [.arm])
         #expect(draft.hasMeasurement)
         #expect(!ProgressCheckDraft().hasMeasurement)
@@ -100,6 +101,7 @@ struct ProgressCheckDraftTests {
         #expect(input.estimatedFields == [])
         #expect(input.poseState == nil, "a pose belongs to photos")
         #expect(draft.input(withPhotos: true).poseState == "relaxed")
+        #expect(draft.input(today: draft.measuredOn, withPhotos: false).measuredOn == nil, "the account's today is the server's to say")
     }
 
     /// A number typed for one equation and hidden by another is not sent.
@@ -276,7 +278,7 @@ struct ProgressPhotoLockTests {
 
     @Test func isOnFromTheStartAndOpensOnlyWithProof() async throws {
         var passes = false
-        let lock = ProgressPhotoLock(defaults: try defaults()) { _ in passes }
+        let lock = ProgressPhotoLock(defaults: try defaults(), hasPasscode: { true }, authenticate: { _ in passes })
         #expect(lock.isOn && !lock.showsPhotos)
         await lock.open()
         #expect(!lock.showsPhotos)
@@ -290,13 +292,28 @@ struct ProgressPhotoLockTests {
     @Test func turningItOffTakesTheSameProofAndIsRemembered() async throws {
         let store = try defaults()
         var passes = false
-        let lock = ProgressPhotoLock(defaults: store) { _ in passes }
+        let lock = ProgressPhotoLock(defaults: store, hasPasscode: { true }, authenticate: { _ in passes })
         await lock.set(on: false)
         #expect(lock.isOn)
         passes = true
         await lock.set(on: false)
         #expect(!lock.isOn && lock.showsPhotos)
-        #expect(!ProgressPhotoLock(defaults: store) { _ in false }.isOn)
+        #expect(!ProgressPhotoLock(defaults: store, hasPasscode: { true }, authenticate: { _ in false }).isOn)
+    }
+
+    @Test func closesWhenTheAppGoesToTheBackground() async throws {
+        let lock = ProgressPhotoLock(defaults: try defaults(), hasPasscode: { true }, authenticate: { _ in true })
+        await lock.open()
+        #expect(lock.showsPhotos)
+        NotificationCenter.default.post(name: UIApplication.didEnterBackgroundNotification, object: nil)
+        #expect(!lock.showsPhotos)
+    }
+
+    /// Without a passcode there is nothing to ask for; the photos must not be
+    /// lost behind a lock that cannot open.
+    @Test func withoutAPasscodeThePhotosStayReachable() throws {
+        let lock = ProgressPhotoLock(defaults: try defaults(), hasPasscode: { false }, authenticate: { _ in false })
+        #expect(lock.showsPhotos && !lock.isGuarding && !lock.isAvailable)
     }
 }
 
@@ -347,16 +364,36 @@ struct NewCheckModelTests {
     /// another photo.
     @Test func aFailedSaveDoesNotPayForTheReadingTwice() async {
         let service = FakeProgressService()
-        await service.failSaves(1)
+        await service.failSaves(2)
         let model = await model(service)
         model.setPhoto(photo(), for: .front)
         #expect(await model.save(.estimate) == nil)
         #expect(model.message != nil && !model.isBusy)
-        #expect(await model.save(.estimate) != nil)
+        #expect(await model.save(.estimate) == nil)
         #expect(await service.read.count == 1)
         model.setBox(FaceBox(x: 0, y: 0, width: 0.2, height: 0.2), for: .front)
-        _ = await model.save(.estimate)
+        #expect(await model.save(.estimate) != nil)
         #expect(await service.read.count == 2)
+    }
+
+    /// A tap while the sheet is closing must not save the check again.
+    @Test func aSavedCheckIsNotSavedTwice() async {
+        let service = FakeProgressService()
+        let model = await model(service) { $0.values = [.waist: "89"] }
+        #expect(await model.save(.numbers) != nil)
+        #expect(await model.save(.numbers) == nil)
+        #expect(await service.saved.count == 1)
+    }
+
+    /// The photo that is read has to be the one that is kept, so nothing is
+    /// sent while another is on its way.
+    @Test func nothingIsReadWhileAPhotoIsOnItsWay() async {
+        let service = FakeProgressService()
+        let model = await model(service)
+        model.setPhoto(photo(), for: .front)
+        model.preparing = [.front]
+        #expect(await model.save(.estimate) == nil)
+        #expect(await service.read.isEmpty)
     }
 
     @Test func refusedPhotosSaveNothing() async {
@@ -401,6 +438,24 @@ struct NewCheckModelTests {
 
 @MainActor
 struct ProgressCheckStoreTests {
+    /// Pounds must never be taken for kilograms because a request failed.
+    @Test func aCheckWaitsForTheUnits() async {
+        let service = FakeProgressService()
+        await service.failUnits()
+        let store = ProgressCheckStore(service: service)
+        #expect(!store.isReady)
+        await store.load()
+        #expect(!store.isReady && store.error != nil && store.checks.count == 2)
+    }
+
+    @Test func aSavedCheckTakesItsPlaceByDate() async {
+        let store = ProgressCheckStore(service: FakeProgressService())
+        await store.load()
+        store.insert(check("old", on: "2026-09-01"))
+        store.insert(check("new", on: "2026-10-09"))
+        #expect(store.checks.map(\.id) == ["new", "b", "a", "old"])
+    }
+
     @Test func olderIsTheNextCheckBack() async {
         let store = ProgressCheckStore(service: FakeProgressService())
         await store.load()
@@ -430,11 +485,13 @@ private actor FakeProgressService: ProgressCheckServicing {
     private(set) var saved: [Saved] = []
     private(set) var read: [Set<ProgressPose>] = []
     private var compareFails = false
+    private var unitsFail = false
     private var refusesPhotos = false
     private var savesToFail = 0
     private var refusal: [String: String] = [:]
 
     func failCompare() { compareFails = true }
+    func failUnits() { unitsFail = true }
     func refusePhotos() { refusesPhotos = true }
     func failSaves(_ count: Int) { savesToFail = count }
     func refuseSaves(_ fields: [String: String]) { refusal = fields }
@@ -455,7 +512,10 @@ private actor FakeProgressService: ProgressCheckServicing {
         ProgressPerson(ageGate: nil, weightKg: 97, heightCm: 182, sex: "male")
     }
 
-    func units() async throws -> TrainingStatsUnits { await TrainingStatsUnits("metric") }
+    func units() async throws -> TrainingStatsUnits {
+        if unitsFail { throw APIError.server("Something went wrong.") }
+        return await TrainingStatsUnits("metric")
+    }
 
     func save(_ input: ProgressCheckInput, photos: ProgressPhotos) async throws -> ProgressCheck {
         if savesToFail > 0 {

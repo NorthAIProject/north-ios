@@ -287,6 +287,50 @@
         }
       }
     },
+    "%@ and over" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ o más"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ou mais"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ou mais"
+          }
+        }
+      }
+    },
+    "%@ photo as it will be sent" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto de %@ tal como se enviará"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto de %@ como será enviada"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotografia de %@ tal como será enviada"
+          }
+        }
+      }
+    },
     "A muscle that assists a lift counts as part of a set, planned and done alike. Sets per Muscle counts main muscles only, so its numbers differ." : {
       "localizations" : {
         "es" : {
@@ -1119,6 +1163,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apagar este exame?"
+          }
+        }
+      }
+    },
+    "Discard this check?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Descartar este registro?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descartar este registro?"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descartar este registo?"
           }
         }
       }

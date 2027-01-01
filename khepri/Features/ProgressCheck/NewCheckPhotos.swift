@@ -35,6 +35,10 @@ struct NewCheckPhotos: View {
                     PoseSlot(
                         pose: pose, note: note(pose), last: last[pose], lock: lock, hidesFace: model.hidesFace,
                         photo: model.photos[pose],
+                        preparing: Binding(
+                            get: { model.preparing.contains(pose) },
+                            set: { if $0 { model.preparing.insert(pose) } else { model.preparing.remove(pose) } }
+                        ),
                         onPhoto: { problem = nil; model.setPhoto($0, for: pose) },
                         onBox: { model.setBox($0, for: pose) },
                         onError: { problem = $0 }
@@ -81,7 +85,7 @@ struct NewCheckPhotos: View {
                 if let reader = model.reader {
                     if !model.keepsPhotos {
                         Text("Only the estimate is saved. Rumosol doesn't keep the photos.")
-                    } else if lock.isOn {
+                    } else if lock.isGuarding {
                         Text("Kept photos are saved privately with this check, so you can compare later. This app locks them on this iPhone.")
                     } else {
                         Text("Kept photos are saved privately with this check, so you can compare later. The photo lock is off on this iPhone.")
@@ -123,7 +127,7 @@ struct NewCheckPhotos: View {
 
     private func reasons(_ result: BodyFatResult) -> [String] {
         var seen: Set<String> = []
-        return result.rejectionReasons.map(ProgressCheckText.rejection).filter { seen.insert($0).inserted }
+        return result.rejectionReasons.map { ProgressCheckText.rejection($0) }.filter { seen.insert($0).inserted }
     }
 
     private var actions: some View {
@@ -133,15 +137,17 @@ struct NewCheckPhotos: View {
                 // The refusal above holds the two ways on.
             } else if model.reader != nil {
                 SaveButton(title: "Estimate and save", model: model) { await save(.estimate) }
-                    .disabled(!model.canRead)
+                    .disabled(!model.canRead || !model.preparing.isEmpty)
                     .accessibilityIdentifier("progress-read")
                 let keeps = model.keepsPhotos && !model.photos.isEmpty
                 Button(keeps ? "Save without an estimate" : "Save numbers only") {
                     Task { await save(keeps ? .photos : .numbers) }
                 }
+                .disabled(!model.preparing.isEmpty)
                 .accessibilityIdentifier("progress-save-unread")
             } else {
                 SaveButton(title: "Save check", model: model) { await save(.photos) }
+                    .disabled(!model.preparing.isEmpty)
                     .accessibilityIdentifier("progress-save-photos")
             }
         } footer: {
@@ -159,6 +165,8 @@ private struct PoseSlot: View {
     let lock: ProgressPhotoLock
     let hidesFace: Bool
     let photo: CheckPhoto?
+    /// The check can't be sent while a photo is still on its way.
+    @Binding var preparing: Bool
     let onPhoto: (CheckPhoto?) -> Void
     let onBox: (FaceBox) -> Void
     let onError: (String) -> Void
@@ -167,7 +175,6 @@ private struct PoseSlot: View {
     @State private var browsing = false
     @State private var picked: PhotosPickerItem?
     @State private var shooting = false
-    @State private var preparing = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
