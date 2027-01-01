@@ -17,7 +17,7 @@ final class WorkoutUITests: XCTestCase {
         let app = launchSignedIn(email: email, password: password)
 
         openPlan(app, "Training")
-        tap(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Monday'")).firstMatch)
+        tap(app.buttons["training-monday"].firstMatch)
         tap(app.buttons["Start Workout"])
 
         // The first set of the first exercise, with the server timing it.
@@ -29,8 +29,11 @@ final class WorkoutUITests: XCTestCase {
         wait(for: [started], timeout: 20)
         attach(app, "01-set")
 
-        // A set done: rest counts down, and can be skipped.
+        // A set done: its weight is asked for, then rest counts down, and can
+        // be skipped.
         tap(app.buttons["Done · Set 1"])
+        type(app.textFields["Weight in kilograms"], "20")
+        tap(app.buttons["log-set"])
         XCTAssertTrue(app.staticTexts["REST"].waitForExistence(timeout: 5))
         attach(app, "02-rest")
         tap(app.buttons["Skip Rest"])

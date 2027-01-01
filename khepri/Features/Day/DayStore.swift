@@ -3,6 +3,8 @@ import NorthAPI
 import Observation
 
 protocol DayServicing: Sendable {
+    /// The date's numbers as they stand now, small enough to ask after every log.
+    func live(_ date: String?) async throws -> DaySnapshot
     /// One local date; nil is today on the server's clock.
     func day(_ date: String?) async throws -> DayResponse
     func trends() async throws -> DayTrends
@@ -19,6 +21,10 @@ protocol DayServicing: Sendable {
 
 struct DayService: DayServicing {
     var api: Client = API.shared
+
+    func live(_ date: String?) async throws -> DaySnapshot {
+        try await NorthAPI.call { try await api.getDaySnapshot(query: .init(date: date)).ok.body.json }
+    }
 
     func day(_ date: String?) async throws -> DayResponse {
         try await NorthAPI.call { try await api.getDay(query: .init(date: date)).ok.body.json }
@@ -49,6 +55,8 @@ struct DayService: DayServicing {
 @MainActor @Observable
 final class DayStore {
     private(set) var day: DayResponse?
+    /// The top of Today: the date as it stands now.
+    private(set) var live: DaySnapshot?
     /// The Overview's trend cards. Loaded beside the day; a failure leaves
     /// the section out rather than failing the screen.
     private(set) var trends: DayTrends?
@@ -97,21 +105,65 @@ final class DayStore {
         await load()
     }
 
-    var isToday: Bool { day?.isToday ?? (date == nil) }
+    /// Water tapped in that `live` does not count yet.
+    private var pendingWaterMl = 0
+    private var unsentWater: [Int] = []
+    private var sendingWater = false
+
+    /// Today's water, a tap included from the moment it is made.
+    var waterMl: Int { (live?.water.totalMl ?? 0) + pendingWaterMl }
+
+    /// One glass. The tile moves at once and goes back if the server refuses.
+    /// Taps are sent one after another and the day is read once they are all
+    /// in, so a slow answer never takes a later tap off the tile.
+    func drinkWater() async {
+        guard let ml = live?.water.incrementMl else { return }
+        pendingWaterMl += ml
+        unsentWater.append(ml)
+        guard !sendingWater else { return }
+        sendingWater = true
+        var wrote = false
+        while !unsentWater.isEmpty {
+            let next = unsentWater.removeFirst()
+            do {
+                try await actions.logWater(next)
+                actionError = nil
+                wrote = true
+            } catch {
+                pendingWaterMl -= next
+                actionError = error.localizedDescription
+            }
+        }
+        sendingWater = false
+        if wrote { writes += 1 }
+        await load()
+    }
+
+    var isToday: Bool { live?.isToday ?? day?.isToday ?? (date == nil) }
 
     func load() async {
+        let asked = date
+        async let loadedLive = service.live(asked.map(CalendarDay.string(from:)))
         async let loadedTrends = try? service.trends()
         async let loadedBodyMap = try? service.bodyMap(days: 7)
         async let loadedShape = try? service.bodyShape()
         async let loadedMuscles = try? service.sorenessFigure()
         async let loadedHistory = try? service.sorenessHistory(days: 14)
+        async let loadedDay = try? service.day(asked.map(CalendarDay.string(from:)))
         do {
-            day = try await service.day(date.map(CalendarDay.string(from:)))
-            error = nil
+            let fresh = try await loadedLive
+            // Stepped to another date meanwhile, or a glass is on its way:
+            // that load has the answer.
+            if asked == date, !sendingWater {
+                live = fresh
+                pendingWaterMl = 0
+                error = nil
+            }
         } catch {
             // Keep what is on screen if a refresh fails.
-            if day == nil { self.error = error.localizedDescription }
+            if live == nil { self.error = error.localizedDescription }
         }
+        if let fresh = await loadedDay, asked == date { day = fresh }
         if let fresh = await loadedTrends { trends = fresh }
         if let fresh = await loadedBodyMap { bodyMap = fresh }
         if let fresh = await loadedShape { bodyShape = fresh }
@@ -137,6 +189,11 @@ final class DayStore {
 
     func goToToday() async {
         date = nil
+        await load()
+    }
+
+    func go(to day: Date) async {
+        date = calendar.isDateInToday(day) ? nil : calendar.startOfDay(for: day)
         await load()
     }
 }

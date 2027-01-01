@@ -10,25 +10,29 @@ struct MealPlansView: View {
     @State private var creating = false
     @State private var importing = false
     @State private var building = false
+    @Environment(AppRouter.self) private var router
 
     var body: some View {
         List {
             if let error { ErrorRow(error) }
             ForEach(plans, id: \.id) { plan in
-                NavigationLink {
-                    MealPlanView(store: MealPlanStore(id: plan.id, service: service), service: service)
-                } label: {
+                NavigationLink(value: MealsRoute.plan(plan.id)) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(plan.name)
+                        HStack(spacing: 8) {
+                            Text(plan.name)
+                            if plan.following { Text("Following").northEyebrow(NorthColor.signal) }
+                        }
                         Text("\(plan.planType.title) · \(plan.dayCount == 1 ? String(localized: "1 day") : String(localized: "\(plan.dayCount) days")) · \(plan.mode.title)")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
                 }
+                .contextMenu { if !plan.following { followButton(plan) } }
+                .swipeActions(edge: .leading) { if !plan.following { followButton(plan) } }
                 .swipeActions {
                     Button("Delete", role: .destructive) {
                         Task {
-                            do { try await service.deletePlan(plan.id); await load() } catch { self.error = error.localizedDescription }
+                            do { try await service.deletePlan(plan.id); await load(); router.dataChanged() } catch { self.error = error.localizedDescription }
                         }
                     }
                 }
@@ -47,8 +51,19 @@ struct MealPlansView: View {
         .sheet(isPresented: $building, onDismiss: { Task { await load() } }) {
             MealImportSheet(source: .coach) { _ in building = false }
         }
+        .navigationTitle("Meal plans")
+        .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
         .refreshable { await load() }
+    }
+
+    private func followButton(_ plan: MealPlanSummary) -> some View {
+        Button("Follow", systemImage: "checkmark.circle") {
+            Task {
+                do { try await service.follow(plan: plan.id); await load(); router.dataChanged() } catch { self.error = error.localizedDescription }
+            }
+        }
+        .tint(NorthColor.success)
     }
 
     private func load() async {

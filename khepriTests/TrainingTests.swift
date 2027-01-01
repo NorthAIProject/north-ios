@@ -62,7 +62,7 @@ struct TrainingStoreTests {
     @Test func anEditShowsTheVersionItMadeAndReschedules() async {
         let service = FakeTraining()
         var scheduled: [String?] = []
-        let store = TrainingStore(service: service, timeZone: { .gmt }, reschedule: { plan, _, _ in scheduled.append(plan?.id) })
+        let store = TrainingStore(service: service, activity: FakeActivity(), timeZone: { .gmt }, reschedule: { plan, _, _ in scheduled.append(plan?.id) })
 
         await store.load()
         #expect(store.plan?.id == "v1")
@@ -77,7 +77,7 @@ struct TrainingStoreTests {
     @Test func anEditOnAReplacedVersionShowsTheNewestAndSaysSo() async {
         let service = FakeTraining()
         service.superseded = true
-        let store = TrainingStore(service: service, timeZone: { .gmt }, reschedule: { _, _, _ in })
+        let store = TrainingStore(service: service, activity: FakeActivity(), timeZone: { .gmt }, reschedule: { _, _, _ in })
 
         await store.load()
         await store.setStartTime(day: 0, to: "07:00")
@@ -89,7 +89,7 @@ struct TrainingStoreTests {
     /// edit it must show the edit, not read the old version back.
     @Test func aDayOpenedBeforeAnEditShowsTheEdit() async {
         let service = FakeTraining()
-        let store = TrainingStore(service: service, timeZone: { .gmt }, reschedule: { _, _, _ in })
+        let store = TrainingStore(service: service, activity: FakeActivity(), timeZone: { .gmt }, reschedule: { _, _, _ in })
         await store.load()
 
         await store.setStartTime(day: 0, to: "07:00")
@@ -107,7 +107,7 @@ struct TrainingStoreTests {
         let service = FakeTraining()
         service.hasPlan = false
         var scheduled: [String?] = ["sentinel"]
-        let store = TrainingStore(service: service, timeZone: { .gmt }, reschedule: { plan, _, _ in scheduled = [plan?.id] })
+        let store = TrainingStore(service: service, activity: FakeActivity(), timeZone: { .gmt }, reschedule: { plan, _, _ in scheduled = [plan?.id] })
 
         await store.load()
         #expect(store.phase == .empty)
@@ -159,6 +159,22 @@ final class FakeTraining: TrainingServicing, @unchecked Sendable {
         return week
     }
     func resetWeek(next: Bool) async throws -> TrainingWeek { week }
+    private(set) var changes: [String] = []
+    /// What the server says when it refuses a change.
+    var refusal: String?
+    func moveSession(_ weekday: String, to: String) async throws -> TrainingWeek { try change("move \(weekday) \(to)") }
+    func skipSession(_ weekday: String) async throws -> TrainingWeek { try change("skip \(weekday)") }
+    func undoSession(_ weekday: String) async throws -> TrainingWeek { try change("undo \(weekday)") }
+    private func change(_ what: String) throws -> TrainingWeek {
+        if let refusal { throw NSError(domain: "test", code: 422, userInfo: [NSLocalizedDescriptionKey: refusal]) }
+        changes.append(what)
+        return week
+    }
+    func describe(plan: String, as description: Components.Schemas.PlanDescription) async throws -> PlanEditResult {
+        var renamed = Self.plan("v2")
+        renamed.name = description.name ?? renamed.name
+        return .saved(renamed)
+    }
     func suggestWeek(_ request: WeekRequest, next: Bool) async throws -> WeekSuggestion {
         WeekSuggestion(week: week, matchingPlans: [])
     }
@@ -210,7 +226,7 @@ struct TrainingWeekStoreTests {
             WeekReminderTests.session("2026-10-06", "Tuesday", start: "18:00"),
         ])
         var weeks: [Int] = []
-        let store = TrainingStore(service: service, timeZone: { .gmt }, reschedule: { _, scheduled, _ in weeks.append(scheduled.count) })
+        let store = TrainingStore(service: service, activity: FakeActivity(), timeZone: { .gmt }, reschedule: { _, scheduled, _ in weeks.append(scheduled.count) })
 
         await store.load()
         #expect(store.week?.custom == true)
@@ -219,7 +235,7 @@ struct TrainingWeekStoreTests {
 
     @Test func followingAnotherPlanReloads() async {
         let service = FakeTraining()
-        let store = TrainingStore(service: service, timeZone: { .gmt }, reschedule: { _, _, _ in })
+        let store = TrainingStore(service: service, activity: FakeActivity(), timeZone: { .gmt }, reschedule: { _, _, _ in })
         await store.load()
         await store.follow("other")
         #expect(service.followed == ["other"])

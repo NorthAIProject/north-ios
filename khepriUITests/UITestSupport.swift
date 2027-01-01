@@ -16,6 +16,9 @@ extension XCTestCase {
         type(app.textFields["Email address"], email, file: file, line: line)
         type(app.secureTextFields["Password"], password, file: file, line: line)
         app.buttons.matching(NSPredicate(format: "label == 'Sign In'")).element(boundBy: 1).tap()
+        // The prompt comes a few seconds after the first screen, and would
+        // take the first tap of a test that does not look for it.
+        _ = app.tabBars.firstMatch.waitForExistence(timeout: 20)
         dismissSavePassword(app)
         return app
     }

@@ -35,13 +35,13 @@ final class LifeUITests: XCTestCase {
 
         // Nutrition: an ingredient of one's own, then logged.
         openPlan(app, "Meals")
-        tap(app.segmentedControls.buttons["Ingredients"])
+        tap(app.buttons["meals-ingredients"])
         tap(app.navigationBars.buttons["Add Ingredient"])
         type(app.textFields["Name"], "Test oats")
         type(app.textFields["Calories (kcal)"], "380")
         type(app.textFields["Protein (g)"], "13")
         tap(app.navigationBars.buttons["Save"])
-        tap(app.segmentedControls.buttons["Today"])
+        app.navigationBars.buttons.element(boundBy: 0).tap()
         tap(app.buttons["Log Food"])
         type(app.searchFields.firstMatch, "Test oats")
         tap(app.buttons.containing(NSPredicate(format: "label BEGINSWITH 'Test oats'")).firstMatch)

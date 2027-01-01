@@ -2,97 +2,61 @@ import NorthAPI
 import NorthKit
 import SwiftUI
 
-/// The day at a glance: the briefing, the day's numbers, the one next step,
-/// the week's movement, goals, and what happened recently.
+/// The day on one screen: where it stands, what gets logged most, the workout
+/// and four numbers, all from one snapshot. The slower, wider view of the same
+/// day follows below the fold.
 struct TodayView: View {
-    let snapshot: TodaySnapshot
-    var dayStore: DayStore?
+    let live: DaySnapshot
+    /// What only GET /today knows: the first steps and, until My Day is in,
+    /// what happened recently.
+    let today: TodaySnapshot?
+    let store: DayStore
+
     @Environment(AppRouter.self) private var router
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var fitness = FitnessStore()
     @State private var recovery = RecoveryStore()
     @State private var lighter = LighterDayStore()
     @State private var outreach = OutreachStore()
     @State private var firstWeek = FirstWeekStore()
     @State private var recap = RecapStore()
-    @State private var showingRecap = false
+    @State private var sheet: Sheet?
     /// The cards that load after the snapshot arrive together, so the page
     /// shifts once rather than once per card.
     @State private var cardsReady = false
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private enum Sheet: Identifiable, Hashable {
+        case meal, logSleep, sleep, weight, more, recovery, recap
+        case briefing(String)
+        var id: Self { self }
+    }
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                Header(briefing: snapshot.briefing)
-
-                // A new person's first seven days: today's one action, first.
-                if cardsReady { FirstWeekCard(store: firstWeek) }
-
-                StatGrid(snapshot: snapshot) { router.open(.checkInFlow) }
-                    // Without a next step, the tour points at the day's numbers.
-                    .modifier(TourAnchorIf(step: .today, when: snapshot.nextStep == nil))
-
-                if let nextStep = snapshot.nextStep {
-                    NextStepCard(step: nextStep) {
-                        if nextStep.kind == "check_in" {
-                            router.open(.checkInFlow)
-                        } else if let url = URL(string: nextStep.href) {
-                            router.open(url: url)
-                        }
+            VStack(alignment: .leading, spacing: 12) {
+                TodayHeader(title: title, live: live) { sheet = .recovery } onBriefing: { sheet = .briefing($0) }
+                if live.isToday {
+                    QuickLogStrip(waterMl: live.water.incrementMl, onTap: quickLog)
+                    if cardsReady {
+                        TodaySlot(firstWeek: firstWeek, outreach: outreach, lighter: lighter, nextStep: today?.nextStep)
                     }
-                    .anchorGuidedTour(.today)
                 }
-
-                // Today's recovery against the usual; nothing without a watch.
-                if cardsReady, let today = recovery.recovery {
-                    RecoveryCard(recovery: today)
+                if let error = store.actionError {
+                    Text(error).font(.north(.footnote)).foregroundStyle(.red).padding(.horizontal, 4)
                 }
+                TodayWorkoutCard(live: live)
+                TodayTiles(
+                    live: live, waterMl: store.waterMl,
+                    onWater: { Task { await store.drinkWater() } },
+                    onSleep: { sheet = live.sleep == nil && live.isToday ? .logSleep : .sleep }
+                )
+                .anchorGuidedTour(.today)
 
-                // The coach's one unprompted message, on a day it spoke first.
-                if cardsReady { OutreachCard(store: outreach) }
-
-                // Only on a low-recovery morning with a session still to do,
-                // and only when the coach's message has not already covered it.
-                if cardsReady, outreach.message?.coversRecovery != true {
-                    LighterDayCard(store: lighter)
-                }
-
-                if cardsReady, let week = recap.recaps[.week] {
-                    YourWeekCard(recap: week) { showingRecap = true }
-                }
-
-                if fitness.isHealthAvailable {
-                    NavigationLink(value: FitnessRoute()) {
-                        FitnessWeekCard(week: fitness.week, compact: true)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityHint("Opens Fitness")
-                }
-
-                if let day = dayStore?.day {
-                    DayDashboard(day: day, store: dayStore)
-                }
-
-                GoalsCard(goals: snapshot.goals)
-
-                // My Day draws its own timeline; this is the fallback while it loads.
-                if dayStore?.day == nil, !snapshot.timeline.isEmpty {
-                    VStack(alignment: .leading, spacing: 4) {
-                        NorthCardHeader(String(localized: "Recently"))
-                        ForEach(Array(snapshot.timeline.enumerated()), id: \.offset) { index, entry in
-                            if index > 0 { Divider().padding(.leading, 58) }
-                            TimelineRow(entry: entry)
-                        }
-                    }
-                    .northSurfaceCard(padding: 16)
-                }
-
-                NewsSection()
+                below
             }
             .padding(.horizontal, 16)
-            .padding(.top, 8)
+            .padding(.top, 4)
             .padding(.bottom, 24)
-            .animation(reduceMotion ? nil : .snappy, value: fitness.snapshot)
         }
         .northWash(height: 260)
         .task {
@@ -106,17 +70,102 @@ struct TodayView: View {
             revealCards()
         }
         // Done under the coach's first-week message marks the day too.
-        .onChange(of: outreach.message?.action) {
-            Task { await firstWeek.load() }
+        .onChange(of: outreach.message?.action) { changed() }
+        // A lighter day is fewer sets on the workout card.
+        .onChange(of: lighter.day?.tookItLighter) { old, _ in if old != nil { changed() } }
+        // The review sheet closes the week; a log may have done today's action.
+        .onChange(of: router.dataVersion) { Task { await firstWeek.load() } }
+        .sheet(item: $sheet) { sheetContent($0) }
+    }
+
+    /// Below the fold, in the order it is looked for.
+    @ViewBuilder
+    private var below: some View {
+        if let goal = live.goal { TodayGoalRow(goal: goal) }
+        if !live.habits.isEmpty {
+            TodayHabits(habits: live.habits, canChange: live.isToday) { id, done in
+                await store.perform { try await $0.setHabit(id: id, done: done) }
+            }
         }
-        // The review sheet closes the week; the card follows.
-        .onChange(of: router.dataVersion) {
-            Task { await firstWeek.load() }
+        TodayConsistency(consistency: live.consistency)
+
+        if let day = store.day {
+            DayDashboard(day: day, store: store) {
+                if fitness.isHealthAvailable {
+                    NavigationLink(value: FitnessRoute()) { FitnessWeekCard(week: fitness.week, compact: true) }
+                        .buttonStyle(.plain)
+                        .accessibilityHint("Opens Fitness")
+                }
+            }
+        } else if let timeline = today?.timeline, !timeline.isEmpty {
+            // My Day draws its own timeline; this is the fallback while it loads.
+            VStack(alignment: .leading, spacing: 4) {
+                NorthCardHeader(String(localized: "Recently"))
+                ForEach(Array(timeline.enumerated()), id: \.offset) { index, entry in
+                    if index > 0 { Divider().padding(.leading, 58) }
+                    TimelineRow(entry: entry)
+                }
+            }
+            .northSurfaceCard(padding: 16)
         }
-        .sheet(isPresented: $showingRecap) {
-            RecapScreen(store: recap)
+        if cardsReady, let week = recap.recaps[.week] {
+            YourWeekCard(recap: week) { sheet = .recap }
+        }
+        NewsSection()
+    }
+
+    private var title: String {
+        if live.isToday { return String(localized: "Today") }
+        let date = store.date ?? .now
+        return Calendar.current.isDateInYesterday(date) ? String(localized: "Yesterday")
+            : date.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))
+    }
+
+    private func quickLog(_ kind: QuickLogStrip.Kind) {
+        switch kind {
+        case .meal: sheet = .meal
+        case .water: Task { await store.drinkWater() }
+        case .sleep: sheet = .logSleep
+        case .weight: sheet = .weight
+        case .more: sheet = .more
         }
     }
+
+    @ViewBuilder
+    private func sheetContent(_ sheet: Sheet) -> some View {
+        switch sheet {
+        case .meal:
+            LogFoodSheet(service: NutritionService()) { _ in changed() }
+        case .logSleep:
+            SleepSheet { request in await store.perform { try await $0.logSleep(request) } }
+        case .sleep:
+            NavigationStack {
+                ScrollView {
+                    if let day = store.day { DayCardDetail(kind: .sleep, day: day, store: store).padding(16) }
+                }
+                .navigationTitle(DayCardKind.sleep.title)
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { self.sheet = nil } } }
+            }
+            .presentationDetents([.medium, .large])
+        case .weight:
+            WeightSheet(onSaved: changed)
+        case .more:
+            QuickAddSheet(store: store)
+        case .recovery:
+            RecoverySheet(recovery: recovery.recovery)
+        case .recap:
+            RecapScreen(store: recap)
+        case .briefing(let id):
+            NavigationStack {
+                ReportDetailView(id: id, service: ReportsService(), onChange: changed)
+                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Done") { self.sheet = nil } } }
+            }
+        }
+    }
+
+    /// Something above changed the day; every screen showing it reloads.
+    private func changed() { router.dataChanged() }
 }
 
 extension TodayView {
@@ -133,251 +182,6 @@ extension TodayView {
     private func revealCards() {
         guard !cardsReady else { return }
         withAnimation(reduceMotion ? nil : .snappy) { cardsReady = true }
-    }
-}
-
-/// The date and the coach's line for the day.
-private struct Header: View {
-    let briefing: String?
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(Date.now, format: .dateTime.weekday(.wide).month(.wide).day())
-                .northEyebrow(NorthColor.mutedForeground)
-            if let briefing, !briefing.isEmpty {
-                Text(briefing)
-                    .font(.north(.title3).weight(.medium))
-                    .lineSpacing(2)
-            }
-        }
-        .padding(.horizontal, 4)
-        .padding(.bottom, 4)
-    }
-}
-
-/// Streak, check-in, water and sleep as four tiles.
-private struct StatGrid: View {
-    let snapshot: TodaySnapshot
-    let checkIn: () -> Void
-
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
-    var body: some View {
-        if dynamicTypeSize.isAccessibilitySize {
-            VStack(spacing: 12) {
-                streakTile
-                checkInTile
-                waterTile
-                sleepTile
-            }
-        } else {
-            Grid(horizontalSpacing: 12, verticalSpacing: 12) {
-                GridRow {
-                    streakTile
-                    checkInTile
-                }
-                GridRow {
-                    waterTile
-                    sleepTile
-                }
-            }
-        }
-    }
-
-    private var streakTile: some View {
-        StatTile(title: String(localized: "Streak"), systemImage: "flame.fill", tint: NorthColor.ember,
-                 value: snapshot.streak.formatted(),
-                 unit: snapshot.streak == 1
-                    ? String(localized: "day", comment: "Streak unit, one day")
-                    : String(localized: "days", comment: "Streak unit, several days"))
-    }
-
-    @ViewBuilder
-    private var checkInTile: some View {
-        if let today = snapshot.todayCheckIn {
-            // Tapping shows the check-in, where it can be edited.
-            Button(action: checkIn) {
-                StatTile(title: String(localized: "Check-in"), systemImage: "checkmark.circle.fill", tint: NorthColor.signal,
-                         value: "\(today.mood) · \(today.energy)",
-                         caption: String(localized: "Mood · Energy · \(Self.time(today))"),
-                         showsChevron: true)
-                    .accessibilityLabel(Self.accessibilityLabel(today))
-            }
-            .buttonStyle(.plain)
-        } else if snapshot.checkedInToday {
-            // An older server says only that today is done.
-            StatTile(title: String(localized: "Check-in"), systemImage: "checkmark.circle.fill", tint: NorthColor.signal,
-                     value: String(localized: "Done", comment: "Today's check-in is done"))
-        } else {
-            Button(action: checkIn) {
-                StatTile(title: String(localized: "Check-in"), systemImage: "circle.dashed", tint: NorthColor.signal,
-                         value: String(localized: "Open", comment: "Today's check-in is still to do"), showsChevron: true)
-            }
-            .buttonStyle(.plain)
-        }
-    }
-
-    private var waterTile: some View {
-        StatTile(title: String(localized: "Water"), systemImage: "drop.fill", tint: NorthColor.Day.water,
-                 value: (Double(snapshot.hydration.todayML) / 1000).formatted(.number.precision(.fractionLength(1))),
-                 unit: String(localized: "of \(waterTarget) L", comment: "Water drunk today out of the target, in litres"),
-                 progress: snapshot.hydration.targetML > 0 ? Double(snapshot.hydration.todayML) / Double(snapshot.hydration.targetML) : nil)
-    }
-
-    private var sleepTile: some View {
-        StatTile(title: String(localized: "Sleep"), systemImage: "moon.fill", tint: NorthColor.Day.sleep,
-                 value: snapshot.sleep.logged ? sleepHours : "–",
-                 unit: snapshot.sleep.logged
-                    ? String(localized: "h", comment: "Unit: hours of sleep")
-                    : String(localized: "not logged", comment: "Sleep not logged today"))
-    }
-
-    private var waterTarget: String {
-        (Double(snapshot.hydration.targetML) / 1000).formatted(.number.precision(.fractionLength(0...1)))
-    }
-
-    private var sleepHours: String {
-        (Double(snapshot.sleep.durationMinutes) / 60).formatted(.number.precision(.fractionLength(1)))
-    }
-
-    private static func time(_ checkIn: TodayCheckIn) -> String {
-        checkIn.at.formatted(date: .omitted, time: .shortened)
-    }
-
-    private static func accessibilityLabel(_ checkIn: TodayCheckIn) -> String {
-        String(localized: "Check-in at \(time(checkIn)): mood \(checkIn.mood), energy \(checkIn.energy)")
-    }
-}
-
-private struct StatTile: View {
-    let title: String
-    let systemImage: String
-    let tint: Color
-    let value: String
-    var unit: String?
-    /// A small line under the value, saying what the value means.
-    var caption: String?
-    var progress: Double?
-    var showsChevron = false
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 6) {
-                Image(systemName: systemImage)
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(tint)
-                Text(title).northEyebrow()
-                Spacer(minLength: 0)
-                if showsChevron {
-                    Image(systemName: "chevron.right")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(.tertiary)
-                }
-            }
-            NorthBigValue(value, unit: unit, style: .title)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-            if let caption {
-                Text(caption)
-                    .font(.north(.caption))
-                    .foregroundStyle(NorthColor.mutedForeground)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
-            }
-            if let progress {
-                ProgressView(value: min(max(progress, 0), 1))
-                    .tint(tint)
-            }
-        }
-        .frame(maxHeight: .infinity, alignment: .top)
-        .northSurfaceCard(padding: 16)
-        .accessibilityElement(children: .combine)
-    }
-}
-
-private struct GoalsCard: View {
-    let goals: [TodayGoal]
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            NorthCardHeader(String(localized: "Goals"), detail: goals.isEmpty ? nil : String(localized: "\(goals.count) active"))
-            if goals.isEmpty {
-                Text("No active goals yet.")
-                    .font(.north(.subheadline))
-                    .foregroundStyle(NorthColor.mutedForeground)
-            } else {
-                NorthInsetList(goals, id: \.id) { GoalRow(goal: $0) }
-            }
-        }
-        .northSurfaceCard()
-    }
-}
-
-private struct TourAnchorIf: ViewModifier {
-    let step: TourStep
-    let when: Bool
-
-    func body(content: Content) -> some View {
-        if when { content.anchorGuidedTour(step) } else { content }
-    }
-}
-
-private struct NextStepCard: View {
-    let step: TodayNextStep
-    let action: () -> Void
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(step.eyebrow)
-                .northEyebrow(NorthColor.signal)
-            Text(step.title)
-                .font(.north(.title2).weight(.bold))
-            Text(step.body)
-                .font(.north(.subheadline))
-                .foregroundStyle(NorthColor.mutedForeground)
-            Button(step.cta, action: action)
-                .northProminentButton()
-                .buttonBorderShape(.capsule)
-                .controlSize(.large)
-                .padding(.top, 6)
-        }
-        .northSurfaceCard()
-    }
-}
-
-private struct GoalRow: View {
-    let goal: TodayGoal
-
-    var body: some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(goal.title)
-                    .font(.north(.body).weight(.medium))
-                Text(FocusArea(rawValue: goal.category)?.title ?? goal.category.capitalized)
-                    .font(.north(.caption))
-                    .foregroundStyle(NorthColor.mutedForeground)
-            }
-            Spacer()
-            if let progress = goal.progress {
-                Gauge(value: Double(progress), in: 0...100) {
-                    Text(goal.title)
-                } currentValueLabel: {
-                    Text("\(progress)")
-                }
-                .gaugeStyle(.accessoryCircularCapacity)
-                .tint(NorthColor.signal)
-                .scaleEffect(0.7)
-                .frame(width: 40, height: 40)
-                .accessibilityLabel("Progress")
-                .accessibilityValue(Text(Double(progress) / 100, format: .percent))
-            } else if goal.milestoneTotal > 0 {
-                Text("\(goal.milestoneDone)/\(goal.milestoneTotal)")
-                    .font(.north(.subheadline))
-                    .foregroundStyle(NorthColor.mutedForeground)
-                    .monospacedDigit()
-            }
-        }
-        .accessibilityElement(children: .combine)
     }
 }
 

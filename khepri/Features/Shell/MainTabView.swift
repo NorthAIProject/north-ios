@@ -63,6 +63,9 @@ struct MainTabView: View {
         .onChange(of: router.showsCheckInFlow) { _, shown in
             if !shown { router.dataChanged() }
         }
+        .sheet(isPresented: $router.showsSettings) {
+            SettingsScreen(user: user)
+        }
         .sheet(isPresented: $router.showsWeeklyReview) {
             WeeklyReviewFlow()
         }

@@ -10,10 +10,14 @@
 # database only.
 #
 #   eval "$(scripts/seed-training-uitest.sh)"   # exports TEST_RUNNER_TRAINING_*
+#
+# SEED_MISSED=1 puts the two days on yesterday and today, in a plan taken up
+# last week, so yesterday reads as missed (PlanUITests). Not on a Monday, when
+# yesterday was another week, nor on a Sunday, which leaves no day to move to.
 set -euo pipefail
 WEB="${NORTH_WEB_APP:-$(cd "$(dirname "$0")/../../.." && pwd)/north-client}"
 python3 - "$WEB" <<'PY'
-import json, subprocess, sys, time, urllib.request, uuid
+import datetime, json, os, subprocess, sys, time, urllib.request, uuid
 web = sys.argv[1]
 base = "http://localhost:8090/api/v1"
 def call(method, path, token=None, body=None):
@@ -43,20 +47,26 @@ plan = {"name": "Strength base", "rationale": "Two full-body days to build the h
                 ex("Dumbbell Bench Press", "dumbbell-bench-press", 3, "8-10", 120, "dumbbell", ["chest"], "Shoulder blades pinned."),
             ]},
         ]}
+missed = os.environ.get("SEED_MISSED") == "1"
+if missed:
+    now = datetime.date.today()
+    for day, when in zip(plan["days"], [now - datetime.timedelta(days=1), now]):
+        day["weekday"] = when.strftime("%A")
+since = "now() - interval '9 days'" if missed else "now()"
 intake, plan_id = str(uuid.uuid4()), str(uuid.uuid4())
 sql = f"""
 insert into workout_intakes (id, user_id, goal, experience, days_per_week, session_minutes, equipment, limitations, created_at)
 values ('{intake}', '{user}', 'Get stronger', 'beginner', 2, 45, array['dumbbell'], '', now());
 insert into workout_plans (id, user_id, intake_id, name, plan, model, provider, created_at, source)
-values ('{plan_id}', '{user}', '{intake}', 'Strength base', $j${json.dumps(plan)}$j$, 'seed', 'seed', now(), 'ai');
+values ('{plan_id}', '{user}', '{intake}', 'Strength base', $j${json.dumps(plan)}$j$, 'seed', 'seed', {since}, 'ai');
 insert into user_biometrics (id, user_id, weight_kg, height_cm, date_of_birth, sex, is_current, created_at)
 values ('{uuid.uuid4()}', '{user}', 72, 175, '1990-05-01', 'female', true, now());
 """
-subprocess.run(["docker-compose", "exec", "-T", "postgres", "psql", "-U", "north", "-d", "north", "-v", "ON_ERROR_STOP=1", "-c", sql],
-               cwd=web, check=True, capture_output=True)
+# SEED_PSQL runs psql against another local database, for a server on its own one.
+psql = os.environ.get("SEED_PSQL", "docker-compose exec -T postgres psql -U north -d north").split()
+subprocess.run(psql + ["-v", "ON_ERROR_STOP=1", "-c", sql], cwd=web, check=True, capture_output=True)
 # Five days of steps, sent the way the phone sends them: one reading per day
 # starting at midnight UTC, through the health sync API.
-import datetime
 today = datetime.datetime.now(datetime.timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
 readings = []
 for back in range(1, 6):
@@ -67,5 +77,5 @@ for back in range(1, 6):
 call("POST", "/health/samples", token, {"readings": readings})
 # A macro target, so meal plans can be built (MealPlanUITests).
 call("POST", "/calculator/plan", token, {"activityLevel": "moderate", "goal": "maintenance", "macroSplit": "moderate_carb"})
-print(f"export TEST_RUNNER_TRAINING_EMAIL='{email}' TEST_RUNNER_TRAINING_PASSWORD='{password}'")
+print(f"export TEST_RUNNER_TRAINING_EMAIL='{email}' TEST_RUNNER_TRAINING_PASSWORD='{password}' TEST_RUNNER_TRAINING_MISSED='{int(missed)}'")
 PY

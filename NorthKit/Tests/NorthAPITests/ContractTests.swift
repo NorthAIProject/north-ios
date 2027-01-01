@@ -626,9 +626,34 @@ struct ContractTests {
         #expect(call.name == "log_meal_estimate" && call.meal?.items.isEmpty == false)
     }
 
+    @Test func liveDay() throws {
+        let day = try decode(Schemas.DaySnapshot.self, "day_snapshot")
+        #expect(day.workout.status == "completed" && day.workout.receipt?.setsDone == 14)
+        #expect(day.recovery?.points == 84 && day.nutrition.goal?.calories == 2300)
+        #expect(day.checkIn?.mood == 4 && day.goal?.progress == 40 && day.habits.first?.done == true)
+
+        // A new account: every optional part is absent, not empty.
+        let empty = try decode(Schemas.DaySnapshot.self, "day_snapshot_empty")
+        #expect(empty.workout.status == "none" && empty.workout.label == nil)
+        #expect(empty.recovery == nil && empty.sleep == nil && empty.checkIn == nil && empty.goal == nil)
+    }
+
+    @Test func movedSession() throws {
+        let approval = try decode(Schemas.Approval.self, "move_approval")
+        let move = try #require(approval.calls.first?.move)
+        #expect(move.session == "Upper B" && move.from == "Tuesday" && move.to == "Saturday")
+    }
+
+    @Test func mealsToday() throws {
+        let today = try decode(Schemas.NutritionToday.self, "nutrition-today")
+        let slot = try #require(today.slots.first)
+        #expect(today.plan?.following == true && slot.options.count == 2)
+        #expect(slot.entry?.mealId == slot.options.first?.id)
+    }
+
     /// Every golden file the sync script copied has a test above.
     @Test func everyGoldenFileIsDecoded() throws {
-        let covered: Set = ["auth", "me", "onboarding", "today", "day", "day_rules", "day_trends", "caffeine", "lift_stats", "lift_last", "lift_recap", "body_map", "stats_sleep", "stats_cardio", "stats_cardio_kind", "insights-consistency", "stats_eating", "stats_patterns", "fasting", "supplements", "screen_time", "soreness", "soreness_history", "trackers", "passkey-ceremony", "parse", "commit", "foods",
+        let covered: Set = ["day_snapshot", "day_snapshot_empty", "move_approval", "nutrition-today", "auth", "me", "onboarding", "today", "day", "day_rules", "day_trends", "caffeine", "lift_stats", "lift_last", "lift_recap", "body_map", "stats_sleep", "stats_cardio", "stats_cardio_kind", "insights-consistency", "stats_eating", "stats_patterns", "fasting", "supplements", "screen_time", "soreness", "soreness_history", "trackers", "passkey-ceremony", "parse", "commit", "foods",
                             "conversation", "conversations", "chat_attachment", "exercise",
                             "profile", "profile-appearance", "notifications", "ai-settings", "connections", "connection-created",
                             "activity", "telegram", "calendar",

@@ -6,7 +6,7 @@ extension View {
     /// Shows the quick coach above everything in this view, tab bar included.
     ///
     /// In the view tree rather than a sheet: presenting a sheet would cancel
-    /// the touch on the orb, and letting go is what sends the message.
+    /// the touch on the microphone, and letting go is what sends the message.
     func quickCoachOverlay(_ session: QuickCoachSession) -> some View {
         modifier(QuickCoachPresenter(session: session))
     }
@@ -54,7 +54,7 @@ struct QuickCoachOverlay: View {
                     .padding(.bottom, 8)
             }
         }
-        // The finger that opened this is still on the orb underneath.
+        // The finger that opened this is still on the microphone underneath.
         .allowsHitTesting(session.mode != .listening)
         .onAppear { composing = session.wantsKeyboard }
         .onChange(of: session.wantsKeyboard) { _, wants in composing = wants }
@@ -163,7 +163,7 @@ struct QuickCoachOverlay: View {
         VStack(spacing: 12) {
             Image(systemName: "waveform")
                 .font(.largeTitle)
-                .foregroundStyle(NorthColor.agent)
+                .foregroundStyle(NorthColor.signal)
                 .symbolEffect(.variableColor.iterative, options: .repeating, isActive: session.isHearing)
                 .accessibilityHidden(true)
             Group {

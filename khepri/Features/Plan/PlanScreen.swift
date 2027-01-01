@@ -42,6 +42,15 @@ struct PlanScreen: View {
                 case .history: ActivityHistoryScreen()
                 }
             }
+            .navigationDestination(for: MealsRoute.self) { route in
+                let service = NutritionService()
+                switch route {
+                case .plans: MealPlansView(service: service)
+                case .ingredients: IngredientsView(service: service)
+                case .goal: BodyAndGoalScreen()
+                case .plan(let id): MealPlanView(store: MealPlanStore(id: id, service: service), service: service)
+                }
+            }
         }
         .task { await store.load() }
         .onChange(of: scenePhase) { _, phase in

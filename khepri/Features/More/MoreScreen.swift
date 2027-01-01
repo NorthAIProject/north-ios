@@ -94,9 +94,6 @@ struct MoreScreen: View {
                     .onDisappear { if shownCrew == opened.id { shownCrew = nil } }
                 }
             }
-            .sheet(isPresented: $router.showsSettings) {
-                SettingsScreen(user: user)
-            }
         }
         // A crew push or link. Handled here, at the stack's root, and not by
         // the Crews list under an open space: a covered screen reacting to

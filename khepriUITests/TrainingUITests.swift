@@ -22,7 +22,7 @@ final class TrainingUITests: XCTestCase {
         attach(app, "01-plan")
 
         // Thursday has no start time; give it one and check the server has it.
-        tap(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Thursday'")).firstMatch)
+        tap(app.buttons["training-thursday"].firstMatch)
         // A switch row's centre is its label; flip the switch itself.
         let toggle = app.switches["Set a start time"].firstMatch
         XCTAssertTrue(toggle.waitForExistence(timeout: 15))
@@ -49,15 +49,11 @@ final class TrainingUITests: XCTestCase {
 
         // The library.
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        tap(app.buttons["Training Options"])
+        tap(app.buttons["manage-training"])
         tap(app.buttons["Exercise Library"])
         let search = app.searchFields.firstMatch
         type(search, "push")
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'push'")).firstMatch.waitForExistence(timeout: 15), "no search results")
         attach(app, "04-library")
     }
-
-
-
-
 }

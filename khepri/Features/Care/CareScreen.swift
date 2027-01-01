@@ -264,7 +264,7 @@ struct WeekdayPicker: View {
     }
 }
 
-private struct SleepSheet: View {
+struct SleepSheet: View {
     let onSave: (Components.Schemas.SleepRequest) async -> Void
     @State private var hours = 7
     @State private var minutes = 30

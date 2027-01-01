@@ -199,7 +199,7 @@ extension DayView {
     private func startWorkout(_ day: TrainingDay) {
         guard workout == nil, !day.exercises.isEmpty else { return }
         let weekday = scheduledWeekday ?? day.weekday
-        workout = .live(title: "\(WeekdayName.display(weekday)) · \(day.focus)", day: day, planWeekday: weekday)
+        workout = .live(title: "\(WeekdayName.display(weekday)) · \(day.displayName)", day: day, planWeekday: weekday)
     }
 }
 
