@@ -7,6 +7,9 @@ import SwiftUI
 struct CheckInsScreen: View {
     var service: CheckInsServicing = CheckInsService()
     var goals: GoalsServicing = GoalsService()
+    /// True in the sheet, where a nudge's mood lands. The history under
+    /// Progress can be alive behind it and must not take the mood first.
+    var takesLinkedMood = false
 
     @Environment(AppRouter.self) private var router
     @State private var list: CheckInList?
@@ -67,7 +70,7 @@ struct CheckInsScreen: View {
             await fetchReply()
         }
         .onChange(of: router.checkInMood, initial: true) { _, mood in
-            guard let mood else { return }
+            guard takesLinkedMood, let mood else { return }
             router.checkInMood = nil
             startingMood = mood
         }

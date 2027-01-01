@@ -2,7 +2,7 @@ import NorthAPI
 import NorthKit
 import SwiftUI
 
-/// What you ate today against your goal, your meal plans, and the
+/// Plan → Meals: what you ate today against your goal, your meal plans, and the
 /// ingredients both are built from.
 struct NutritionScreen: View {
     var service: NutritionServicing = NutritionService()
@@ -36,7 +36,6 @@ struct NutritionScreen: View {
             case .ingredients: IngredientsView(service: service)
             }
         }
-        .navigationTitle("Nutrition")
     }
 }
 

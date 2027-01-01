@@ -4,7 +4,7 @@ import UIKit
 
 /// The coach's header, after Loci's Muse chat: Rumosol's mark in a circle, a
 /// pill naming it and saying what it is doing, a circle button on the left
-/// and a "New chat" pill on the right.
+/// (Back in a thread, what the coach knows over the list) and a "New chat" pill on the right.
 ///
 /// Place it with `.safeAreaInset(edge: .top, spacing: 0)` so the conversation
 /// scrolls under it; it draws its own scrim, so it needs no blur.
@@ -14,6 +14,7 @@ struct CoachHeader: View {
     var canvas: Color = Color(.systemBackground)
     var leadingSystemImage = "list.bullet"
     var leadingLabel: LocalizedStringKey = "Conversations"
+    var leadingIdentifier = "coach-leading"
     var newIdentifier = "new-conversation"
     /// Whether the guided tour's Coach step points at "New chat". Only the
     /// list's header does, so a pushed thread never offers a second anchor.
@@ -35,6 +36,7 @@ struct CoachHeader: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(leadingLabel)
+                .accessibilityIdentifier(leadingIdentifier)
 
                 Spacer()
 

@@ -34,7 +34,7 @@ final class ParityUITests: XCTestCase {
         attach(app, "02-timeline")
 
         // Log an activity after the fact; it lands in the history.
-        openTab(app, "Training")
+        openPlan(app, "Training")
         tap(app.buttons["Training Options"])
         tap(app.buttons["Activity History"])
         XCTAssertTrue(app.navigationBars["Activity History"].waitForExistence(timeout: 15))
@@ -47,8 +47,7 @@ final class ParityUITests: XCTestCase {
 
         // A diet switched is still switched after leaving and coming back, so
         // it reached the server.
-        openTab(app, "More")
-        tap(app.buttons["Settings"])
+        openRow(app, "More", "more-settings")
         let diets = app.buttons["Diets"]
         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 15))
         for _ in 0..<6 where !diets.isHittable { app.swipeUp() }

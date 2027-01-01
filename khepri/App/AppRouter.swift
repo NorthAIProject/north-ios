@@ -9,16 +9,41 @@ extension Notification.Name {
     static let dayDataDidChange = Notification.Name("khepri.dayDataDidChange")
 }
 
-/// The five tabs. The web's sidebar has more sections than a tab bar should
-/// hold, so the rest live under More.
+/// The five homes: the live day, what is planned, the coach, how it is going,
+/// and everything kept for now and then.
 enum AppTab: String, CaseIterable, Hashable {
-    case today, coach, training, progress, more
+    case today, plan, coach, progress, more
+}
+
+/// What the Plan tab shows. The last one chosen is remembered.
+enum PlanSegment: String, CaseIterable, Identifiable {
+    case training, meals, week
+    var id: String { rawValue }
+}
+
+/// Screens the Progress tab opens, by the name the web uses for them.
+enum ProgressSection: String, CaseIterable, Hashable {
+    case goals, reports, awards
+    case progressCheck = "progress-check"
+    case checkIns = "check-ins"
+}
+
+/// What the coach knows, in a sheet over the Coach tab.
+enum CoachContextPage: String, CaseIterable, Identifiable {
+    case memories, knowledge
+    var id: String { rawValue }
 }
 
 /// A place in the app something can link to: a notification, a widget, a
 /// `khepri://` URL, or a web path the server sent (`/app/check-ins`).
 enum AppDestination: Equatable {
     case tab(AppTab)
+    /// The Plan tab on one of its segments.
+    case plan(PlanSegment)
+    /// A screen of the Progress tab.
+    case progress(ProgressSection)
+    /// Memories or Knowledge.
+    case coachContext(CoachContextPage)
     case settings
     /// A day of a plan, e.g. from a workout reminder.
     case trainingDay(Int)
@@ -27,7 +52,7 @@ enum AppDestination: Equatable {
     /// The plan's next session, from today: a widget or the Start Today's
     /// Workout shortcut, which cannot know the plan's day index.
     case nextWorkout(start: Bool)
-    /// One of More's sections by its web name, e.g. `care`, `check-ins`.
+    /// One of More's sections by its web name, e.g. `care`, `friends`.
     case section(String)
     /// One decision, opened over the Decisions list: where a nudge asking
     /// how a choice turned out leads.
@@ -35,8 +60,7 @@ enum AppDestination: Equatable {
     /// Today's check-in with its mood already chosen: a button under a
     /// check-in nudge.
     case checkIn(mood: Int)
-    /// The check-in flow, presented as a sheet on the current tab instead
-    /// of navigating to More → Check-ins.
+    /// The check-in flow, as a sheet over the current tab.
     case checkInFlow
     /// Somebody's invite link (`/i/<code>`): kept, then redeemed as soon as
     /// there is a session, and Friends opens to show the new connection.
@@ -79,16 +103,25 @@ enum AppDestination: Equatable {
 @Observable
 final class AppRouter {
     var selectedTab: AppTab = .today
+    var planSegment: PlanSegment {
+        didSet { defaults.set(planSegment.rawValue, forKey: Self.planSegmentKey) }
+    }
+    /// Set when a link asks for one of Progress's screens; the Progress tab
+    /// opens it and clears it.
+    var openProgress: ProgressSection?
+    /// Set when a link asks for Memories or Knowledge; the Coach tab presents
+    /// it as a sheet.
+    var coachContext: CoachContextPage?
     /// Set when a link asks for Settings; the More tab presents it and clears
     /// it.
     var showsSettings = false
-    /// Set when a link asks for a training day; the Training tab opens it and
+    /// Set when a link asks for a training day; the Plan tab opens it and
     /// clears it.
     var openTrainingDay: Int?
     /// Set with `openTrainingDay` when the workout should start on arrival;
     /// the day clears it.
     var startsWorkout = false
-    /// Set when a link asks for the next session; the Training tab resolves
+    /// Set when a link asks for the next session; the Plan tab resolves
     /// it once the plan has loaded, and clears it. True starts the workout.
     var opensNextWorkout: Bool?
     /// Set when a link asks for a More section; the More tab opens it and
@@ -97,8 +130,8 @@ final class AppRouter {
     /// Set with `openSection` for a single decision; the Decisions screen
     /// opens it and clears it.
     var openDecision: String?
-    /// Set with `openSection` when a check-in should start from a mood; the
-    /// Check-ins screen takes it and clears it.
+    /// Set with `showsCheckInFlow` when a check-in should start from a mood;
+    /// the sheet takes it and clears it.
     var checkInMood: Int?
     /// Set when a check-in should start as a sheet on the current tab,
     /// matching the web's inline check-in flow.
@@ -126,7 +159,7 @@ final class AppRouter {
     /// Set when a link asks for one muscle's exercises; the tab view presents
     /// the library filtered to it and clears it on dismiss.
     var openMuscle: String?
-    /// Set with `openSection` for a single goal; the Goals screen opens it
+    /// Set with `openProgress` for a single goal; the Goals screen opens it
     /// and clears it.
     var openGoal: String?
     /// Set when a link asks for a new conversation with a draft; the Coach
@@ -138,9 +171,13 @@ final class AppRouter {
     /// day reload on each change, since a tab kept alive by the tab bar does
     /// not reload by itself. A screen must not bump it from its own load.
     private(set) var dataVersion = 0
-    /// Set when the awards celebration asks to see your own awards; the
-    /// Progress tab opens them and clears it.
-    var opensOwnAwards = false
+    private let defaults: UserDefaults
+    private static let planSegmentKey = "plan.segment"
+
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        planSegment = defaults.string(forKey: Self.planSegmentKey).flatMap(PlanSegment.init) ?? .training
+    }
 
     /// Says the day's data changed, so every screen showing it reloads.
     func dataChanged() {
@@ -148,28 +185,33 @@ final class AppRouter {
     }
 
     /// More's sections, by the path the web uses for them.
-    static let sections: Set<String> = [
-        "goals", "check-ins", "progress-check", "reports", "memories", "knowledge", "nutrition", "care", "mind", "decisions",
-        "friends", "crews", "inbox", "daily",
-        "awards",
-    ]
+    static let sections: Set<String> = ["care", "mind", "decisions", "friends", "crews", "inbox", "daily"]
 
     func open(_ destination: AppDestination) {
         switch destination {
         case .tab(let tab):
             selectedTab = tab
+        case .plan(let segment):
+            planSegment = segment
+            selectedTab = .plan
+        case .progress(let section):
+            selectedTab = .progress
+            openProgress = section
+        case .coachContext(let page):
+            selectedTab = .coach
+            coachContext = page
         case .settings:
             selectedTab = .more
             showsSettings = true
         case .trainingDay(let day):
-            selectedTab = .training
+            open(.plan(.training))
             openTrainingDay = day
         case .startWorkout(let day):
-            selectedTab = .training
+            open(.plan(.training))
             startsWorkout = true
             openTrainingDay = day
         case .nextWorkout(let start):
-            selectedTab = .training
+            open(.plan(.training))
             opensNextWorkout = start
         case .section(let id):
             selectedTab = .more
@@ -179,9 +221,8 @@ final class AppRouter {
             openDecision = id
             openSection = "decisions"
         case .checkIn(let mood):
-            selectedTab = .more
             checkInMood = mood
-            openSection = "check-ins"
+            showsCheckInFlow = true
         case .checkInFlow:
             showsCheckInFlow = true
         case .weeklyReview:
@@ -209,9 +250,8 @@ final class AppRouter {
         case .muscle(let id):
             openMuscle = id
         case .goal(let id):
-            selectedTab = .more
             openGoal = id
-            openSection = "goals"
+            open(.progress(.goals))
         case .askCoach(let draft):
             selectedTab = .coach
             coachDraft = draft
@@ -241,11 +281,13 @@ final class AppRouter {
     ///     khepri://check-ins?mood=4 → today's check-in, mood set
     ///     khepri://training/next/start → today's workout, started
     ///     khepri://exercises/push-up → the push-up, as a sheet
-    ///     khepri://goals/<id>      → More → Goals → that goal
+    ///     khepri://nutrition       → Plan → Meals
+    ///     khepri://goals/<id>      → Progress → Goals → that goal
+    ///     khepri://memories        → Coach, with Memories over it
     ///     khepri://weekly          → the weekly review, as a sheet
     ///     /app/first-week/review   → the first-week review, as a sheet
     ///     /app/chat/…              → Coach tab (a web path from the server)
-    ///     /app/progress            → More → Progress check
+    ///     /app/progress            → Progress → Progress check
     static func destination(for url: URL) -> AppDestination? {
         let parts: [String]
         if url.scheme == "khepri" {
@@ -254,7 +296,7 @@ final class AppRouter {
             parts = url.pathComponents.filter { $0 != "/" }.drop { $0 == "app" }.map { $0 }
             // The web's /app/progress is the progress-check page, where its
             // reminder leads; the Progress tab is the web's /app/insights.
-            if parts.first == "progress" { return .section("progress-check") }
+            if parts.first == "progress" { return .progress(.progressCheck) }
         } else {
             return nil
         }
@@ -271,7 +313,7 @@ final class AppRouter {
 
     private static func destination(forPath parts: [String]) -> AppDestination? {
         // khepri://training/<plan>/<day>[/start]: the plan id is
-        // informational; the Training tab always shows the newest version.
+        // informational; the Plan tab always shows the newest version.
         if parts.first == "training", parts.count >= 2, parts[1] == "next" {
             return .nextWorkout(start: parts.count == 3 && parts[2] == "start")
         }
@@ -306,14 +348,18 @@ final class AppRouter {
         return switch parts.first {
         case nil, "today": .tab(.today)
         case "chat", "coach": .tab(.coach)
-        case "training", "workouts", "exercises", "activity": .tab(.training)
+        case "plan": .tab(.plan)
+        case "training", "workouts", "exercises", "activity": .plan(.training)
+        case "nutrition": .plan(.meals)
+        case "check-ins": .checkInFlow
         case "insights", "fitness", "progress": .tab(.progress)
         case "settings": .settings
         case "weekly": .weeklyReview
         case "horizon": .horizon
         case "more": .tab(.more)
         case let id? where sections.contains(id): .section(id)
-        default: nil
+        case let id?: ProgressSection(rawValue: id).map(AppDestination.progress)
+            ?? CoachContextPage(rawValue: id).map(AppDestination.coachContext)
         }
     }
 

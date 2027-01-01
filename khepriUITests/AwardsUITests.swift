@@ -23,7 +23,7 @@ final class AwardsUITests: XCTestCase {
         XCTAssertEqual(try unseen(token).count, 0, "the account must start with nothing to celebrate")
         let app = launchSignedIn(email: email, password: password)
 
-        openTab(app, "Training")
+        openPlan(app, "Training")
         tap(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Monday'")).firstMatch)
         tap(app.buttons["Start Workout"])
         XCTAssertTrue(app.staticTexts["Goblet Squat"].waitForExistence(timeout: 15))

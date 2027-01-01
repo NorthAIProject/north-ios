@@ -331,6 +331,28 @@
         }
       }
     },
+    "Account & settings" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuenta y ajustes"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conta e configurações"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conta e definições"
+          }
+        }
+      }
+    },
     "Add to Today" : {
       "localizations" : {
         "es" : {
@@ -393,6 +415,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Assistentes de IA"
+          }
+        }
+      }
+    },
+    "All settings" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos los ajustes"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todas as configurações"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todas as definições"
           }
         }
       }
@@ -507,6 +551,28 @@
         }
       }
     },
+    "Check-in history" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Historial de registros"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Histórico de registros"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Histórico de registos"
+          }
+        }
+      }
+    },
     "Choose a Photo" : {
       "localizations" : {
         "es" : {
@@ -547,6 +613,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Claude ou ChatGPT: inicia sessão"
+          }
+        }
+      }
+    },
+    "Coach, connections, language, privacy" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entrenador, conexiones, idioma, privacidad"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Treinador, conexões, idioma, privacidade"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Treinador, ligações, idioma, privacidade"
           }
         }
       }
@@ -683,6 +771,28 @@
         }
       }
     },
+    "Daily post" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Publicación del día"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Post do dia"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Publicação do dia"
+          }
+        }
+      }
+    },
     "Each day's weight" : {
       "localizations" : {
         "es" : {
@@ -793,6 +903,28 @@
         }
       }
     },
+    "Follow a training plan and its week shows here." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sigue un plan de entrenamiento y su semana aparecerá aquí."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siga um plano de treino e a semana dele aparece aqui."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segue um plano de treino e a semana dele aparece aqui."
+          }
+        }
+      }
+    },
     "How you feel today, on training days and rest days alike." : {
       "localizations" : {
         "es" : {
@@ -881,6 +1013,28 @@
         }
       }
     },
+    "Look back, pick priorities, set the load" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repasa, elige prioridades y ajusta la carga"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reveja, escolha prioridades e ajuste a carga"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revê, escolhe prioridades e ajusta a carga"
+          }
+        }
+      }
+    },
     "Mark as Done" : {
       "localizations" : {
         "es" : {
@@ -899,6 +1053,72 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Marcar como feito"
+          }
+        }
+      }
+    },
+    "Meals" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comidas"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refeições"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refeições"
+          }
+        }
+      }
+    },
+    "Metric or imperial" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Métrico o imperial"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Métrico ou imperial"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Métrico ou imperial"
+          }
+        }
+      }
+    },
+    "Mood, energy and wins, day by day" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ánimo, energía y logros, día a día"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Humor, energia e vitórias, dia a dia"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Humor, energia e vitórias, dia a dia"
           }
         }
       }
@@ -1189,6 +1409,28 @@
         }
       }
     },
+    "One short read a day" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una lectura breve al día"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma leitura curta por dia"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma leitura curta por dia"
+          }
+        }
+      }
+    },
     "Only reminders about your own day. Nothing promotional." : {
       "localizations" : {
         "es" : {
@@ -1255,6 +1497,28 @@
         }
       }
     },
+    "Photos, measurements and how they change" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotos, medidas y cómo cambian"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotos, medidas e como mudam"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotos, medidas e como mudam"
+          }
+        }
+      }
+    },
     "plan %@–%@" : {
       "localizations" : {
         "es" : {
@@ -1317,6 +1581,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mudança de plano"
+          }
+        }
+      }
+    },
+    "Plan the week" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planificar la semana"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planejar a semana"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planear a semana"
           }
         }
       }
@@ -1453,6 +1739,28 @@
         }
       }
     },
+    "Reflection" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reflexión"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reflexão"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reflexão"
+          }
+        }
+      }
+    },
     "Reminders cannot reach your Lock Screen until you allow notifications for Rumosol in iPhone Settings." : {
       "localizations" : {
         "es" : {
@@ -1515,6 +1823,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estimativa aproximada a partir de uma fotografia"
+          }
+        }
+      }
+    },
+    "Saved for later, to sort" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardado para ordenar después"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvo para organizar depois"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardado para organizar depois"
           }
         }
       }
@@ -1713,6 +2043,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Séries por semana"
+          }
+        }
+      }
+    },
+    "Small groups that keep each other going" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grupos pequeños que se animan entre sí"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grupos pequenos que se motivam"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grupos pequenos que se motivam"
+          }
+        }
+      }
+    },
+    "Social" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Social"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Social"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Social"
           }
         }
       }
@@ -2069,6 +2443,28 @@
         }
       }
     },
+    "Water, sleep, habits and reminders" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agua, sueño, hábitos y recordatorios"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Água, sono, hábitos e lembretes"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Água, sono, hábitos e lembretes"
+          }
+        }
+      }
+    },
     "Week before" : {
       "localizations" : {
         "es" : {
@@ -2223,6 +2619,116 @@
         }
       }
     },
+    "What reaches you, and when" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qué te llega y cuándo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que você recebe e quando"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que recebes e quando"
+          }
+        }
+      }
+    },
+    "What Rumosol reads and writes" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo que Rumosol lee y escribe"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que o Rumosol lê e escreve"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que o Rumosol lê e escreve"
+          }
+        }
+      }
+    },
+    "What the coach knows" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo que sabe el entrenador"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que o treinador sabe"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que o treinador sabe"
+          }
+        }
+      }
+    },
+    "What you are working towards" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo que quieres lograr"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que você quer alcançar"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que queres alcançar"
+          }
+        }
+      }
+    },
+    "What you chose, and how it turned out" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo que elegiste y cómo salió"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que você escolheu e como foi"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que escolheste e como correu"
+          }
+        }
+      }
+    },
     "Where This Lift Has Been" : {
       "localizations" : {
         "es" : {
@@ -2263,6 +2769,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Para onde vai este exercício"
+          }
+        }
+      }
+    },
+    "Where your training is heading" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hacia dónde va tu entrenamiento"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para onde vai o seu treino"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para onde vai o teu treino"
+          }
+        }
+      }
+    },
+    "Who you follow, and your invite link" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A quién sigues y tu enlace de invitación"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quem você segue e seu link de convite"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quem segues e a tua ligação de convite"
           }
         }
       }
@@ -2329,6 +2879,94 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Funciona com assistentes de IA compatíveis com MCP. É opcional; revoga uma ligação aqui a qualquer momento."
+          }
+        }
+      }
+    },
+    "Your plan" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu plan"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu plano"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O teu plano"
+          }
+        }
+      }
+    },
+    "Your private journal" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu diario privado"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu diário privado"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O teu diário privado"
+          }
+        }
+      }
+    },
+    "Your weeks, written up by the coach" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus semanas, resumidas por el entrenador"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suas semanas, resumidas pelo treinador"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As tuas semanas, resumidas pelo treinador"
+          }
+        }
+      }
+    },
+    "Your workouts, your meals and the week ahead, in one place." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus entrenos, tus comidas y la semana que viene, en un solo lugar."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seus treinos, suas refeições e a semana que vem, em um só lugar."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os teus treinos, as tuas refeições e a semana que aí vem, num só lugar."
           }
         }
       }
@@ -32207,28 +32845,6 @@
         }
       }
     },
-    "Plan the Week" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Planificar la semana"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Planejar a semana"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Planear a semana"
-          }
-        }
-      }
-    },
     "Plan This Week" : {
       "localizations" : {
         "es" : {
@@ -45680,28 +46296,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O teu plano dizia %@"
-          }
-        }
-      }
-    },
-    "Your plan, each workout, and a reminder before it starts." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tu plan, cada entreno y un recordatorio antes de que empiece."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seu plano, cada treino e um lembrete antes de começar."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O teu plano, cada treino e um lembrete antes de começar."
           }
         }
       }

@@ -20,8 +20,7 @@ final class FriendsUITests: XCTestCase {
         }
         let app = launchSignedIn(email: email, password: password)
 
-        openTab(app, "More")
-        tap(app.buttons["Friends"])
+        openRow(app, "More", "more-friends")
         XCTAssertTrue(app.navigationBars["Friends"].waitForExistence(timeout: 15))
         XCTAssertTrue(app.buttons["Share Your Invite Link"].waitForExistence(timeout: 15))
         XCTAssertTrue(named("Leo", in: app).waitForExistence(timeout: 10), "the inviter is not listed")

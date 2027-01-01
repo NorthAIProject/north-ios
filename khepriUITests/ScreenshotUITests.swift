@@ -47,7 +47,8 @@ final class ScreenshotUITests: XCTestCase {
         // The thread hides the navigation bar; the header has its own Back.
         tap(app.buttons["Back"])
 
-        go(app, "Training")
+        go(app, "Plan")
+        tap(app.segmentedControls.buttons["Training"].firstMatch)
         XCTAssertTrue(app.staticTexts["Lower body"].firstMatch.waitForExistence(timeout: 20))
         try shoot("training")
         tap(labelled(app.buttons, "Lower body"))
@@ -76,8 +77,8 @@ final class ScreenshotUITests: XCTestCase {
         try shoot("training-stats")
         app.navigationBars.buttons.element(boundBy: 0).tap()
 
-        go(app, "More")
-        tap(app.buttons["Goals"])
+        go(app, "Progress")
+        tap(app.buttons["progress-goals"])
         let tenK = labelled(app.buttons, "Run a 10k under an hour")
         XCTAssertTrue(tenK.waitForExistence(timeout: 20))
         try shoot("goals")
@@ -87,12 +88,13 @@ final class ScreenshotUITests: XCTestCase {
         app.navigationBars.buttons.element(boundBy: 0).tap()
         app.navigationBars.buttons.element(boundBy: 0).tap()
 
-        tap(app.buttons["Friends"])
+        go(app, "More")
+        tap(app.buttons["more-friends"])
         XCTAssertTrue(labelled(app.descendants(matching: .any), "7-Day Streak").waitForExistence(timeout: 20))
         try shoot("friends")
         app.navigationBars.buttons.element(boundBy: 0).tap()
 
-        tap(app.buttons["Crews"])
+        tap(app.buttons["more-crews"])
         tap(labelled(app.buttons, env["SHOTS_CREW"] ?? "Morning runners"))
         // A crew opens on its chat; the board and its invite are under Challenge.
         let challenge = app.buttons.matching(NSPredicate(format: "label == %@", "Challenge"))

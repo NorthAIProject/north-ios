@@ -31,8 +31,7 @@ final class HorizonUITests: XCTestCase {
 
         let app = launchSignedIn(email: email, password: password)
         dismissSavePassword(app)
-        openTab(app, "More")
-        tap(app.buttons["Horizon"])
+        openRow(app, "Progress", "insights-horizon")
         XCTAssertTrue(app.navigationBars["Horizon"].waitForExistence(timeout: 20), "Horizon did not open")
 
         let slider = app.sliders["Day to look at"]

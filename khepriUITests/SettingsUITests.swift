@@ -18,8 +18,7 @@ final class SettingsUITests: XCTestCase {
 
         let app = launchSignedIn(email: email, password: password)
 
-        openTab(app, "More")
-        tap(app.buttons["Settings"])
+        openRow(app, "More", "more-settings")
         attach(app, "01-settings")
 
         // Coaching style and tone, saved and read back from the server.

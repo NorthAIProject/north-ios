@@ -126,6 +126,32 @@ extension XCTestCase {
         XCTFail("no tappable \(name) tab", file: file, line: line)
     }
 
+    /// Opens one of a tab's rows by its identifier, scrolling to it first: a
+    /// lazy list has no row below the fold in its tree.
+    @MainActor
+    func openRow(_ app: XCUIApplication, _ tab: String, _ id: String, file: StaticString = #filePath, line: UInt = #line) {
+        openTab(app, tab, file: file, line: line)
+        let row = app.buttons[id].firstMatch
+        _ = row.waitForExistence(timeout: 5)
+        for _ in 0..<6 where !(row.exists && row.isHittable) { app.swipeUp() }
+        tap(row, file: file, line: line)
+    }
+
+    /// What the coach knows: Memories or Knowledge, over the Coach tab.
+    @MainActor
+    func openCoachContext(_ app: XCUIApplication, _ page: String, file: StaticString = #filePath, line: UInt = #line) {
+        openTab(app, "Coach", file: file, line: line)
+        tap(app.buttons["coach-context"], file: file, line: line)
+        tap(app.segmentedControls.buttons[page].firstMatch, file: file, line: line)
+    }
+
+    /// Plan, on one of its segments.
+    @MainActor
+    func openPlan(_ app: XCUIApplication, _ segment: String, file: StaticString = #filePath, line: UInt = #line) {
+        openTab(app, "Plan", file: file, line: line)
+        tap(app.segmentedControls.buttons[segment].firstMatch, file: file, line: line)
+    }
+
     @MainActor
     func type(_ element: XCUIElement, _ text: String, file: StaticString = #filePath, line: UInt = #line) {
         XCTAssertTrue(element.waitForExistence(timeout: 15), "missing \(element)", file: file, line: line)

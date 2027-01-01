@@ -30,8 +30,7 @@ final class ProgressUITests: XCTestCase {
         app.navigationBars.buttons.element(boundBy: 0).tap()
 
         // The two connections, from Settings.
-        openTab(app, "More")
-        tap(app.buttons["Settings"])
+        openRow(app, "More", "more-settings")
         tap(app.buttons["Apple Health"])
         XCTAssertTrue(app.switches["Sync Apple Health"].waitForExistence(timeout: 10))
         attach(app, "03-health")

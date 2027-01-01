@@ -17,7 +17,7 @@ final class TrainingUITests: XCTestCase {
 
         let app = launchSignedIn(email: email, password: password)
 
-        openTab(app, "Training")
+        openPlan(app, "Training")
         XCTAssertTrue(app.staticTexts["Strength base"].waitForExistence(timeout: 15))
         attach(app, "01-plan")
 

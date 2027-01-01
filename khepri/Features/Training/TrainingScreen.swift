@@ -2,103 +2,54 @@ import NorthAPI
 import NorthKit
 import SwiftUI
 
-/// The Training tab: this week's sessions, then the plan being followed day
-/// by day, each marked done this week or next as the server counts them.
+/// Plan → Training: this week's sessions, then the plan being followed day by
+/// day, each marked done this week or next as the server counts them.
 struct TrainingScreen: View {
-    @State private var store = TrainingStore(timeZone: { AppTimeZone.current })
-    @State private var path: [DayRoute] = []
+    let store: TrainingStore
     @State private var creating = false
     @State private var editingWeek = false
     @State private var importing = false
-    @Environment(AppRouter.self) private var router
-    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
-        NavigationStack(path: $path) {
-            content
-                .navigationTitle("Training")
-                .toolbar {
-                    ToolbarItem(placement: .primaryAction) {
-                        Menu {
-                            NavigationLink(value: DayRoute.library) {
-                                Label("Exercise Library", systemImage: "books.vertical")
-                            }
-                            NavigationLink(value: DayRoute.muscles) {
-                                Label("Muscles This Week", systemImage: "figure.stand")
-                            }
-                            NavigationLink(value: DayRoute.history) {
-                                Label("Activity History", systemImage: "clock.arrow.circlepath")
-                            }
-                            if !store.otherPlans.isEmpty {
-                                Menu("Follow Another Plan", systemImage: "arrow.triangle.swap") {
-                                    ForEach(store.otherPlans, id: \.id) { other in
-                                        Button(other.name) { Task { await store.follow(other.id) } }
-                                    }
+        content
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Menu {
+                        NavigationLink(value: DayRoute.library) {
+                            Label("Exercise Library", systemImage: "books.vertical")
+                        }
+                        NavigationLink(value: DayRoute.muscles) {
+                            Label("Muscles This Week", systemImage: "figure.stand")
+                        }
+                        NavigationLink(value: DayRoute.history) {
+                            Label("Activity History", systemImage: "clock.arrow.circlepath")
+                        }
+                        if !store.otherPlans.isEmpty {
+                            Menu("Follow Another Plan", systemImage: "arrow.triangle.swap") {
+                                ForEach(store.otherPlans, id: \.id) { other in
+                                    Button(other.name) { Task { await store.follow(other.id) } }
                                 }
                             }
-                            Button("New Plan", systemImage: "plus") { creating = true }
-                            Button("Import Plan", systemImage: "doc.badge.plus") { importing = true }
-                        } label: {
-                            Label("Training Options", systemImage: "ellipsis.circle")
                         }
+                        Button("New Plan", systemImage: "plus") { creating = true }
+                        Button("Import Plan", systemImage: "doc.badge.plus") { importing = true }
+                    } label: {
+                        Label("Training Options", systemImage: "ellipsis.circle")
                     }
                 }
-                .navigationDestination(for: DayRoute.self) { route in
-                    switch route {
-                    case .day(let index): DayView(store: store, dayIndex: index)
-                    case .session(let planID, let index, let weekday):
-                        DayView(store: store, dayIndex: index, planID: planID, scheduledWeekday: weekday)
-                    case .library: ExerciseLibrary(service: store.service)
-                    case .muscles: MusclesScreen()
-                    case .formCheck: FormCheckScreen()
-                    case .history: ActivityHistoryScreen()
-                    }
-                }
-                .refreshable { await store.load() }
-                .sheet(isPresented: $creating) {
-                    IntakeSheet(service: store.service) { plan in
-                        Task { await store.show(plan) }
-                    }
-                }
-                .sheet(isPresented: $editingWeek) {
-                    WeekEditorSheet(store: store)
-                }
-                .sheet(isPresented: $importing) {
-                    PlanImportSheet(expecting: .workout)
-                }
-        }
-        .task { await store.load() }
-        .onChange(of: scenePhase) { _, phase in
-            if phase == .active { Task { await store.load() } }
-        }
-        // A plan imported here or from Nutrition, or anything else saved: the
-        // server follows an imported plan, so it is the one load shows.
-        .onChange(of: router.dataVersion) { Task { await store.load() } }
-        // Back from a day, possibly from finishing its workout: the server
-        // now counts that day done, so read the plan again.
-        .onChange(of: path) { old, new in
-            if new.isEmpty, !old.isEmpty { Task { await store.load() } }
-        }
-        // A reminder's Start Workout, or a khepri://training link, lands here.
-        .onChange(of: router.openTrainingDay, initial: true) { _, day in
-            guard let day else { return }
-            router.openTrainingDay = nil
-            path = [.day(day)]
-        }
-        // Start Today's Workout names no day; the week decides which is
-        // next, and the plan's own days when there is no week.
-        .onChange(of: [router.opensNextWorkout != nil, store.plan != nil], initial: true) {
-            guard let start = router.opensNextWorkout, let plan = store.plan else { return }
-            router.opensNextWorkout = nil
-            if let next = store.week?.next {
-                router.startsWorkout = start
-                path = [.session(planID: next.planId, dayIndex: next.dayIndex, weekday: next.weekday)]
-                return
             }
-            guard let day = plan.nextDayIndex else { return }
-            router.startsWorkout = start
-            path = [.day(day)]
-        }
+            .refreshable { await store.load() }
+            .sheet(isPresented: $creating) {
+                IntakeSheet(service: store.service) { plan in
+                    Task { await store.show(plan) }
+                }
+            }
+            .sheet(isPresented: $editingWeek) {
+                WeekEditorSheet(store: store)
+            }
+            .sheet(isPresented: $importing) {
+                PlanImportSheet(expecting: .workout)
+            }
     }
 
     @ViewBuilder
@@ -124,7 +75,7 @@ struct TrainingScreen: View {
                     .northProminentButton()
                 Button("Import a Plan") { importing = true }
             }
-            .anchorGuidedTour(.training)
+            .anchorGuidedTour(.plan)
         case .ready:
             if let plan = store.plan {
                 PlanOverview(plan: plan, week: store.week, notice: store.notice) { editingWeek = true }
@@ -173,7 +124,7 @@ private struct PlanOverview: View {
                     }
                 }
                 .padding(.vertical, 4)
-                .anchorGuidedTour(.training)
+                .anchorGuidedTour(.plan)
             }
 
             Section(week == nil ? String(localized: "Days") : String(localized: "Plan Days")) {

@@ -25,8 +25,7 @@ final class DailyPostUITests: XCTestCase {
         }
         let app = launchSignedIn(email: email, password: password)
 
-        openTab(app, "More")
-        tap(app.buttons["Daily Post"])
+        openRow(app, "More", "more-daily")
         XCTAssertTrue(app.staticTexts[title].waitForExistence(timeout: 15), "today's post did not show")
         XCTAssertTrue(app.staticTexts["AI-written"].exists || app.otherElements["Written by AI"].exists
             || app.staticTexts["Written by AI"].exists, "the AI badge is missing")

@@ -92,10 +92,10 @@ struct QuickAddSheet: View {
                     .disabled(trackerName.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
                 Section("More") {
-                    open("Food", systemImage: "fork.knife", .section("nutrition"))
-                    open("Check-in", systemImage: "face.smiling", .section("check-ins"))
+                    open("Food", systemImage: "fork.knife", .plan(.meals))
+                    open("Check-in", systemImage: "face.smiling", .checkInFlow)
                     open("Sleep", systemImage: "bed.double", .section("care"))
-                    open("Workout", systemImage: "figure.strengthtraining.traditional", .tab(.training))
+                    open("Workout", systemImage: "figure.strengthtraining.traditional", .plan(.training))
                 }
                 if let error = store.actionError {
                     Section { Text(error).foregroundStyle(.red) }

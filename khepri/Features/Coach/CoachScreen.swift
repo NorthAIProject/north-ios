@@ -21,34 +21,33 @@ struct CoachScreen: View {
     }
 
     var body: some View {
+        @Bindable var router = router
         NavigationStack(path: $path) {
-            ScrollViewReader { proxy in
-                Group {
-                    if aiConsent.choice == .declined {
-                        AIOffView()
-                    } else if isLoading && conversations.isEmpty {
-                        ProgressView()
-                    } else if conversations.isEmpty {
-                        empty
-                    } else {
-                        list
-                    }
+            Group {
+                if aiConsent.choice == .declined {
+                    AIOffView()
+                } else if isLoading && conversations.isEmpty {
+                    ProgressView()
+                } else if conversations.isEmpty {
+                    empty
+                } else {
+                    list
                 }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(Color(.systemGroupedBackground))
-                // Rumosol's mark stands where the title was, as in the thread.
-                .safeAreaInset(edge: .top, spacing: 0) {
-                    CoachHeader(
-                        activity: isLoading && conversations.isEmpty ? .catchingUp : .ready,
-                        canvas: Color(.systemGroupedBackground),
-                        anchorsTour: true,
-                        onLeading: {
-                            guard let first = conversations.first else { return }
-                            withAnimation { proxy.scrollTo(first.id, anchor: .top) }
-                        },
-                        onNew: { reflection in Task { await start(reflection: reflection) } }
-                    )
-                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Color(.systemGroupedBackground))
+            // Rumosol's mark stands where the title was, as in the thread.
+            .safeAreaInset(edge: .top, spacing: 0) {
+                CoachHeader(
+                    activity: isLoading && conversations.isEmpty ? .catchingUp : .ready,
+                    canvas: Color(.systemGroupedBackground),
+                    leadingSystemImage: "brain",
+                    leadingLabel: "What the coach knows",
+                    leadingIdentifier: "coach-context",
+                    anchorsTour: true,
+                    onLeading: { router.coachContext = .memories },
+                    onNew: { reflection in Task { await start(reflection: reflection) } }
+                )
             }
             .navigationTitle("Coach")
             .toolbarVisibility(.hidden, for: .navigationBar)
@@ -64,6 +63,7 @@ struct CoachScreen: View {
                 Text(loadError ?? "")
             }
         }
+        .sheet(item: $router.coachContext) { CoachContextSheet(page: $0) }
         .task { await load() }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { Task { await load() } }

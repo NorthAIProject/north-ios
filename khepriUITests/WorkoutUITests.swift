@@ -16,7 +16,7 @@ final class WorkoutUITests: XCTestCase {
         let token = try Server.logIn(email: email, password: password)
         let app = launchSignedIn(email: email, password: password)
 
-        openTab(app, "Training")
+        openPlan(app, "Training")
         tap(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Monday'")).firstMatch)
         tap(app.buttons["Start Workout"])
 

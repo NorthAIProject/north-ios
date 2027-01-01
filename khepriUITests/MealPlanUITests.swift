@@ -21,10 +21,7 @@ final class MealPlanUITests: XCTestCase {
         }
         let app = launchSignedIn(email: email, password: password)
 
-        openTab(app, "More")
-        let nutrition = app.buttons["Nutrition"]
-        for _ in 0..<6 where !nutrition.isHittable { app.swipeUp() }
-        tap(nutrition)
+        openPlan(app, "Meals")
         tap(app.buttons["Plans"])
         tap(app.buttons["meal-plans.build"])
 
