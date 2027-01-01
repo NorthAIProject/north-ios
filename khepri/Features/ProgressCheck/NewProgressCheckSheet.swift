@@ -1,287 +1,232 @@
 import NorthAPI
 import NorthKit
-import PhotosUI
 import SwiftUI
-import UIKit
 
-/// A new progress check: a photo per pose beside the last one, then the date
-/// and the numbers. Photos and numbers save together, and either alone is a
-/// check.
+/// A new progress check in two steps: the numbers, with BMI and the tape
+/// estimate worked out as they are typed, then the photos. Either half alone
+/// is a check.
 struct NewProgressCheckSheet: View {
     let store: ProgressCheckStore
+    let lock: ProgressPhotoLock
+    /// The saved check's id, for its result to open.
+    let onSaved: (String) -> Void
+
     @Environment(\.dismiss) private var dismiss
     @Environment(AppRouter.self) private var router
+    @State private var model: NewCheckModel
+    @State private var addingPhotos = false
+    @State private var showsMore = false
+    @FocusState private var focus: ProgressCheckDraft.Field?
 
-    @State private var photos: ProgressPhotos = [:]
-    @State private var draft = ProgressCheckDraft()
-    @State private var saving = false
-    @State private var error: String?
-    @State private var estimating = false
-    @State private var estimate: ProgressCheckDraft.EstimateOutcome?
-    @State private var estimateError: String?
+    init(store: ProgressCheckStore, lock: ProgressPhotoLock, onSaved: @escaping (String) -> Void) {
+        self.store = store
+        self.lock = lock
+        self.onSaved = onSaved
+        _model = State(initialValue: NewCheckModel(store: store))
+    }
 
     var body: some View {
         NavigationStack {
-            Form {
-                Section {
-                    ForEach(ProgressPose.allCases) { pose in
-                        ProgressPoseSlot(
-                            pose: pose, last: store.list?.lastPhotos[pose], photo: $photos[pose]
-                        ) { message in
-                            error = message
-                        }
+            numbers
+                .navigationTitle("New check")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Cancel") { dismiss() }.disabled(model.isBusy)
                     }
-                } header: {
-                    Text("Photos")
-                } footer: {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("Front and side photos make a complete check; back is optional. Every number is optional too.")
-                        Label("Your photos are private. Only you can see them.", systemImage: "lock")
+                    ToolbarItemGroup(placement: .keyboard) {
+                        Spacer()
+                        Button("Done") { focus = nil }
                     }
                 }
-                if let assist = store.assist, assist.available, let provider = assist.providerLabel {
-                    estimateSection(provider: provider, own: assist.ownProvider)
+                .navigationDestination(isPresented: $addingPhotos) {
+                    NewCheckPhotos(model: model, last: store.list?.lastPhotos ?? [:], lock: lock, save: save)
                 }
-                measurementsSection
-                if let error {
-                    ErrorRow(error)
-                }
+        }
+        .interactiveDismissDisabled(model.isBusy || model.hasContent)
+    }
+
+    private var numbers: some View {
+        Form {
+            Section {
+                DatePicker("Date", selection: $model.draft.measuredOn, in: ...Date.now, displayedComponents: .date)
+                if let error = model.dateError { FieldProblem(error) }
+                field(.height)
+                field(.weight)
+            } header: {
+                Text("Step \(1) of \(2)")
             }
-            .navigationTitle("New check")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
+            Section {
+                Picker("Tape equation", selection: $model.draft.equation) {
+                    if model.draft.equation == nil {
+                        Text("Choose one").tag(TapeEquation?.none)
+                    }
+                    ForEach(TapeEquation.allCases) { equation in
+                        Text(equation.title).tag(Optional(equation))
+                    }
                 }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(saving ? "Saving…" : "Save check") { Task { await save() } }
-                        .disabled(!canSave)
-                        .accessibilityIdentifier("progress-save")
-                }
+                .accessibilityIdentifier("progress-equation")
+                ForEach(model.draft.tapeFields) { field($0) }
+            } footer: {
+                Text("Estimates body fat from tape measurements. Each equation uses different ones.")
             }
-            .interactiveDismissDisabled(saving || !photos.isEmpty || draft.hasMeasurement)
+            Section {
+                DisclosureGroup("More measurements", isExpanded: $showsMore) {
+                    ForEach(model.draft.moreFields) { field($0) }
+                }
+                .accessibilityIdentifier("progress-more")
+            } footer: {
+                Text("Optional. Chest also shapes the figure on Today.")
+            }
+            live
+            Section {
+                if let message = model.message { ErrorRow(message) }
+                Button("Continue to photos") {
+                    if soundNumbers() { addingPhotos = true }
+                }
+                .accessibilityIdentifier("progress-next")
+                SaveButton(title: "Save numbers only", model: model) { await save(.numbers) }
+                    .accessibilityIdentifier("progress-save")
+            } footer: {
+                Text("A wellness estimate, not a medical scan or a diagnosis.")
+            }
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .disabled(model.isBusy)
+    }
+
+    /// What the numbers say so far. The tape is a range from the start: one
+    /// number would claim more than a tape can.
+    @ViewBuilder private var live: some View {
+        let soFar = model.draft.live(model.person)
+        if soFar.bmi != nil || soFar.waistToHeight != nil || model.person.ageGate != nil {
+            Section {
+                if let bmi = soFar.bmi {
+                    LabeledContent("BMI", value: ProgressCheckText.tenths(bmi))
+                }
+                if let ratio = soFar.waistToHeight {
+                    LabeledContent("Waist to height", value: ProgressCheckText.hundredths(ratio))
+                }
+                if let tape = soFar.tapePercent {
+                    let range = LiveComposition.tapeRange(tape, equation: model.draft.equation)
+                    LabeledContent(
+                        "Body fat by tape",
+                        value: ProgressCheckText.percentRange(range.lowerBound, range.upperBound)
+                    )
+                    .accessibilityIdentifier("progress-live-tape")
+                }
+            } footer: {
+                if let gate = ProgressCheckText.ageGate(model.person.ageGate) { Text(gate) }
+            }
+            .monospacedDigit()
         }
     }
 
-    private var canSave: Bool {
-        !saving && !estimating && draft.invalidFields.isEmpty && (!photos.isEmpty || draft.hasMeasurement)
+    private func field(_ field: ProgressCheckDraft.Field) -> some View {
+        MeasurementField(
+            field: field, unit: field.isMass ? model.draft.units.weightUnit : model.draft.units.lengthUnit,
+            onFile: onFile(field), problem: model.fieldErrors[field],
+            text: Binding(
+                get: { model.draft.values[field] ?? "" },
+                set: { model.draft.values[field] = $0; model.edited(field) }
+            )
+        )
+        .focused($focus, equals: field)
     }
 
-    /// The provider is named before anything is sent.
-    private func estimateSection(provider: String, own: Bool) -> some View {
-        Section {
-            Button {
-                Task { await runEstimate() }
-            } label: {
-                Label(estimating ? "Estimating…" : "Estimate from photos", systemImage: "sparkles")
-            }
-            .disabled(estimating || saving || (photos[.front] == nil && photos[.side] == nil))
-            .accessibilityIdentifier("progress-estimate")
-            if let estimateError {
-                ErrorRow(estimateError)
-            }
-            if let estimate {
-                ProgressEstimateNote(outcome: estimate)
-            }
-        } footer: {
-            Text(own
-                ? "Sends these photos to \(provider), on your own key, to estimate waist, hips and chest. Nothing is saved until you save the check."
-                : "Sends these photos to \(provider) to estimate waist, hips and chest. Nothing is saved until you save the check.")
+    /// The number on file is a hint, never a value: filled in, it would come
+    /// back rounded from inches and read as typed today.
+    private func onFile(_ field: ProgressCheckDraft.Field) -> String {
+        let units = model.draft.units
+        switch field {
+        case .height: return model.person.heightCm.map { ProgressCheckText.number(units.length($0)) } ?? ""
+        case .weight: return model.person.weightKg.map { ProgressCheckText.number(units.plottedWeight($0)) } ?? ""
+        default: return ""
         }
     }
 
-    private var measurementsSection: some View {
-        Section {
-            DatePicker("Date", selection: $draft.measuredOn, in: ...Date.now, displayedComponents: .date)
-            ForEach(ProgressCheckDraft.Field.allCases) { field in
-                HStack {
-                    Text(field.title)
-                    // No placeholder: the unit beside the field already says
-                    // what goes in it.
-                    TextField(field.title, text: Binding(get: { draft.values[field] ?? "" }, set: { draft.values[field] = $0 }),
-                              prompt: Text(verbatim: ""))
-                        .keyboardType(.decimalPad)
-                        .multilineTextAlignment(.trailing)
-                        .accessibilityIdentifier("progress-\(field.rawValue)")
-                    Text(field.unit).foregroundStyle(.secondary)
-                }
-                .foregroundStyle(draft.invalidFields.contains(field) ? .red : .primary)
-            }
-        } header: {
-            Text("Measurements")
-        } footer: {
-            Text("Waist: at the navel, relaxed, tape level.")
-        }
+    private func soundNumbers() -> Bool {
+        focus = nil
+        guard !model.numbersAreSound() else { return true }
+        showProblem()
+        return false
     }
 
-    private func runEstimate() async {
-        estimating = true
-        defer { estimating = false }
-        do {
-            let result = try await store.estimate(photos)
-            estimate = draft.apply(result.estimate)
-            estimateError = nil
-        } catch {
-            estimate = nil
-            estimateError = error.localizedDescription
-        }
+    /// Takes the person to the first field that has to be put right.
+    private func showProblem() {
+        let wrong = model.fieldErrors
+        guard !wrong.isEmpty || model.dateError != nil else { return }
+        addingPhotos = false
+        if model.draft.moreFields.contains(where: { wrong[$0] != nil }) { showsMore = true }
+        focus = ([.height, .weight] + model.draft.tapeFields + model.draft.moreFields).first { wrong[$0] != nil }
     }
 
-    private func save() async {
-        saving = true
-        defer { saving = false }
-        do {
-            try await store.save(draft, photos: photos)
-            // Today's figure takes its shape from the new check.
-            router.dataChanged()
-            dismiss()
-        } catch {
-            self.error = error.localizedDescription
-        }
+    private func save(_ what: NewCheckModel.Saving) async {
+        focus = nil
+        guard let check = await model.save(what) else { return showProblem() }
+        await store.include(check)
+        // Today's figure takes its shape from the new check.
+        router.dataChanged()
+        onSaved(check.id)
+        dismiss()
     }
 }
 
-/// What an estimate did, under its button. Labelled an estimate every time:
-/// the person is about to save these numbers as theirs.
-private struct ProgressEstimateNote: View {
-    let outcome: ProgressCheckDraft.EstimateOutcome
+/// A button that keeps its place while the check is being saved.
+struct SaveButton: View {
+    let title: LocalizedStringKey
+    let model: NewCheckModel
+    let action: () async -> Void
+
+    var body: some View {
+        Button { Task { await action() } } label: {
+            switch model.phase {
+            case .editing: Text(title)
+            case .reading: HStack { ProgressView(); Text("Reading the photos…") }
+            case .saving: HStack { ProgressView(); Text("Saving…") }
+            }
+        }
+        .disabled(model.isBusy)
+    }
+}
+
+private struct FieldProblem: View {
+    let text: String
+    init(_ text: String) { self.text = text }
+
+    var body: some View {
+        Text(text).font(.caption).foregroundStyle(NorthColor.destructive)
+    }
+}
+
+private struct MeasurementField: View {
+    let field: ProgressCheckDraft.Field
+    let unit: String
+    let onFile: String
+    let problem: String?
+    @Binding var text: String
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("Estimate, not a measurement · \(ProgressCheckText.confidence(outcome.confidence))")
-                .font(.subheadline.weight(.medium))
-            if !outcome.notes.isEmpty {
-                Text(outcome.notes).font(.subheadline)
-            }
-            Group {
-                if outcome.filled > 0 {
-                    Text("Empty fields were filled in. Check them against a tape if you can, then save.")
-                } else if outcome.kept == 0 {
-                    Text("Nothing could be estimated from these photos.")
-                }
-                if outcome.kept > 0 {
-                    Text("Numbers you had already entered were kept.")
-                }
-            }
-            .font(.caption)
-            .foregroundStyle(.secondary)
-        }
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("progress-estimate-note")
-    }
-}
-
-/// One pose: the last photo for comparison, and the new one. A tap offers
-/// the library or the camera; the photo is shrunk to a JPEG before it is
-/// kept, which also drops its location.
-private struct ProgressPoseSlot: View {
-    let pose: ProgressPose
-    let last: Components.Schemas.ProgressPhoto?
-    @Binding var photo: Data?
-    let onError: (String) -> Void
-
-    /// The longest side a photo is sent at, as the web sends it.
-    static let longestSide: CGFloat = 1600
-
-    @State private var choosing = false
-    @State private var browsing = false
-    @State private var picked: PhotosPickerItem?
-    @State private var shooting = false
-    @State private var preparing = false
-
-    var body: some View {
-        HStack(spacing: 12) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(pose.title).font(.body.weight(.medium))
-                if !pose.isRequired {
-                    Text("Optional").font(.caption).foregroundStyle(.secondary)
+            let layout = typeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout())
+            layout {
+                Text(field.title)
+                HStack {
+                    TextField(field.title, text: $text, prompt: Text(verbatim: onFile))
+                        .keyboardType(.decimalPad)
+                        .multilineTextAlignment(typeSize.isAccessibilitySize ? .leading : .trailing)
+                        .accessibilityLabel("\(field.title), \(unit)")
+                        .accessibilityHint(problem ?? field.help ?? "")
+                        .accessibilityIdentifier("progress-\(field.rawValue)")
+                    Text(unit).foregroundStyle(.secondary).accessibilityHidden(true)
                 }
             }
-            Spacer()
-            frame(caption: "Last") {
-                if let last {
-                    ProgressPhotoThumbnail(url: last.url)
-                } else {
-                    placeholder("No earlier photo", systemImage: nil)
-                }
+            if let help = field.help {
+                Text(help).font(.caption).foregroundStyle(.secondary)
             }
-            Button {
-                choosing = true
-            } label: {
-                frame(caption: "Now") {
-                    if let photo, let image = UIImage(data: photo) {
-                        Image(uiImage: image)
-                            .resizable()
-                            .scaledToFill()
-                            .clipShape(.rect(cornerRadius: NorthRadius.small))
-                    } else {
-                        placeholder(preparing ? "Preparing…" : "Take or choose", systemImage: "camera")
-                    }
-                }
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("pose-\(pose.rawValue)")
+            if let problem { FieldProblem(problem) }
         }
-        .confirmationDialog(pose.title, isPresented: $choosing) {
-            Button("Photo Library") { browsing = true }
-            if UIImagePickerController.isSourceTypeAvailable(.camera) {
-                Button("Take Photo") { shooting = true }
-            }
-            if photo != nil {
-                Button("Remove Photo", role: .destructive) { photo = nil }
-            }
-        }
-        .photosPicker(isPresented: $browsing, selection: $picked, matching: .images)
-        .onChange(of: picked) { _, item in
-            guard let item else { return }
-            Task { await read(item) }
-        }
-        .fullScreenCover(isPresented: $shooting) {
-            CameraCapture { image in
-                shooting = false
-                guard let image else { return }
-                Task { await keep(ImportFile.photo(image, name: pose.rawValue, longestSide: Self.longestSide)) }
-            }
-            .ignoresSafeArea()
-        }
-    }
-
-    private func frame(caption: LocalizedStringKey, @ViewBuilder content: () -> some View) -> some View {
-        VStack(spacing: 2) {
-            content().frame(width: 60, height: 80)
-            Text(caption).font(.caption2).foregroundStyle(.secondary)
-        }
-    }
-
-    private func placeholder(_ text: LocalizedStringKey, systemImage: String?) -> some View {
-        RoundedRectangle(cornerRadius: NorthRadius.small)
-            .strokeBorder(
-                .secondary.opacity(0.4),
-                style: StrokeStyle(lineWidth: 1, dash: systemImage == nil ? [] : [4])
-            )
-            .overlay {
-                VStack(spacing: 2) {
-                    if let systemImage { Image(systemName: systemImage) }
-                    Text(text).font(.caption2).multilineTextAlignment(.center)
-                }
-                .foregroundStyle(.secondary)
-                .padding(4)
-            }
-    }
-
-    private func read(_ item: PhotosPickerItem) async {
-        defer { picked = nil }
-        preparing = true
-        guard let data = try? await item.loadTransferable(type: Data.self) else {
-            preparing = false
-            return onError(String(localized: "That photo couldn't be read."))
-        }
-        await keep(ImportFile.photo(data: data, name: pose.rawValue, longestSide: Self.longestSide))
-    }
-
-    private func keep(_ file: ImportFile?) async {
-        preparing = false
-        guard let file else { return onError(String(localized: "That photo couldn't be read.")) }
-        photo = file.data
     }
 }

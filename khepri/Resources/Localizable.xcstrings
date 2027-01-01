@@ -265,6 +265,28 @@
         }
       }
     },
+    "*BMI cannot tell muscle from fat. Waist to height and the trend say more." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "*El IMC no distingue músculo de grasa. La cintura respecto a la altura y la tendencia dicen más."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "*O IMC não distingue músculo de gordura. A cintura em relação à altura e a tendência dizem mais."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "*O IMC não distingue músculo de gordura. A cintura em relação à altura e a tendência dizem mais."
+          }
+        }
+      }
+    },
     "A muscle that assists a lift counts as part of a set, planned and done alike. Sets per Muscle counts main muscles only, so its numbers differ." : {
       "localizations" : {
         "es" : {
@@ -283,6 +305,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Um músculo que ajuda num exercício conta como parte de uma série, tanto no planeado como no feito. Séries por músculo conta apenas os músculos principais, por isso os números são diferentes."
+          }
+        }
+      }
+    },
+    "A wellness estimate, not a medical scan or a diagnosis." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una estimación de bienestar, no una prueba médica ni un diagnóstico."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma estimativa de bem-estar, não um exame médico nem um diagnóstico."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma estimativa de bem-estar, não um exame médico nem um diagnóstico."
           }
         }
       }
@@ -331,6 +375,28 @@
         }
       }
     },
+    "Add scan" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadir escáner"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar exame"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar exame"
+          }
+        }
+      }
+    },
     "Add to Today" : {
       "localizations" : {
         "es" : {
@@ -353,6 +419,28 @@
         }
       }
     },
+    "Add your date of birth" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadir tu fecha de nacimiento"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar sua data de nascimento"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar a tua data de nascimento"
+          }
+        }
+      }
+    },
     "Adding…" : {
       "localizations" : {
         "es" : {
@@ -371,6 +459,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A adicionar…"
+          }
+        }
+      }
+    },
+    "Adjusted to a height of 1.8 m" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustado a una altura de 1,8 m"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustado a uma altura de 1,8 m"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustado a uma altura de 1,8 m"
           }
         }
       }
@@ -419,6 +529,50 @@
         }
       }
     },
+    "Another method" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otro método"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outro método"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outro método"
+          }
+        }
+      }
+    },
+    "Ask the coach" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preguntar al coach"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perguntar ao coach"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perguntar ao coach"
+          }
+        }
+      }
+    },
     "Ask your AI assistant about your goals, check-ins and training." : {
       "localizations" : {
         "es" : {
@@ -441,6 +595,28 @@
         }
       }
     },
+    "At the navel, relaxed, tape level." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A la altura del ombligo, relajado, con la cinta nivelada."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na altura do umbigo, relaxado, com a fita nivelada."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À altura do umbigo, descontraído, com a fita nivelada."
+          }
+        }
+      }
+    },
     "Balance" : {
       "localizations" : {
         "es" : {
@@ -459,6 +635,160 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Equilíbrio"
+          }
+        }
+      }
+    },
+    "Best angle" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mejor ángulo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melhor ângulo"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melhor ângulo"
+          }
+        }
+      }
+    },
+    "Bigger box" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recuadro más grande"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caixa maior"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caixa maior"
+          }
+        }
+      }
+    },
+    "BMI" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IMC"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IMC"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IMC"
+          }
+        }
+      }
+    },
+    "Body fat" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grasa corporal"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gordura corporal"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gordura corporal"
+          }
+        }
+      }
+    },
+    "Body fat and BMI categories are for people aged 18 and over, so they are not shown." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La grasa corporal y las categorías de IMC son para mayores de 18 años, así que no se muestran."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A gordura corporal e as categorias de IMC são para maiores de 18 anos, então não aparecem."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A gordura corporal e as categorias de IMC são para maiores de 18 anos, por isso não aparecem."
+          }
+        }
+      }
+    },
+    "Body fat by tape" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grasa corporal con cinta"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gordura corporal com fita"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gordura corporal com fita"
+          }
+        }
+      }
+    },
+    "Body fat is only worked out for adults, so it needs your date of birth." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La grasa corporal solo se calcula para adultos, así que hace falta tu fecha de nacimiento."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A gordura corporal só é calculada para adultos, então é preciso informar sua data de nascimento."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A gordura corporal só é calculada para adultos, por isso é precisa a tua data de nascimento."
           }
         }
       }
@@ -529,6 +859,28 @@
         }
       }
     },
+    "Choose one" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige una opción"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha uma opção"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolhe uma opção"
+          }
+        }
+      }
+    },
     "Claude or ChatGPT: sign in" : {
       "localizations" : {
         "es" : {
@@ -569,6 +921,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Liga o teu assistente de IA"
+          }
+        }
+      }
+    },
+    "Continue to photos" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar con las fotos"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar para as fotos"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar para as fotografias"
           }
         }
       }
@@ -683,6 +1057,116 @@
         }
       }
     },
+    "Delete all photos" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar todas las fotos"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excluir todas as fotos"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apagar todas as fotografias"
+          }
+        }
+      }
+    },
+    "Delete all progress photos?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Eliminar todas las fotos de progreso?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excluir todas as fotos de progresso?"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apagar todas as fotografias de progresso?"
+          }
+        }
+      }
+    },
+    "Delete this scan?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Eliminar este escáner?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excluir este exame?"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apagar este exame?"
+          }
+        }
+      }
+    },
+    "Down" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abajo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para baixo"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para baixo"
+          }
+        }
+      }
+    },
+    "Drag the box over your face. It is painted into the photo itself before anything is sent." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrastra el recuadro sobre tu cara. Queda pintado en la propia foto antes de enviar nada."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arraste a caixa para cima do seu rosto. Ela fica pintada na própria foto antes de qualquer envio."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrasta a caixa para cima da tua cara. Fica pintada na própria fotografia antes de qualquer envio."
+          }
+        }
+      }
+    },
     "Each day's weight" : {
       "localizations" : {
         "es" : {
@@ -727,6 +1211,100 @@
         }
       }
     },
+    "Enter a number from %@ to %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Enter a number from %1$@ to %2$@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escribe un número entre %1$@ y %2$@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digite um número entre %1$@ e %2$@."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduz um número entre %1$@ e %2$@."
+          }
+        }
+      }
+    },
+    "Enter a number." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escribe un número."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digite um número."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduz um número."
+          }
+        }
+      }
+    },
+    "Enter at least one number, or add a photo." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escribe al menos un número o añade una foto."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digite pelo menos um número ou adicione uma foto."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduz pelo menos um número ou junta uma fotografia."
+          }
+        }
+      }
+    },
+    "Estimate and save" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimar y guardar"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimar e salvar"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimar e guardar"
+          }
+        }
+      }
+    },
     "Estimate from a photo · %@" : {
       "localizations" : {
         "es" : {
@@ -745,6 +1323,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estimativa a partir de uma fotografia · %@"
+          }
+        }
+      }
+    },
+    "Estimated body fat" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grasa corporal estimada"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gordura corporal estimada"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gordura corporal estimada"
           }
         }
       }
@@ -771,6 +1371,28 @@
         }
       }
     },
+    "Estimates body fat from tape measurements. Each equation uses different ones." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estima la grasa corporal a partir de medidas con cinta. Cada ecuación usa unas distintas."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estima a gordura corporal a partir de medidas com fita. Cada equação usa medidas diferentes."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estima a gordura corporal a partir de medidas com fita. Cada equação usa medidas diferentes."
+          }
+        }
+      }
+    },
     "Estimates calories and macros from a photo of your plate" : {
       "localizations" : {
         "es" : {
@@ -793,6 +1415,380 @@
         }
       }
     },
+    "Estimating body fat from photos is off because you turned off AI data sharing. You can change this in Settings." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La estimación de grasa corporal con fotos está desactivada porque desactivaste el uso de datos con IA. Puedes cambiarlo en Ajustes."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A estimativa de gordura corporal por foto está desligada porque você desligou o compartilhamento de dados com IA. Você pode mudar isso nos Ajustes."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A estimativa de gordura corporal por fotografia está desligada porque desligaste a partilha de dados com IA. Podes alterar isto nas Definições."
+          }
+        }
+      }
+    },
+    "Estimating sends these photos with your height, weight, equation and pose to %@, on your own key. That provider's terms say how long it keeps them. Your tape measurements are not sent, and Rumosol doesn't keep the photos unless you choose to above." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al estimar se envían estas fotos con tu altura, peso, ecuación y postura a %@, con tu propia clave. Los términos de ese proveedor indican cuánto tiempo las conserva. Tus medidas con cinta no se envían, y Rumosol no guarda las fotos salvo que lo elijas arriba."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ao estimar, estas fotos são enviadas com sua altura, peso, equação e pose para %@, com sua própria chave. Os termos desse provedor dizem por quanto tempo ele as guarda. As medidas com fita não são enviadas, e a Rumosol não guarda as fotos a menos que você escolha acima."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ao estimar, estas fotografias são enviadas com a tua altura, peso, equação e pose para %@, com a tua própria chave. Os termos desse fornecedor dizem durante quanto tempo as guarda. As medidas com fita não são enviadas, e a Rumosol não guarda as fotografias a não ser que o escolhas acima."
+          }
+        }
+      }
+    },
+    "Estimating sends these photos with your height, weight, equation and pose to %@. Your tape measurements are not sent. Rumosol doesn't keep the photos unless you choose to above, and Anthropic normally deletes them within 30 days." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al estimar se envían estas fotos con tu altura, peso, ecuación y postura a %@. Tus medidas con cinta no se envían. Rumosol no guarda las fotos salvo que lo elijas arriba, y Anthropic normalmente las elimina en un plazo de 30 días."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ao estimar, estas fotos são enviadas com sua altura, peso, equação e pose para %@. As medidas com fita não são enviadas. A Rumosol não guarda as fotos a menos que você escolha acima, e a Anthropic normalmente as exclui em até 30 dias."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ao estimar, estas fotografias são enviadas com a tua altura, peso, equação e pose para %@. As medidas com fita não são enviadas. A Rumosol não guarda as fotografias a não ser que o escolhas acima, e a Anthropic normalmente apaga-as no prazo de 30 dias."
+          }
+        }
+      }
+    },
+    "Even, neutral light in front of you." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luz uniforme y neutra delante de ti."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luz uniforme e neutra à sua frente."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luz uniforme e neutra à tua frente."
+          }
+        }
+      }
+    },
+    "Every photo kept with your checks is deleted, with the comparison and the notes written about them. Your numbers stay. This cannot be undone." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se eliminan todas las fotos guardadas con tus registros, con la comparación y las notas escritas sobre ellas. Tus números se quedan. No se puede deshacer."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todas as fotos salvas nos seus registros são excluídas, com a comparação e as notas escritas sobre elas. Seus números ficam. Não dá para desfazer."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todas as fotografias guardadas nos teus registos são apagadas, com a comparação e as notas escritas sobre elas. Os teus números ficam. Não dá para desfazer."
+          }
+        }
+      }
+    },
+    "Fat-free mass index" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Índice de masa libre de grasa"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Índice de massa livre de gordura"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Índice de massa livre de gordura"
+          }
+        }
+      }
+    },
+    "Fitted clothes, so your waist outline shows." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ropa ajustada, para que se vea el contorno de la cintura."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Roupa justa, para mostrar o contorno da cintura."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Roupa justa, para se ver o contorno da cintura."
+          }
+        }
+      }
+    },
+    "Flexed" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En tensión"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contraído"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contraído"
+          }
+        }
+      }
+    },
+    "Flexed checks have their own trend, because flexing changes how photos read." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los registros en tensión tienen su propia tendencia, porque tensar cambia la lectura de las fotos."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os registros em pose contraída têm sua própria tendência, porque contrair muda a leitura das fotos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os registos em pose contraída têm a sua própria tendência, porque contrair muda a leitura das fotografias."
+          }
+        }
+      }
+    },
+    "For comparing later" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para comparar después"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para comparar depois"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para comparar depois"
+          }
+        }
+      }
+    },
+    "For the next photos" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para las próximas fotos"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para as próximas fotos"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para as próximas fotografias"
+          }
+        }
+      }
+    },
+    "From your photos only." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo a partir de tus fotos."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só a partir das suas fotos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só a partir das tuas fotografias."
+          }
+        }
+      }
+    },
+    "From your tape measurements and photos." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A partir de tus medidas con cinta y tus fotos."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A partir das suas medidas com fita e das fotos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A partir das tuas medidas com fita e das fotografias."
+          }
+        }
+      }
+    },
+    "From your tape measurements only. The range is the equation's published error." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo a partir de tus medidas con cinta. El rango es el error publicado de la ecuación."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só a partir das suas medidas com fita. O intervalo é o erro publicado da equação."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só a partir das tuas medidas com fita. O intervalo é o erro publicado da equação."
+          }
+        }
+      }
+    },
+    "Had a DEXA or similar? Add the result as its own point on the trend. It doesn't change your estimates." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Te has hecho una DEXA o algo parecido? Añade el resultado como un punto propio en la tendencia. No cambia tus estimaciones."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fez uma DEXA ou algo parecido? Adicione o resultado como um ponto próprio na tendência. Ele não muda suas estimativas."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fizeste uma DEXA ou algo parecido? Adiciona o resultado como um ponto próprio na tendência. Não altera as tuas estimativas."
+          }
+        }
+      }
+    },
+    "Hard light from above deepens shadows and can make you look leaner." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una luz dura desde arriba marca las sombras y puede hacerte parecer con menos grasa."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma luz dura vinda de cima acentua as sombras e pode fazer você parecer com menos gordura."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma luz dura vinda de cima acentua as sombras e pode fazer-te parecer com menos gordura."
+          }
+        }
+      }
+    },
+    "Hide my face" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocultar mi cara"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esconder meu rosto"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esconder a minha cara"
+          }
+        }
+      }
+    },
     "How you feel today, on training days and rest days alike." : {
       "localizations" : {
         "es" : {
@@ -811,6 +1807,160 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Como te sentes hoje, em dias de treino e de descanso."
+          }
+        }
+      }
+    },
+    "It is removed from your trend. This cannot be undone." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se quita de tu tendencia. No se puede deshacer."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ele é removido da sua tendência. Não dá para desfazer."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "É removido da tua tendência. Não dá para desfazer."
+          }
+        }
+      }
+    },
+    "Just below the larynx, tape sloping slightly down to the front." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Justo debajo de la nuez, con la cinta algo inclinada hacia abajo por delante."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logo abaixo do pomo de Adão, com a fita levemente inclinada para baixo na frente."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logo abaixo da maçã de Adão, com a fita ligeiramente inclinada para baixo à frente."
+          }
+        }
+      }
+    },
+    "Keep these photos" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar estas fotos"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar estas fotos"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar estas fotografias"
+          }
+        }
+      }
+    },
+    "Kept photos are saved privately with this check, so you can compare later. The photo lock is off on this iPhone." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las fotos que guardes quedan en privado con este registro para compararlas después. El bloqueo de fotos está desactivado en este iPhone."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As fotos que você guardar ficam em privado neste registro, para comparar depois. O bloqueio de fotos está desligado neste iPhone."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As fotografias que guardares ficam em privado neste registo, para comparares mais tarde. O bloqueio de fotografias está desligado neste iPhone."
+          }
+        }
+      }
+    },
+    "Kept photos are saved privately with this check, so you can compare later. This app locks them on this iPhone." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las fotos que guardes quedan en privado con este registro para compararlas después. Esta app las bloquea en este iPhone."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As fotos que você guardar ficam em privado neste registro, para comparar depois. Este app as bloqueia neste iPhone."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As fotografias que guardares ficam em privado neste registo, para comparares mais tarde. Esta app bloqueia-as neste iPhone."
+          }
+        }
+      }
+    },
+    "Kind of scan" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tipo de escáner"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tipo de exame"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tipo de exame"
+          }
+        }
+      }
+    },
+    "last known" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "último conocido"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "último conhecido"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "último conhecido"
           }
         }
       }
@@ -859,6 +2009,50 @@
         }
       }
     },
+    "Latest check" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Último registro"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Último registro"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Último registo"
+          }
+        }
+      }
+    },
+    "Lean mass" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masa magra"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Massa magra"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Massa magra"
+          }
+        }
+      }
+    },
     "Learn More" : {
       "localizations" : {
         "es" : {
@@ -877,6 +2071,116 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Saber mais"
+          }
+        }
+      }
+    },
+    "Left" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Izquierda"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para a esquerda"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para a esquerda"
+          }
+        }
+      }
+    },
+    "Lock photos on this iPhone" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloquear las fotos en este iPhone"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloquear as fotos neste iPhone"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloquear as fotografias neste iPhone"
+          }
+        }
+      }
+    },
+    "Loose clothing hides your outline." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ropa holgada oculta tu contorno."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A roupa larga esconde seu contorno."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A roupa larga esconde o teu contorno."
+          }
+        }
+      }
+    },
+    "Low confidence" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confianza baja"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confiança baixa"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confiança baixa"
+          }
+        }
+      }
+    },
+    "Low for most people. Talk to a professional before aiming here." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bajo para la mayoría. Habla con un profesional antes de buscarlo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baixo para a maioria das pessoas. Fale com um profissional antes de mirar aqui."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baixo para a maioria das pessoas. Fala com um profissional antes de apontares para aqui."
           }
         }
       }
@@ -903,6 +2207,94 @@
         }
       }
     },
+    "Middle" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Punto medio"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ponto médio"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ponto médio"
+          }
+        }
+      }
+    },
+    "Moderate confidence" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confianza moderada"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confiança moderada"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confiança moderada"
+          }
+        }
+      }
+    },
+    "Moderate to high confidence" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confianza de moderada a alta"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confiança moderada a alta"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confiança moderada a alta"
+          }
+        }
+      }
+    },
+    "More measurements" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Más medidas"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mais medidas"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mais medidas"
+          }
+        }
+      }
+    },
     "Morning check-in" : {
       "localizations" : {
         "es" : {
@@ -921,6 +2313,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Registo da manhã"
+          }
+        }
+      }
+    },
+    "Move box" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover el recuadro"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover a caixa"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover a caixa"
           }
         }
       }
@@ -947,6 +2361,72 @@
         }
       }
     },
+    "Narrowest waist" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cintura más estrecha"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cintura mais estreita"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cintura mais estreita"
+          }
+        }
+      }
+    },
+    "Narrows the range" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afina el rango"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estreita o intervalo"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estreita o intervalo"
+          }
+        }
+      }
+    },
+    "No body fat was guessed, and nothing was saved." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha supuesto ninguna grasa corporal ni se ha guardado nada."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma gordura corporal foi adivinhada e nada foi salvo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não se adivinhou nenhuma gordura corporal e nada foi guardado."
+          }
+        }
+      }
+    },
     "No estimate" : {
       "localizations" : {
         "es" : {
@@ -965,6 +2445,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sem estimativa"
+          }
+        }
+      }
+    },
+    "No face was found. Check that the box covers yours." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se encontró ninguna cara. Comprueba que el recuadro cubre la tuya."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum rosto foi encontrado. Confira se a caixa cobre o seu."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi encontrada nenhuma cara. Confirma que a caixa cobre a tua."
           }
         }
       }
@@ -1035,6 +2537,50 @@
         }
       }
     },
+    "No tape" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin cinta"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem fita"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem fita"
+          }
+        }
+      }
+    },
+    "No tape equation was chosen for this check, so there is no body fat estimate." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se eligió ecuación de cinta para este registro, así que no hay estimación de grasa corporal."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma equação de fita foi escolhida neste registro, então não há estimativa de gordura corporal."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi escolhida uma equação de fita neste registo, por isso não há estimativa de gordura corporal."
+          }
+        }
+      }
+    },
     "Not available yet. It will show up here by itself." : {
       "localizations" : {
         "es" : {
@@ -1053,6 +2599,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ainda não está disponível. Vai aparecer aqui sem fazeres nada."
+          }
+        }
+      }
+    },
+    "Not enough to estimate body fat. A tape estimate needs your height, neck and waist, and the female equation also needs the narrowest waist and hips." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay datos suficientes para estimar la grasa corporal. Con cinta hacen falta altura, cuello y cintura, y la ecuación femenina también la cintura más estrecha y la cadera."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não há dados suficientes para estimar a gordura corporal. Com fita são necessários altura, pescoço e cintura, e a equação feminina também precisa da cintura mais estreita e do quadril."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não chega para estimar a gordura corporal. Com fita são precisos altura, pescoço e cintura, e a equação feminina também precisa da cintura mais estreita e da anca."
           }
         }
       }
@@ -1097,6 +2665,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nada planeado nem treinado nesta semana."
+          }
+        }
+      }
+    },
+    "Nothing to show here yet. Each check that has this number adds a point." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay nada que mostrar. Cada registro con este número añade un punto."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda não há nada para mostrar. Cada registro com este número acrescenta um ponto."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda não há nada para mostrar. Cada registo com este número acrescenta um ponto."
           }
         }
       }
@@ -1211,6 +2801,28 @@
         }
       }
     },
+    "Only the estimate is saved. Rumosol doesn't keep the photos." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo se guarda la estimación. Rumosol no guarda las fotos."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só a estimativa é salva. A Rumosol não guarda as fotos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só a estimativa é guardada. A Rumosol não guarda as fotografias."
+          }
+        }
+      }
+    },
     "Only your most trained lifts have a line here, and this one is not among them yet." : {
       "localizations" : {
         "es" : {
@@ -1233,6 +2845,94 @@
         }
       }
     },
+    "Opens the result" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre el resultado"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre o resultado"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre o resultado"
+          }
+        }
+      }
+    },
+    "Optional. Chest also shapes the figure on Today." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opcional. El pecho también da forma a la figura de Hoy."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opcional. O peito também dá forma à figura de Hoje."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opcional. O peito também dá forma à figura de Hoje."
+          }
+        }
+      }
+    },
+    "Phone upright at chest height, about 2 m away." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teléfono vertical a la altura del pecho, a unos 2 m."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celular na vertical na altura do peito, a cerca de 2 m."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telemóvel na vertical à altura do peito, a cerca de 2 m."
+          }
+        }
+      }
+    },
+    "Photos can only be estimated for today. Use today's date, or save the numbers only." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las fotos solo se pueden estimar para hoy. Usa la fecha de hoy o guarda solo los números."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As fotos só podem ser estimadas para hoje. Use a data de hoje ou salve só os números."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As fotografias só podem ser estimadas para hoje. Usa a data de hoje ou guarda só os números."
+          }
+        }
+      }
+    },
     "Photos of food can't be read right now. Describe what you ate in Log Food instead." : {
       "localizations" : {
         "es" : {
@@ -1251,6 +2951,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Agora não é possível ler fotografias de comida. Descreve o que comeste em Registar comida."
+          }
+        }
+      }
+    },
+    "Photos you add here are kept privately with this check, so you can compare later. You can delete them at any time." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las fotos que añadas aquí se guardan en privado con este registro para compararlas después. Puedes eliminarlas cuando quieras."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As fotos que você adicionar aqui ficam salvas em privado neste registro, para comparar depois. Você pode excluí-las quando quiser."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As fotografias que juntares aqui ficam guardadas em privado neste registo, para comparares mais tarde. Podes apagá-las quando quiseres."
           }
         }
       }
@@ -1387,6 +3109,28 @@
         }
       }
     },
+    "Pose" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Postura"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pose"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pose"
+          }
+        }
+      }
+    },
     "Protein %lld g · Carbs %lld g · Fat %lld g" : {
       "localizations" : {
         "es" : {
@@ -1405,6 +3149,56 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Proteína %1$lld g · Hidratos %2$lld g · Gordura %3$lld g"
+          }
+        }
+      }
+    },
+    "Read by %@, which gave %@ from the photos alone." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Read by %1$@, which gave %2$@ from the photos alone."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leído por %1$@, que dio %2$@ solo con las fotos."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lido por %1$@, que deu %2$@ só com as fotos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lido por %1$@, que deu %2$@ só com as fotografias."
+          }
+        }
+      }
+    },
+    "Reading the photos…" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leyendo las fotos…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lendo as fotos…"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A ler as fotografias…"
           }
         }
       }
@@ -1453,6 +3247,50 @@
         }
       }
     },
+    "Relaxed" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En reposo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relaxado"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descontraído"
+          }
+        }
+      }
+    },
+    "Relaxed is best. Flexed photos read leaner, so the two are kept on separate trends." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mejor en reposo. En tensión se aparenta menos grasa, así que cada postura tiene su propia tendencia."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relaxado é melhor. Contraído aparenta menos gordura, então cada pose tem sua própria tendência."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descontraído é melhor. Contraído parece ter menos gordura, por isso cada pose tem a sua própria tendência."
+          }
+        }
+      }
+    },
     "Reminders cannot reach your Lock Screen until you allow notifications for Rumosol in iPhone Settings." : {
       "localizations" : {
         "es" : {
@@ -1497,6 +3335,50 @@
         }
       }
     },
+    "Retake photos" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repetir las fotos"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tirar outras fotos"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tirar outras fotografias"
+          }
+        }
+      }
+    },
+    "Right" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Derecha"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para a direita"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para a direita"
+          }
+        }
+      }
+    },
     "Rough estimate from a photo" : {
       "localizations" : {
         "es" : {
@@ -1515,6 +3397,94 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estimativa aproximada a partir de uma fotografia"
+          }
+        }
+      }
+    },
+    "Same time of day and same pose as last time." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A la misma hora del día y en la misma postura que la última vez."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No mesmo horário e na mesma pose da última vez."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À mesma hora do dia e na mesma pose da última vez."
+          }
+        }
+      }
+    },
+    "Save numbers only" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar solo los números"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvar só os números"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar só os números"
+          }
+        }
+      }
+    },
+    "Save without an estimate" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar sin estimación"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvar sem estimativa"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar sem estimativa"
+          }
+        }
+      }
+    },
+    "Scan" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escáner"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exame"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exame"
           }
         }
       }
@@ -1559,6 +3529,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Digitalizar refeição"
+          }
+        }
+      }
+    },
+    "Scans" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escáneres"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exames"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exames"
           }
         }
       }
@@ -1625,6 +3617,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Envia a fotografia para %@, com a tua própria chave, para estimar calorias e macros. O Rumosol não guarda a fotografia e nada é registado até a adicionares."
+          }
+        }
+      }
+    },
+    "Set a passcode on this iPhone to use the photo lock." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configura un código en este iPhone para usar el bloqueo de fotos."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Defina um código neste iPhone para usar o bloqueio de fotos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Define um código neste iPhone para usares o bloqueio de fotografias."
           }
         }
       }
@@ -1717,6 +3731,94 @@
         }
       }
     },
+    "Show as a table" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver como tabla"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver como tabela"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver como tabela"
+          }
+        }
+      }
+    },
+    "Show photos" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar las fotos"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar as fotos"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar as fotografias"
+          }
+        }
+      }
+    },
+    "Show your progress photos." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar tus fotos de progreso."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar suas fotos de progresso."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar as tuas fotografias de progresso."
+          }
+        }
+      }
+    },
+    "Smaller box" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recuadro más pequeño"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caixa menor"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caixa menor"
+          }
+        }
+      }
+    },
     "Something off? Say so, like “the rice was 200 g”." : {
       "localizations" : {
         "es" : {
@@ -1735,6 +3837,144 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alguma coisa errada? Diz, por exemplo: “o arroz tinha 200 g”."
+          }
+        }
+      }
+    },
+    "Step %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Step %1$lld of %2$lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paso %1$lld de %2$lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passo %1$lld de %2$lld"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passo %1$lld de %2$lld"
+          }
+        }
+      }
+    },
+    "Stretch" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tramo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trecho"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Troço"
+          }
+        }
+      }
+    },
+    "Tape %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cinta %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fita %@"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fita %@"
+          }
+        }
+      }
+    },
+    "Tape equation" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ecuación de la cinta"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Equação da fita métrica"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Equação da fita métrica"
+          }
+        }
+      }
+    },
+    "Tape only" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo cinta"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só fita"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só fita"
+          }
+        }
+      }
+    },
+    "That check was not found." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se encontró ese registro."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esse registro não foi encontrado."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esse registo não foi encontrado."
           }
         }
       }
@@ -1783,6 +4023,28 @@
         }
       }
     },
+    "The camera angle is too steep." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El ángulo de la cámara es demasiado inclinado."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O ângulo da câmera é inclinado demais."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O ângulo da câmara é demasiado inclinado."
+          }
+        }
+      }
+    },
     "The heaviest set you have done for each number of reps, over everything logged." : {
       "localizations" : {
         "es" : {
@@ -1805,6 +4067,276 @@
         }
       }
     },
+    "The light came from behind you." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La luz venía de detrás."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A luz vinha de trás."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A luz vinha de trás."
+          }
+        }
+      }
+    },
+    "The light was dim." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Había poca luz."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Havia pouca luz."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Havia pouca luz."
+          }
+        }
+      }
+    },
+    "The narrowest point between ribs and navel." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El punto más estrecho entre las costillas y el ombligo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O ponto mais estreito entre as costelas e o umbigo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O ponto mais estreito entre as costelas e o umbigo."
+          }
+        }
+      }
+    },
+    "The photo could not be confirmed to show an adult." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido confirmar que la foto muestre a una persona adulta."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível confirmar que a foto mostra um adulto."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível confirmar que a fotografia mostra um adulto."
+          }
+        }
+      }
+    },
+    "The photo doesn't show a body." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La foto no muestra un cuerpo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A foto não mostra um corpo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A fotografia não mostra um corpo."
+          }
+        }
+      }
+    },
+    "The photo is blurry." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La foto está borrosa."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A foto está desfocada."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A fotografia está desfocada."
+          }
+        }
+      }
+    },
+    "The photo is too bright." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La foto tiene demasiada luz."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A foto tem luz demais."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A fotografia tem luz a mais."
+          }
+        }
+      }
+    },
+    "The photo is too dark." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La foto está demasiado oscura."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A foto está escura demais."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A fotografia está demasiado escura."
+          }
+        }
+      }
+    },
+    "The photos and the tape agree." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las fotos y la cinta coinciden."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As fotos e a fita concordam."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As fotografias e a fita concordam."
+          }
+        }
+      }
+    },
+    "The photos and the tape disagree" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las fotos y la cinta no coinciden"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As fotos e a fita não concordam"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As fotografias e a fita não concordam"
+          }
+        }
+      }
+    },
+    "The photos can't be read well enough." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las fotos no se pueden leer lo bastante bien."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não é possível ler as fotos bem o bastante."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não é possível ler as fotografias suficientemente bem."
+          }
+        }
+      }
+    },
+    "The tape suggests %@ and the photos suggest %@. The range covers both. Tape tension, light and where you carry fat can all cause this." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "The tape suggests %1$@ and the photos suggest %2$@. The range covers both. Tape tension, light and where you carry fat can all cause this."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La cinta indica %1$@ y las fotos %2$@. El rango cubre ambos. Puede deberse a la tensión de la cinta, la luz o dónde acumulas grasa."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A fita sugere %1$@ e as fotos %2$@. O intervalo cobre os dois. A tensão da fita, a luz e onde você acumula gordura podem causar isso."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A fita sugere %1$@ e as fotografias %2$@. O intervalo cobre os dois. A tensão da fita, a luz e o sítio onde acumulas gordura podem causar isto."
+          }
+        }
+      }
+    },
     "The trend is read over the last eight weeks and needs six sessions in the last six weeks." : {
       "localizations" : {
         "es" : {
@@ -1823,6 +4355,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A tendência é lida nas últimas oito semanas e precisa de seis sessões nas últimas seis semanas."
+          }
+        }
+      }
+    },
+    "There is more than one person in the photo." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hay más de una persona en la foto."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Há mais de uma pessoa na foto."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Há mais de uma pessoa na fotografia."
+          }
+        }
+      }
+    },
+    "These photos can't be used for an estimate" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estas fotos no sirven para una estimación"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estas fotos não servem para uma estimativa"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estas fotografias não servem para uma estimativa"
           }
         }
       }
@@ -2047,6 +4623,94 @@
         }
       }
     },
+    "Turn off the photo lock." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desactivar el bloqueo de fotos."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desligar o bloqueio de fotos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desligar o bloqueio de fotografias."
+          }
+        }
+      }
+    },
+    "Under %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menos de %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abaixo de %@"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abaixo de %@"
+          }
+        }
+      }
+    },
+    "Underwater weighing" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesaje bajo el agua"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesagem subaquática"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesagem debaixo de água"
+          }
+        }
+      }
+    },
+    "Up" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arriba"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para cima"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para cima"
+          }
+        }
+      }
+    },
     "Use Another Photo" : {
       "localizations" : {
         "es" : {
@@ -2065,6 +4729,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Usar outra fotografia"
+          }
+        }
+      }
+    },
+    "Waist to height" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cintura respecto a la altura"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cintura em relação à altura"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cintura em relação à altura"
           }
         }
       }
@@ -2109,6 +4795,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Semana anterior: %@"
+          }
+        }
+      }
+    },
+    "Weight at %@ body fat" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peso con un %@ de grasa corporal"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peso com %@ de gordura corporal"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peso com %@ de gordura corporal"
           }
         }
       }
@@ -2223,6 +4931,116 @@
         }
       }
     },
+    "What does my progress check from %@ tell us, and what should I watch next?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Qué nos dice mi registro de progreso del %@ y en qué debería fijarme ahora?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que meu registro de progresso de %@ nos diz, e no que devo prestar atenção agora?"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que nos diz o meu registo de progresso de %@, e a que devo estar atento a seguir?"
+          }
+        }
+      }
+    },
+    "What makes this less certain" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo que lo hace menos seguro"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que torna isso menos certo"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que torna isto menos certo"
+          }
+        }
+      }
+    },
+    "What the photos showed" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo que mostraron las fotos"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que as fotos mostraram"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que as fotografias mostraram"
+          }
+        }
+      }
+    },
+    "What to show" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qué mostrar"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que mostrar"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que mostrar"
+          }
+        }
+      }
+    },
+    "What you measured" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo que mediste"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que você mediu"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que mediste"
+          }
+        }
+      }
+    },
     "Where This Lift Has Been" : {
       "localizations" : {
         "es" : {
@@ -2263,6 +5081,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Para onde vai este exercício"
+          }
+        }
+      }
+    },
+    "Worked out differently from here" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculado de otra forma desde aquí"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculado de outra forma a partir daqui"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculado de outra forma a partir daqui"
+          }
+        }
+      }
+    },
+    "Worked out from the range" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculada a partir del rango"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculada a partir do intervalo"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculada a partir do intervalo"
           }
         }
       }
@@ -17019,28 +19881,6 @@
         }
       }
     },
-    "Empty fields were filled in. Check them against a tape if you can, then save." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se han rellenado los campos vacíos. Compruébalos con una cinta si puedes y luego guarda."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Os campos vazios foram preenchidos. Confira com uma fita métrica se puder e depois salve."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Os campos vazios foram preenchidos. Confirma-os com uma fita métrica se puderes e depois guarda."
-          }
-        }
-      }
-    },
     "End" : {
       "localizations" : {
         "es" : {
@@ -17350,50 +20190,6 @@
         }
       }
     },
-    "Estimate from photos" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Estimar a partir de las fotos"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Estimar a partir das fotos"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Estimar a partir das fotografias"
-          }
-        }
-      }
-    },
-    "Estimate, not a measurement · %@" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Estimación, no una medida · %@"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Estimativa, não uma medição · %@"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Estimativa, não uma medição · %@"
-          }
-        }
-      }
-    },
     "Estimated 1RM" : {
       "localizations" : {
         "es" : {
@@ -17456,28 +20252,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estimado e confirmado"
-          }
-        }
-      }
-    },
-    "Estimating…" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Estimando…"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Estimando…"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A estimar…"
           }
         }
       }
@@ -19661,28 +22435,6 @@
         }
       }
     },
-    "Front and side photos make a complete check; back is optional. Every number is optional too." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Las fotos de frente y de lado completan un registro; la de espalda es opcional. Todas las medidas también son opcionales."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "As fotos de frente e de lado completam um registro; a de costas é opcional. Todas as medidas também são opcionais."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "As fotografias de frente e de lado completam um registo; a de costas é opcional. Todas as medidas também são opcionais."
-          }
-        }
-      }
-    },
     "Full" : {
       "localizations" : {
         "es" : {
@@ -20611,9 +23363,7 @@
         }
       }
     },
-    "High" : {
-
-    },
+    "High" : {},
     "High carb" : {
       "localizations" : {
         "es" : {
@@ -24096,9 +26846,7 @@
         }
       }
     },
-    "Likely" : {
-
-    },
+    "Likely" : {},
     "Limits: %@" : {
       "localizations" : {
         "es" : {
@@ -24121,9 +26869,7 @@
         }
       }
     },
-    "Line" : {
-
-    },
+    "Line" : {},
     "Link Telegram" : {
       "localizations" : {
         "es" : {
@@ -27883,28 +30629,6 @@
         }
       }
     },
-    "No earlier photo" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sin foto anterior"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sem foto anterior"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sem fotografia anterior"
-          }
-        }
-      }
-    },
     "no equipment" : {
       "localizations" : {
         "es" : {
@@ -29096,28 +31820,6 @@
         }
       }
     },
-    "Nothing could be estimated from these photos." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No se pudo estimar nada a partir de estas fotos."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não foi possível estimar nada a partir destas fotos."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não foi possível estimar nada a partir destas fotografias."
-          }
-        }
-      }
-    },
     "Nothing from Apple Health for this window. Connect it in Settings → Connections, and allow this kind of data." : {
       "localizations" : {
         "es" : {
@@ -29818,28 +32520,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Número"
-          }
-        }
-      }
-    },
-    "Numbers you had already entered were kept." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se han mantenido los números que ya habías introducido."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Os números que você já tinha digitado foram mantidos."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Os números que já tinhas introduzido foram mantidos."
           }
         }
       }
@@ -31894,28 +34574,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fotografias"
-          }
-        }
-      }
-    },
-    "Photos, weight and a few measurements on a schedule you choose, the way a trainer would take them. The figure on Today takes its shape from your latest check." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fotos, peso y algunas medidas con la frecuencia que elijas, como las tomaría un entrenador. La figura de Hoy toma la forma de tu último registro."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fotos, peso e algumas medidas na frequência que você escolher, do jeito que um treinador faria. A figura de Hoje ganha a forma do seu último registro."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fotografias, peso e algumas medidas com a frequência que escolheres, como um treinador as tiraria. A figura de Hoje ganha a forma do teu último registo."
           }
         }
       }
@@ -35620,50 +38278,6 @@
         }
       }
     },
-    "Sends these photos to %@ to estimate waist, hips and chest. Nothing is saved until you save the check." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Envía estas fotos a %@ para estimar cintura, cadera y pecho. No se guarda nada hasta que guardes el registro."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Envia estas fotos para %@ para estimar cintura, quadril e peito. Nada é salvo até você salvar o registro."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Envia estas fotografias para %@ para estimar cintura, anca e peito. Nada é guardado até guardares o registo."
-          }
-        }
-      }
-    },
-    "Sends these photos to %@, on your own key, to estimate waist, hips and chest. Nothing is saved until you save the check." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Envía estas fotos a %@, con tu propia clave, para estimar cintura, cadera y pecho. No se guarda nada hasta que guardes el registro."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Envia estas fotos para %@, com sua própria chave, para estimar cintura, quadril e peito. Nada é salvo até você salvar o registro."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Envia estas fotografias para %@, com a tua própria chave, para estimar cintura, anca e peito. Nada é guardado até guardares o registo."
-          }
-        }
-      }
-    },
     "Separate them with commas. Rumosol also keeps them in mind when you chat." : {
       "localizations" : {
         "es" : {
@@ -39270,9 +41884,7 @@
         }
       }
     },
-    "The body figure is the muscles of Z-Anatomy's anatomical model, via hpfrei/body-anatomy-3d-viewer, licensed CC BY-SA 4.0, inside Human Body Base Mesh Male by ferrumiron6, licensed CC BY 4.0, drawn as a translucent body. The figure is licensed CC BY-SA 4.0." : {
-
-    },
+    "The body figure is the muscles of Z-Anatomy's anatomical model, via hpfrei/body-anatomy-3d-viewer, licensed CC BY-SA 4.0, inside Human Body Base Mesh Male by ferrumiron6, licensed CC BY 4.0, drawn as a translucent body. The figure is licensed CC BY-SA 4.0." : {},
     "The briefing reads your sleep, heart rate and today's session, and suggests an easier day when you need one." : {
       "localizations" : {
         "es" : {
@@ -42443,28 +45055,6 @@
         }
       }
     },
-    "Waist: at the navel, relaxed, tape level." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cintura: a la altura del ombligo, relajado, con la cinta nivelada."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cintura: na altura do umbigo, relaxado, com a fita nivelada."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cintura: à altura do umbigo, descontraído, com a fita nivelada."
-          }
-        }
-      }
-    },
     "Waiting for code" : {
       "localizations" : {
         "es" : {
@@ -45552,6 +48142,28 @@
         }
       }
     },
+    "Your lean mass kept the same. A what-if, not a goal." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con la misma masa magra. Es una hipótesis, no un objetivo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantendo a mesma massa magra. É uma hipótese, não uma meta."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantendo a mesma massa magra. É uma hipótese, não um objetivo."
+          }
+        }
+      }
+    },
     "Your library is empty" : {
       "localizations" : {
         "es" : {
@@ -45618,24 +48230,46 @@
         }
       }
     },
-    "Your photos are private. Only you can see them." : {
+    "Your photos" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tus fotos son privadas. Solo tú puedes verlas."
+            "value" : "Tus fotos"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suas fotos são privadas. Só você pode vê-las."
+            "value" : "Suas fotos"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "As tuas fotografias são privadas. Só tu as podes ver."
+            "value" : "As tuas fotografias"
+          }
+        }
+      }
+    },
+    "Your photos are private. Only you can see them. The lock asks for Face ID, Touch ID or your passcode before this app shows them." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus fotos son privadas. Solo tú puedes verlas. El bloqueo pide Face ID, Touch ID o tu código antes de que esta app las muestre."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suas fotos são privadas. Só você pode vê-las. O bloqueio pede Face ID, Touch ID ou seu código antes de este app mostrá-las."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As tuas fotografias são privadas. Só tu as podes ver. O bloqueio pede Face ID, Touch ID ou o teu código antes de esta app as mostrar."
           }
         }
       }
@@ -45724,6 +48358,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O teu perfil"
+          }
+        }
+      }
+    },
+    "Your torso is partly covered." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu torso está cubierto en parte."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu tronco está parcialmente coberto."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O teu tronco está parcialmente tapado."
           }
         }
       }
@@ -45834,6 +48490,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O teu relatório semanal está a ser escrito. Podes planear a semana agora e lê-lo mais tarde em Relatórios."
+          }
+        }
+      }
+    },
+    "Your weight, a tape and photos if you want them, on a schedule you choose. You get a body fat range, never a single number. The figure on Today takes its shape from your latest check." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu peso, una cinta y fotos si quieres, con la frecuencia que elijas. Obtienes un rango de grasa corporal, nunca un solo número. La figura de Hoy toma la forma de tu último registro."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu peso, uma fita métrica e fotos se quiser, na frequência que você escolher. Você recebe um intervalo de gordura corporal, nunca um número só. A figura de Hoje ganha a forma do seu último registro."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O teu peso, uma fita métrica e fotografias se quiseres, com a frequência que escolheres. Recebes um intervalo de gordura corporal, nunca um número só. A figura de Hoje ganha a forma do teu último registo."
           }
         }
       }

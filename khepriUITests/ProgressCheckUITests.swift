@@ -35,22 +35,40 @@ final class ProgressCheckUITests: XCTestCase {
         tap(app.buttons["progress-new"])
         XCTAssertTrue(app.navigationBars["New check"].waitForExistence(timeout: 5))
         attach(app, "02-new-check")
-        for (field, value) in [("waist", "112"), ("hips", "114"), ("chest", "118")] {
+        // Hips and chest are not in the men's equation, so they wait below.
+        for (field, value) in [("waist", "112"), ("neck", "41"), ("hips", "114"), ("chest", "118")] {
+            if field == "hips" {
+                let more = app.buttons["More measurements"].firstMatch
+                for _ in 0..<6 where !more.isHittable { app.swipeUp() }
+                tap(more)
+            }
             let input = app.textFields["progress-\(field)"]
             for _ in 0..<6 where !input.isHittable { app.swipeUp() }
             type(input, value)
         }
         attach(app, "03-new-check-filled")
-        // A tap while the keyboard is still settling can be lost; one retry.
-        let save = app.buttons["progress-save"]
-        tap(save)
-        if !app.navigationBars["New check"].waitForNonExistence(timeout: 4), save.exists {
-            attach(app, "03b-save-retried")
-            tap(save)
-        }
-        let saved = app.descendants(matching: .any)["progress-check"].firstMatch
-        XCTAssertTrue(saved.waitForExistence(timeout: 10), "the saved check is not in the history")
-        attach(app, "04-progress-saved")
+        for _ in 0..<6 where !app.buttons["progress-save"].isHittable { app.swipeUp() }
+        attach(app, "03a-new-check-live")
+        tap(app.buttons["progress-save"])
+        // The result opens by itself, as a range with what it rests on.
+        let range = app.staticTexts["result-range"]
+        XCTAssertTrue(range.waitForExistence(timeout: 15), "the result did not open")
+        XCTAssertTrue(range.label.contains("–"), "body fat is one number: \(range.label)")
+        XCTAssertTrue(app.staticTexts["fat-confidence"].exists)
+        attach(app, "04-result")
+        let slider = app.sliders["target-slider"]
+        for _ in 0..<6 where !slider.isHittable { app.swipeUp() }
+        let weight = app.staticTexts["target-weight"]
+        let before = weight.label
+        slider.adjust(toNormalizedSliderPosition: 0)
+        XCTAssertNotEqual(weight.label, before, "the slider changed nothing")
+        attach(app, "05-result-slider")
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["progress-latest"].firstMatch.waitForExistence(timeout: 10))
+        attach(app, "06-progress-saved")
+        tap(app.buttons["progress-trends"])
+        XCTAssertTrue(app.descendants(matching: .any)["trend-chart"].firstMatch.waitForExistence(timeout: 10))
+        attach(app, "07-trends")
 
         let body = try Server.get("/api/v1/body/current", token: token)
         let waist = (body["morph"] as? [String: Any])?["waist"] as? Double ?? 0
@@ -59,8 +77,91 @@ final class ProgressCheckUITests: XCTestCase {
         openTab(app, "Today")
         scrollToFigure(app)
         sleep(3)
-        attach(app, "05-today-shaped")
-        attachFigure(app, "05-figure-shaped")
+        attach(app, "08-today-shaped")
+        attachFigure(app, "08-figure-shaped")
+    }
+
+    /// Photos against scripts/stub-meal-ai.py, which says how to run it: one
+    /// is read and then dropped, two are refused and nothing is saved.
+    @MainActor
+    func testPhotosAreReadThenDroppedAndRefusedOnesSaveNothing() throws {
+        guard ProcessInfo.processInfo.environment["PROGRESS_PHOTOS"] != nil else {
+            throw XCTSkip("run the server against scripts/stub-meal-ai.py and pass TEST_RUNNER_PROGRESS_PHOTOS=1")
+        }
+        let (app, token) = try signedInAdult()
+        openTab(app, "More")
+        tap(app.buttons["Progress check"].firstMatch)
+        tap(app.buttons["progress-new"])
+        type(app.textFields["progress-waist"], "89")
+        type(app.textFields["progress-neck"], "39.5")
+        app.buttons["Done"].firstMatch.tap()
+        scroll(app, to: app.buttons["progress-next"])
+        tap(app.buttons["progress-next"])
+
+        XCTAssertTrue(app.descendants(matching: .any)["progress-consent"].firstMatch.waitForExistence(timeout: 10)
+            || app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH 'Estimating sends these photos'")).firstMatch.exists)
+        scroll(app, to: app.buttons["pose-front"], up: true)
+        addPhoto(app, "front")
+        attach(app, "10-front-masked")
+        scroll(app, to: app.buttons["pose-side"])
+        addPhoto(app, "side")
+        attach(app, "11-side-masked")
+        scroll(app, to: app.buttons["progress-read"])
+        attach(app, "12-before-reading")
+        tap(app.buttons["progress-read"])
+        XCTAssertTrue(app.buttons["progress-retake"].waitForExistence(timeout: 30), "the refusal is not shown")
+        attach(app, "13-refused")
+        XCTAssertEqual(try checks(token).count, 0, "a refused photo saved a check")
+
+        scroll(app, to: app.buttons["progress-retake"])
+        tap(app.buttons["progress-retake"])
+        scroll(app, to: app.buttons["pose-front"], up: true)
+        addPhoto(app, "front")
+        scroll(app, to: app.buttons["progress-read"])
+        tap(app.buttons["progress-read"])
+        XCTAssertTrue(app.staticTexts["result-range"].waitForExistence(timeout: 30), "the result did not open")
+        attach(app, "14-result-with-photos")
+        let saved = try XCTUnwrap(try checks(token).first)
+        XCTAssertNotNil(saved["photoEstimate"])
+        XCTAssertEqual((saved["photos"] as? [Any])?.count ?? 0, 0, "a photo was kept without being asked")
+    }
+
+    @MainActor
+    private func signedInAdult() throws -> (XCUIApplication, String) {
+        let email = "photos+\(Int(Date().timeIntervalSince1970))@example.com"
+        let password = "Correct-horse-9"
+        let token = try Server.signUp(email: email, password: password)
+        try Server.post("/api/v1/onboarding", token: token, body: [
+            "focusAreas": ["fitness"], "coachingStyle": "direct", "nearTermGoal": "Get stronger"
+        ])
+        try Server.post("/api/v1/calculator/biometrics", token: token, body: [
+            "weightKg": 97, "heightCm": 182, "dateOfBirth": "1990-04-02", "sex": "male"
+        ], method: "PUT")
+        return (launchSignedIn(email: email, password: password), token)
+    }
+
+    private func checks(_ token: String) throws -> [[String: Any]] {
+        try XCTUnwrap(try Server.get("/api/v1/progress/checks", token: token)["checks"] as? [[String: Any]])
+    }
+
+    @MainActor
+    private func scroll(_ app: XCUIApplication, to element: XCUIElement, up: Bool = false) {
+        for _ in 0..<10 where !(element.exists && element.isHittable) {
+            if up { app.swipeDown(velocity: .slow) } else { app.swipeUp(velocity: .slow) }
+        }
+    }
+
+    /// The first photo in the simulator's library, and its preview on screen.
+    @MainActor
+    private func addPhoto(_ app: XCUIApplication, _ pose: String) {
+        tap(app.buttons["pose-\(pose)"])
+        tap(app.buttons["Photo Library"])
+        let photo = app.scrollViews.images.matching(NSPredicate(
+            format: "identifier == 'PXGGridLayout-Info' OR label BEGINSWITH 'Photo,'"
+        )).firstMatch
+        XCTAssertTrue(photo.waitForExistence(timeout: 20), "no photo in the library")
+        photo.tap()
+        XCTAssertTrue(app.buttons["Bigger box"].firstMatch.waitForExistence(timeout: 20), "no preview")
     }
 
     /// The body card sits below the day's cards; scroll until the whole

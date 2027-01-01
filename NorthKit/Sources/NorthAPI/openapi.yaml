@@ -7946,6 +7946,61 @@ paths:
           $ref: '#/components/responses/Unavailable'
         '500':
           $ref: '#/components/responses/InternalError'
+  /progress/checks/body-fat:
+    post:
+      operationId: estimateBodyFat
+      summary: Read an approximate body fat range from photos
+      description: |
+        Multipart with the same front, side and back parts as
+        createProgressCheck, front or side required, and an optional setup part
+        with what is known about the person. Each photo is JPEG, PNG or WebP, at
+        most 3.5 MB. The photos are not stored and go only to the provider
+        GET /progress/assist names. Tape measurements are not accepted here, so
+        the two kinds of evidence stay independent.
+
+        A result with an estimate is kept without its photos. Save the check
+        with its id as photoEstimateId; an estimate nobody saves is deleted
+        after a day. A rejected result keeps nothing: show its retake tips.
+        Refused without a birth date or under 18. Shares the photo-estimate
+        quota.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                setup:
+                  $ref: '#/components/schemas/BodyFatSetup'
+                front:
+                  type: string
+                  format: binary
+                side:
+                  type: string
+                  format: binary
+                back:
+                  type: string
+                  format: binary
+            encoding:
+              setup:
+                contentType: application/json
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BodyFatResult'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+        '500':
+          $ref: '#/components/responses/InternalError'
   /progress/compare:
     post:
       operationId: compareProgressChecks
@@ -8011,6 +8066,87 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ProgressChecks'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+  /progress/photos:
+    delete:
+      operationId: deleteProgressPhotos
+      summary: Delete every kept progress photo, and what models wrote about them
+      description: |
+        Measurements, ranges and dates stay. The comparison, visual cues and
+        estimate notes go with the photos. Answers with the checks as they are
+        now.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProgressChecks'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+  /progress/scans:
+    get:
+      operationId: listBodyScans
+      summary: Body fat from real scans the person entered, newest first
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BodyScans'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    post:
+      operationId: addBodyScan
+      summary: Add a scan as its own dated point
+      description: It changes no estimate, and is never sent to the model that reads photos.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BodyScanInput'
+      responses:
+        '201':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BodyScans'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '500':
+          $ref: '#/components/responses/InternalError'
+  /progress/scans/{scanID}:
+    delete:
+      operationId: deleteBodyScan
+      summary: Delete one scan
+      parameters:
+        - name: scanID
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BodyScans'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '404':
@@ -12064,6 +12200,37 @@ components:
         armCm:
           type: number
           format: double
+        neckCm:
+          type: number
+          format: double
+          description: Just below the larynx, tape sloping slightly down to the front. Both tape equations need it.
+        waistNarrowCm:
+          type: number
+          format: double
+          description: The waist at its narrowest, between ribs and navel. The female equation needs it; waistCm is always at the navel.
+        heightCm:
+          type: number
+          format: double
+          description: Kept with the check so a later change does not rewrite it. Omitted, the height on file is used.
+        equationProfile:
+          type: string
+          description: Which tape equation applies — male, female or skip. Omitted, there is no tape estimate.
+        poseState:
+          type: string
+          description: relaxed or flexed. The two are never put on one trend.
+        estimatedFields:
+          type: array
+          description: |
+            Which of waist, hips and chest a photo filled in and the person did
+            not retype. These never count as tape readings. Send an empty list
+            when there were none: omitted, an assisted check's three numbers are
+            all treated as coming from the photo.
+          items:
+            type: string
+        photoEstimateId:
+          type: string
+          format: uuid
+          description: The estimate from POST /progress/checks/body-fat to save with this check. It can be used once, within a day, and not on a check dated before yesterday. The check takes the pose the photos were read in.
         source:
           type: string
           description: manual (default) or assisted, when the numbers began as a photo estimate the person accepted or edited.
@@ -12118,6 +12285,23 @@ components:
         armCm:
           type: number
           format: double
+        neckCm:
+          type: number
+          format: double
+        waistNarrowCm:
+          type: number
+          format: double
+          description: The waist at its narrowest point.
+        heightCm:
+          type: number
+          format: double
+          description: Height on the day. Absent on checks saved before it was kept.
+        equationProfile:
+          type: string
+          description: male, female or skip, as an open string. Absent when nobody chose.
+        poseState:
+          type: string
+          description: relaxed or flexed, as an open string. Absent when nobody said.
         source:
           type: string
           description: manual or assisted, as an open string.
@@ -12135,6 +12319,186 @@ components:
         createdAt:
           type: string
           format: date-time
+        composition:
+          $ref: '#/components/schemas/BodyComposition'
+        photoEstimate:
+          $ref: '#/components/schemas/PhotoEstimate'
+    BodyScanInput:
+      type: object
+      required: [method, bodyFatPct]
+      properties:
+        scannedOn:
+          type: string
+          format: date
+          description: Defaults to today.
+        method:
+          type: string
+          description: dexa, bod_pod, hydrostatic, mri or other.
+        bodyFatPct:
+          type: number
+          format: double
+          description: 1 to 75.
+    BodyScan:
+      type: object
+      required: [id, scannedOn, method, bodyFatPct]
+      properties:
+        id:
+          type: string
+          format: uuid
+        scannedOn:
+          type: string
+          format: date
+        method:
+          type: string
+          description: dexa, bod_pod, hydrostatic, mri or other, as an open string.
+        bodyFatPct:
+          type: number
+          format: double
+    BodyScans:
+      type: object
+      required: [scans]
+      properties:
+        scans:
+          type: array
+          items:
+            $ref: '#/components/schemas/BodyScan'
+    BodyFatSetup:
+      type: object
+      properties:
+        heightCm:
+          type: number
+          format: double
+        weightKg:
+          type: number
+          format: double
+        equationProfile:
+          type: string
+          description: male, female or skip.
+        poseState:
+          type: string
+          description: relaxed (the default) or flexed. A flexed reading is always limited.
+    PhotoEstimate:
+      type: object
+      required: [id, low, high, quality, lighting, photoCount, visualCues, uncertaintyFactors, providerLabel]
+      description: A body fat range read from photos, which are not stored with it. Show composition.bodyFat as the result; this is what the photos alone said.
+      properties:
+        id:
+          type: string
+          format: uuid
+        low:
+          type: number
+          format: double
+        high:
+          type: number
+          format: double
+        quality:
+          type: string
+          description: usable or limited, as an open string.
+        lighting:
+          type: string
+          description: neutral, harsh_downlight, backlit, dim or unknown, as an open string.
+        photoCount:
+          type: integer
+        visualCues:
+          type: array
+          description: Up to four neutral observations, in the person's language.
+          items:
+            type: string
+        uncertaintyFactors:
+          type: array
+          items:
+            type: string
+        providerLabel:
+          type: string
+        model:
+          type: string
+          description: What read the photos. Mark the trend where it changes. Absent when the provider did not say.
+    BodyFatResult:
+      type: object
+      required: [status, rejectionReasons, retakeTips, providerLabel, ownProvider]
+      properties:
+        status:
+          type: string
+          description: usable, limited or rejected, as an open string.
+        estimate:
+          $ref: '#/components/schemas/PhotoEstimate'
+        rejectionReasons:
+          type: array
+          description: Open strings — too_dark, overexposed, blurry, loose_clothing, torso_obscured, extreme_angle, multiple_subjects, non_adult_or_uncertain, not_body_photo or not_readable. Have a general message for one you do not know, and for none.
+          items:
+            type: string
+        retakeTips:
+          type: array
+          description: Up to three, in the person's language. May be empty.
+          items:
+            type: string
+        providerLabel:
+          type: string
+        ownProvider:
+          type: boolean
+    BodyComposition:
+      type: object
+      description: |
+        What a check's numbers work out to, done again on every read. Anything
+        absent could not be worked out. Wellness estimates, not a medical scan
+        or a diagnosis.
+      properties:
+        bmi:
+          type: number
+          format: double
+        bmiBand:
+          type: string
+          description: underweight, healthy, overweight or obese, as an open string. Absent without a birth date or under 18, because the bands are for adults. Show it in a neutral colour.
+        waistToHeight:
+          type: number
+          format: double
+          description: Waist at the navel over height.
+        tapePct:
+          type: number
+          format: double
+          description: The tape equation's own answer, for a marker beside the range. Never show it without the range, and round it to a whole point as the range is, so the two agree.
+        bodyFat:
+          $ref: '#/components/schemas/BodyFatRange'
+        leanKg:
+          $ref: '#/components/schemas/ValueRange'
+        ffmi:
+          $ref: '#/components/schemas/ValueRange'
+        targetPct:
+          $ref: '#/components/schemas/ValueRange'
+        unavailable:
+          type: string
+          description: birth_date or under_18, as an open string, when that is why there is no body fat.
+    BodyFatRange:
+      type: object
+      required: [low, high, source, confidence]
+      description: An estimated body fat range in whole percentage points. Always shown as a range with its confidence.
+      properties:
+        low:
+          type: number
+          format: double
+        high:
+          type: number
+          format: double
+        source:
+          type: string
+          description: tape, photo or hybrid, as an open string.
+        confidence:
+          type: string
+          description: tape_only, low, moderate or moderate_high, as an open string.
+        agreement:
+          type: string
+          description: agrees or differs, as an open string, when there is both a tape estimate and a photo reading. differs means they are more than three points apart and the range was widened to hold both.
+    ValueRange:
+      type: object
+      required: [low, high]
+      description: A low and a high, in the unit its field names.
+      properties:
+        low:
+          type: number
+          format: double
+        high:
+          type: number
+          format: double
     ProgressSchedule:
       type: object
       required: [due]
@@ -12208,6 +12572,12 @@ components:
         ownProvider:
           type: boolean
           description: The person's own connected key, billed to their account.
+        bodyFat:
+          type: boolean
+          description: Whether these photos can also be read for a body fat range.
+        bodyFatUnavailable:
+          type: string
+          description: birth_date, under_18 or off, as an open string, when they cannot.
     ProgressEstimate:
       type: object
       required: [confidence, notes]
@@ -18379,7 +18749,7 @@ components:
       properties:
         metric:
           type: string
-          description: e.g. resting_heart_rate, hrv_sdnn, steps, active_calories, sleep_asleep, body_mass
+          description: e.g. resting_heart_rate, hrv_sdnn (Apple Health) or hrv_rmssd (Health Connect), steps, active_calories, sleep_asleep, body_mass
         value:
           type: number
         unit:

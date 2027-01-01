@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """A stand-in for Anthropic's Messages API that reads every photo as one salmon bowl.
 
-For MealScanUITests: the server's own fake model never calls tools. Nothing
+For MealScanUITests and ProgressCheckUITests: the server's own fake model
+never calls tools. Nothing
 leaves this machine and no key is used. Run the local server against it:
 
     python3 scripts/stub-meal-ai.py &
     ANTHROPIC_BASE_URL=http://127.0.0.1:9911 ANTHROPIC_API_KEY=stub \\
       ANTHROPIC_FIRST=true AI_PROVIDER_CHAIN=fake <run the server on 8090>
 
-A request with a response schema gets the plate as JSON (Scan Meal). A chat
+A request with a response schema gets the plate as JSON (Scan Meal), or for a
+progress check (PROGRESS_BODY_FAT_PHOTOS=true on the server) a body fat range.
+Two photos or more are refused, so both answers can be tested. A chat
 message with the word "plate" in it gets a log_meal_estimate call. Anything
 else gets a sentence.
 """
@@ -24,6 +27,17 @@ PLATE = {
     ],
 }
 
+BODY = {
+    "quality_status": "usable", "rejection_reasons": [], "retake_tips": [], "lighting_bias": "neutral",
+    "visual_cues": ["Waist outline visible from the front."], "uncertainty_factors": ["One photo only."],
+    "bf_low_pct": 18, "bf_high_pct": 22, "confidence": "moderate",
+}
+BODY_REFUSED = {
+    **BODY, "quality_status": "rejected", "rejection_reasons": ["loose_clothing"],
+    "retake_tips": ["Wear something fitted."], "visual_cues": [], "uncertainty_factors": [],
+    "bf_low_pct": 0, "bf_high_pct": 0, "confidence": "low",
+}
+
 
 def last_said(messages):
     """What the last message says, or nothing when it carries tool results."""
@@ -34,7 +48,11 @@ def last_said(messages):
 
 
 def answer(body):
-    if (body.get("output_config") or {}).get("format"):
+    wanted = (body.get("output_config") or {}).get("format")
+    if wanted and "quality_status" in json.dumps(wanted):
+        photos = sum(block["type"] == "image" for m in body["messages"] for block in m["content"] if isinstance(block, dict))
+        return [{"type": "text", "text": json.dumps(BODY if photos < 2 else BODY_REFUSED)}]
+    if wanted:
         return [{"type": "text", "text": json.dumps({"kind": "meal", **PLATE})}]
     tools = {tool["name"] for tool in body.get("tools") or []}
     if "log_meal_estimate" in tools and "plate" in last_said(body["messages"]).lower():

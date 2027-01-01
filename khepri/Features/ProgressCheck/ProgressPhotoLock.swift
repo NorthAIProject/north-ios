@@ -1,0 +1,117 @@
+import LocalAuthentication
+import NorthKit
+import Observation
+import SwiftUI
+
+/// The lock on kept progress photos. It is on until the person turns it off,
+/// opens with Face ID, Touch ID or the passcode, and closes when the app goes
+/// to the background.
+///
+/// It guards what this app shows on this iPhone. It is not encryption, and
+/// the words on screen do not claim it is.
+@MainActor
+@Observable
+final class ProgressPhotoLock {
+    private static let key = "progressPhotoLockOff"
+
+    private(set) var isOn: Bool
+    private(set) var isOpen = false
+    private(set) var problem: String?
+
+    private let defaults: UserDefaults
+    private let authenticate: (String) async throws -> Bool
+
+    init(
+        defaults: UserDefaults = .standard,
+        authenticate: @escaping (String) async throws -> Bool = ProgressPhotoLock.askDevice
+    ) {
+        self.defaults = defaults
+        self.authenticate = authenticate
+        isOn = !defaults.bool(forKey: Self.key)
+    }
+
+    /// Photos may be loaded and shown.
+    var showsPhotos: Bool { !isOn || isOpen }
+
+    func open() async {
+        guard !showsPhotos else { return }
+        isOpen = await passes(String(localized: "Show your progress photos."))
+    }
+
+    func close() {
+        isOpen = false
+        problem = nil
+    }
+
+    /// Turning the lock off takes the same proof as opening it.
+    func set(on: Bool) async {
+        guard on != isOn else { return }
+        if !on {
+            guard await passes(String(localized: "Turn off the photo lock.")) else { return }
+        }
+        isOn = on
+        isOpen = false
+        defaults.set(!on, forKey: Self.key)
+    }
+
+    private func passes(_ reason: String) async -> Bool {
+        problem = nil
+        do {
+            return try await authenticate(reason)
+        } catch let error as LAError where [.userCancel, .appCancel, .systemCancel].contains(error.code) {
+            return false
+        } catch let error as LAError where error.code == .passcodeNotSet {
+            problem = String(localized: "Set a passcode on this iPhone to use the photo lock.")
+            return false
+        } catch {
+            problem = error.localizedDescription
+            return false
+        }
+    }
+
+    private static func askDevice(_ reason: String) async throws -> Bool {
+        try await LAContext().evaluatePolicy(.deviceOwnerAuthentication, localizedReason: reason)
+    }
+}
+
+/// A kept photo from its signed link. It is loaded only while the lock is
+/// open, never written to the disk cache, and covered whenever the app is not
+/// in front, which is when the app switcher takes its picture.
+struct PrivateProgressPhoto: View {
+    let url: String
+    let lock: ProgressPhotoLock
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var image: UIImage?
+
+    /// Body photos stay out of the shared URL cache, which writes to disk.
+    private static let session: URLSession = {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.urlCache = nil
+        configuration.requestCachePolicy = .reloadIgnoringLocalCacheData
+        return URLSession(configuration: configuration)
+    }()
+
+    var body: some View {
+        Rectangle()
+            .fill(NorthColor.surface)
+            .overlay {
+                if !lock.showsPhotos {
+                    Image(systemName: "lock.fill").foregroundStyle(.secondary)
+                } else if scenePhase == .active, let image {
+                    Image(uiImage: image).resizable().scaledToFill()
+                }
+            }
+            .clipShape(.rect(cornerRadius: NorthRadius.small))
+            .task(id: lock.showsPhotos ? url : nil) { await load() }
+    }
+
+    private func load() async {
+        guard lock.showsPhotos else {
+            image = nil
+            return
+        }
+        guard let address = URL(string: url),
+              let (data, _) = try? await Self.session.data(from: address) else { return }
+        image = UIImage(data: data)
+    }
+}

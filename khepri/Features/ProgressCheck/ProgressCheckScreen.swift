@@ -2,14 +2,23 @@ import NorthAPI
 import NorthKit
 import SwiftUI
 
-/// Progress checks: photos, weight and a few measurements on a cadence the
-/// person picks, the way a trainer would take them. The same page as the
-/// web's /app/progress. A tracking tool, not a medical one: no judgement in
-/// the words, and estimates are labelled as estimates.
+/// Progress checks: numbers, a tape and photos on a cadence the person picks,
+/// and the body fat range they work out to. A tracking tool, not a medical
+/// one: always a range, and no judgement in the words.
 struct ProgressCheckScreen: View {
+    private enum Route: Hashable {
+        case result(String)
+        case trends
+    }
+
     @State private var store: ProgressCheckStore
+    @State private var lock = ProgressPhotoLock()
     @State private var addingCheck = false
+    @State private var saved: String?
+    @State private var route: Route?
     @State private var deleting: ProgressCheck?
+    @State private var deletingPhotos = false
+    @Environment(\.scenePhase) private var scenePhase
 
     init(service: ProgressCheckServicing = ProgressCheckService()) {
         _store = State(initialValue: ProgressCheckStore(service: service))
@@ -17,21 +26,7 @@ struct ProgressCheckScreen: View {
 
     var body: some View {
         List {
-            Section {
-                Text("Photos, weight and a few measurements on a schedule you choose, the way a trainer would take them. The figure on Today takes its shape from your latest check.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                if store.schedule?.due == true {
-                    Label("A progress check is due. Whenever suits you today.", systemImage: "calendar.badge.clock")
-                        .accessibilityIdentifier("progress-due")
-                }
-                Button {
-                    addingCheck = true
-                } label: {
-                    Label("New check", systemImage: "plus.circle.fill")
-                }
-                .accessibilityIdentifier("progress-new")
-            }
+            summary
             if let error = store.error {
                 ErrorRow(error)
             }
@@ -39,30 +34,26 @@ struct ProgressCheckScreen: View {
                 ProgressComparisonSection(store: store)
             }
             ProgressReminderSection(store: store)
-            Section("Your checks") {
-                if store.list != nil, store.checks.isEmpty {
-                    ContentUnavailableView(
-                        "No checks yet",
-                        systemImage: "ruler",
-                        description: Text("Your first one sets the starting point; each one after shows how things moved.")
-                    )
-                }
-                ForEach(store.checks, id: \.id) { check in
-                    ProgressCheckRow(check: check, older: store.older(than: check))
-                        .swipeActions {
-                            Button("Delete", systemImage: "trash", role: .destructive) { deleting = check }
-                        }
-                        .contextMenu {
-                            Button("Delete", systemImage: "trash", role: .destructive) { deleting = check }
-                        }
-                }
+            history
+            if !store.checks.isEmpty {
+                PhotoPrivacySection(lock: lock) { deletingPhotos = true }
             }
         }
         .navigationTitle("Progress check")
         .task { await store.load() }
         .refreshable { await store.load() }
-        .sheet(isPresented: $addingCheck) {
-            NewProgressCheckSheet(store: store)
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .background { lock.close() }
+        }
+        .onDisappear { if route == nil { lock.close() } }
+        .sheet(isPresented: $addingCheck, onDismiss: showSaved) {
+            NewProgressCheckSheet(store: store, lock: lock) { saved = $0 }
+        }
+        .navigationDestination(item: $route) { route in
+            switch route {
+            case .result(let id): ProgressResultScreen(store: store, lock: lock, id: id)
+            case .trends: ProgressTrendsScreen(store: store)
+            }
         }
         .confirmationDialog(
             "Delete this check?",
@@ -73,6 +64,149 @@ struct ProgressCheckScreen: View {
             Button("Delete", role: .destructive) { Task { await store.delete(check) } }
         } message: { _ in
             Text("Its photos are deleted too. This cannot be undone.")
+        }
+        .confirmationDialog(
+            "Delete all progress photos?", isPresented: $deletingPhotos, titleVisibility: .visible
+        ) {
+            Button("Delete all photos", role: .destructive) { Task { await store.deletePhotos() } }
+        } message: {
+            Text("Every photo kept with your checks is deleted, with the comparison and the notes written about them. Your numbers stay. This cannot be undone.")
+        }
+    }
+
+    /// The result opens once the form is out of the way.
+    private func showSaved() {
+        guard let saved else { return }
+        route = .result(saved)
+        self.saved = nil
+    }
+
+    private var summary: some View {
+        Section {
+            if store.schedule?.due == true {
+                Label("A progress check is due. Whenever suits you today.", systemImage: "calendar.badge.clock")
+                    .accessibilityIdentifier("progress-due")
+            }
+            if let latest = store.checks.first {
+                Button { route = .result(latest.id) } label: {
+                    LatestCheck(check: latest, trend: trend(like: latest), units: store.units).contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint("Opens the result")
+                .accessibilityIdentifier("progress-latest")
+            }
+            Button { addingCheck = true } label: {
+                Label("New check", systemImage: "plus.circle.fill")
+            }
+            .accessibilityIdentifier("progress-new")
+            if !store.checks.isEmpty {
+                Button { route = .trends } label: {
+                    Label("Trends", systemImage: "chart.xyaxis.line")
+                }
+                .accessibilityIdentifier("progress-trends")
+            }
+        } footer: {
+            Text("Your weight, a tape and photos if you want them, on a schedule you choose. You get a body fat range, never a single number. The figure on Today takes its shape from your latest check.")
+        }
+    }
+
+    /// The range over time, for the pose of the latest check.
+    private func trend(like check: ProgressCheck) -> ProgressTrend {
+        ProgressTrend(store.checks, metric: .fat, pose: check.wasFlexed ? .flexed : .relaxed, units: store.units)
+    }
+
+    private var history: some View {
+        Section("Your checks") {
+            if store.list != nil, store.checks.isEmpty {
+                ContentUnavailableView(
+                    "No checks yet",
+                    systemImage: "ruler",
+                    description: Text("Your first one sets the starting point; each one after shows how things moved.")
+                )
+            }
+            ForEach(store.checks, id: \.id) { check in
+                Button { route = .result(check.id) } label: {
+                    ProgressCheckRow(check: check, older: store.older(than: check), units: store.units, lock: lock)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .swipeActions {
+                    Button("Delete", systemImage: "trash", role: .destructive) { deleting = check }
+                }
+                .contextMenu {
+                    Button("Delete", systemImage: "trash", role: .destructive) { deleting = check }
+                }
+            }
+        }
+    }
+}
+
+/// The latest check in short.
+private struct LatestCheck: View {
+    let check: ProgressCheck
+    let trend: ProgressTrend
+    let units: TrainingStatsUnits
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Latest check").font(.headline)
+                Text(ProgressCheckText.date(check.measuredOn)).font(.subheadline).foregroundStyle(.secondary)
+            }
+            let composition = check.composition
+            WrappingStack(spacing: 20) {
+                if let fat = composition?.bodyFat {
+                    figure("Estimated body fat", ProgressCheckText.percentRange(fat.low, fat.high))
+                        .accessibilityIdentifier("summary-fat")
+                }
+                if let bmi = composition?.bmi { figure("BMI", ProgressCheckText.tenths(bmi)) }
+                if let ratio = composition?.waistToHeight {
+                    figure("Waist to height", ProgressCheckText.hundredths(ratio))
+                }
+            }
+            if let fat = composition?.bodyFat { FatConfidence(fat: fat) }
+            if trend.points.count > 1 {
+                ProgressTrendChart(trend: trend, scans: [], metric: .fat, units: units, compact: true)
+            }
+        }
+        .padding(.vertical, 4)
+    }
+
+    private func figure(_ title: LocalizedStringKey, _ value: String) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(title).font(.caption).foregroundStyle(.secondary)
+            Text(value).font(.title2.weight(.medium)).monospacedDigit()
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// Who can see the photos, the lock, and the way to delete them all. The
+/// delete is offered whenever there are checks: the list holds the newest
+/// ones, and older ones may still have photos.
+private struct PhotoPrivacySection: View {
+    let lock: ProgressPhotoLock
+    let onDelete: () -> Void
+
+    var body: some View {
+        Section {
+            if !lock.showsPhotos {
+                Button { Task { await lock.open() } } label: {
+                    Label("Show photos", systemImage: "lock.open")
+                }
+                .accessibilityIdentifier("progress-unlock")
+            }
+            Toggle("Lock photos on this iPhone", isOn: Binding(
+                get: { lock.isOn }, set: { on in Task { await lock.set(on: on) } }
+            ))
+            .accessibilityIdentifier("progress-lock")
+            if let problem = lock.problem { ErrorRow(problem) }
+            Button("Delete all photos", role: .destructive, action: onDelete)
+                .accessibilityIdentifier("progress-wipe")
+        } header: {
+            Text("Photos")
+        } footer: {
+            Text("Your photos are private. Only you can see them. The lock asks for Face ID, Touch ID or your passcode before this app shows them.")
         }
     }
 }
@@ -107,11 +241,13 @@ private struct ProgressReminderSection: View {
     }
 }
 
-/// One saved check: its date, its numbers against the check before, and its
-/// photos.
+/// One saved check: its date, its range, its numbers against the check
+/// before, and its photos.
 private struct ProgressCheckRow: View {
     let check: ProgressCheck
     let older: ProgressCheck?
+    let units: TrainingStatsUnits
+    let lock: ProgressPhotoLock
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -126,18 +262,25 @@ private struct ProgressCheckRow: View {
                         .overlay(Capsule().stroke(.secondary.opacity(0.5)))
                 }
             }
-            let chips = check.chips(since: older)
-            if !chips.isEmpty {
+            let chips = check.chips(since: older, units: units)
+            if !chips.isEmpty || check.composition?.bodyFat != nil {
                 WrappingStack(spacing: 6) {
+                    if let fat = check.composition?.bodyFat {
+                        Chip(title: String(localized: "Body fat"), value: ProgressCheckText.percentRange(fat.low, fat.high))
+                    }
                     ForEach(chips) { chip in
-                        ProgressChipView(chip: chip)
+                        Chip(
+                            title: chip.field.title,
+                            value: "\(ProgressCheckText.number(chip.value)) \(chip.field.isMass ? units.weightUnit : units.lengthUnit)",
+                            delta: chip.delta.map(ProgressCheckText.delta), carried: chip.carried
+                        )
                     }
                 }
             }
             if !check.photos.isEmpty {
                 HStack(spacing: 8) {
                     ForEach(check.photos, id: \.pose) { photo in
-                        ProgressPhotoThumbnail(url: photo.url)
+                        PrivateProgressPhoto(url: photo.url, lock: lock)
                             .frame(width: 60, height: 80)
                             .accessibilityLabel(ProgressPose(rawValue: photo.pose)?.title ?? photo.pose)
                     }
@@ -145,65 +288,31 @@ private struct ProgressCheckRow: View {
             }
         }
         .padding(.vertical, 4)
+        .accessibilityElement(children: .combine)
         .accessibilityIdentifier("progress-check")
     }
-}
 
-private struct ProgressChipView: View {
-    let chip: ProgressChip
+    private struct Chip: View {
+        let title: String
+        let value: String
+        var delta: String?
+        var carried = false
 
-    var body: some View {
-        HStack(spacing: 4) {
-            Text(chip.field.title).font(.caption).foregroundStyle(.secondary)
-            Text("\(ProgressCheckText.number(chip.value)) \(chip.field.unit)").monospacedDigit()
-            if let delta = chip.delta {
-                Text(ProgressCheckText.delta(delta)).font(.caption).foregroundStyle(.secondary).monospacedDigit()
+        var body: some View {
+            HStack(spacing: 4) {
+                Text(title).font(.caption).foregroundStyle(.secondary)
+                Text(value).monospacedDigit()
+                if let delta {
+                    Text(delta).font(.caption).foregroundStyle(.secondary).monospacedDigit()
+                }
+                if carried {
+                    Text("· last known").font(.caption).foregroundStyle(.secondary)
+                }
             }
-            if chip.carried {
-                Text("· last known").font(.caption).foregroundStyle(.secondary)
-            }
-        }
-        .font(.subheadline)
-        .padding(.horizontal, 8)
-        .padding(.vertical, 4)
-        .background(NorthColor.surface, in: .rect(cornerRadius: NorthRadius.small))
-    }
-}
-
-/// A private photo from its signed link.
-struct ProgressPhotoThumbnail: View {
-    let url: String
-
-    var body: some View {
-        AsyncImage(url: URL(string: url)) { image in
-            image.resizable().scaledToFill()
-        } placeholder: {
-            Rectangle().fill(NorthColor.surface)
-        }
-        .clipShape(.rect(cornerRadius: NorthRadius.small))
-    }
-}
-
-/// The page's dates and numbers, as the person reads them.
-enum ProgressCheckText {
-    static func date(_ day: String) -> String {
-        CalendarDay.date(from: day)?.formatted(.dateTime.day().month(.abbreviated).year()) ?? day
-    }
-
-    static func number(_ value: Double) -> String {
-        value.formatted(.number.precision(.fractionLength(0...1)))
-    }
-
-    /// A change with its sign; the minus is a true minus, as on the web.
-    static func delta(_ change: Double) -> String {
-        change > 0 ? "+\(number(change))" : "−\(number(-change))"
-    }
-
-    static func confidence(_ value: String) -> String {
-        switch value {
-        case "high": String(localized: "high confidence")
-        case "medium": String(localized: "medium confidence")
-        default: String(localized: "low confidence")
+            .font(.subheadline)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
+            .background(NorthColor.surface, in: .rect(cornerRadius: NorthRadius.small))
         }
     }
 }

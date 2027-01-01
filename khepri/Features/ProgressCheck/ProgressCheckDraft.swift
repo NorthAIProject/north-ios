@@ -1,22 +1,47 @@
 import Foundation
 import NorthAPI
 
-/// The numbers half of a new progress check, as typed. Every field is
-/// optional; a blank one is not measured.
+/// How the person stood. Flexed photos read leaner, so the two never share a
+/// trend.
+enum ProgressPoseState: String, CaseIterable, Identifiable {
+    case relaxed, flexed
+    var id: Self { self }
+
+    var title: String {
+        self == .relaxed ? String(localized: "Relaxed") : String(localized: "Flexed")
+    }
+}
+
+/// What the calculator already knows about the person.
+struct ProgressPerson: Equatable {
+    /// Why there is no body fat: "birth_date", "under_18", or nil for an adult.
+    var ageGate: String? = "birth_date"
+    var weightKg: Double?
+    var heightCm: Double?
+    var sex: String?
+
+    /// The equation a first check starts on.
+    var equation: TapeEquation? { sex.flatMap(TapeEquation.init).flatMap { $0 == .skip ? nil : $0 } }
+}
+
+/// The numbers half of a new progress check, as typed, in the person's units.
 ///
 /// Fields hold text rather than numbers so a half-typed "82," survives, and
 /// either decimal mark reads, as on the web.
 struct ProgressCheckDraft: Equatable {
     enum Field: String, CaseIterable, Identifiable {
-        case weight, waist, hips, chest, thigh, arm
+        case height, weight, waist, waistNarrow = "waist_narrow", neck, hips, chest, thigh, arm
         var id: Self { self }
 
-        var unit: String { self == .weight ? "kg" : "cm" }
+        var isMass: Bool { self == .weight }
 
         var title: String {
             switch self {
+            case .height: String(localized: "Height")
             case .weight: String(localized: "Weight")
             case .waist: String(localized: "Waist")
+            case .waistNarrow: String(localized: "Narrowest waist")
+            case .neck: String(localized: "Neck")
             case .hips: String(localized: "Hips")
             case .chest: String(localized: "Chest")
             case .thigh: String(localized: "Thigh")
@@ -24,32 +49,64 @@ struct ProgressCheckDraft: Equatable {
             }
         }
 
-        /// The ones a photo estimate can fill.
-        static let estimated: [Field] = [.waist, .hips, .chest]
-    }
+        /// Where to hold the tape, for the ones the equations rest on.
+        var help: String? {
+            switch self {
+            case .waist: String(localized: "At the navel, relaxed, tape level.")
+            case .waistNarrow: String(localized: "The narrowest point between ribs and navel.")
+            case .neck: String(localized: "Just below the larynx, tape sloping slightly down to the front.")
+            default: nil
+            }
+        }
 
-    /// What an estimate did to the draft, shown under the numbers.
-    struct EstimateOutcome: Equatable {
-        var confidence: String
-        var notes: String
-        /// Empty fields it filled.
-        var filled: Int
-        /// Fields it estimated but left alone, because a number was typed.
-        var kept: Int
+        /// What the server accepts, in kilograms or centimetres.
+        var bounds: ClosedRange<Double> {
+            switch self {
+            case .height: 50...250
+            case .weight: 20...400
+            case .waist, .waistNarrow: 40...250
+            case .neck: 20...80
+            case .hips, .chest: 50...250
+            case .thigh: 25...120
+            case .arm: 15...80
+            }
+        }
+
+        /// The server's name for the field in a refusal.
+        var serverKey: String { self == .weight ? "weight_kg" : "\(rawValue)_cm" }
+
+        /// The ones a saved check is compared on. Height is not among them:
+        /// it is an input to the arithmetic, not progress.
+        static let measured = allCases.filter { $0 != .height }
     }
 
     var measuredOn: Date = .now
     var values: [Field: String] = [:]
-    /// "assisted" once an estimate filled a field; the save carries it with
-    /// the estimate's confidence and note.
-    var source = "manual"
-    var assistConfidence: String?
-    var assistNotes: String?
+    var equation: TapeEquation?
+    var pose: ProgressPoseState = .relaxed
+    var units = TrainingStatsUnits("metric")
 
-    /// A field's number, or nil when it is blank or not a number.
-    func number(_ field: Field) -> Double? {
-        Self.number(values[field] ?? "")
+    // MARK: Layout
+
+    /// The tape measurements the chosen equation needs.
+    var tapeFields: [Field] {
+        switch equation {
+        case .male: [.waist, .neck]
+        case .female: [.waist, .waistNarrow, .hips, .neck]
+        case .skip, nil: [.waist]
+        }
     }
+
+    /// The rest, under "More measurements".
+    var moreFields: [Field] {
+        equation == .female ? [.chest, .thigh, .arm] : [.hips, .chest, .thigh, .arm]
+    }
+
+    /// Only the fields on screen count: one typed before the equation
+    /// changed, and hidden since, is not sent.
+    private var shownFields: [Field] { [.height, .weight] + tapeFields + moreFields }
+
+    // MARK: Reading
 
     static func number(_ text: String) -> Double? {
         let trimmed = text.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: ",", with: ".")
@@ -57,114 +114,93 @@ struct ProgressCheckDraft: Equatable {
         return value
     }
 
-    /// Typed, but not a number: the save waits until they are fixed.
-    var invalidFields: [Field] {
-        Field.allCases.filter { field in
-            let text = (values[field] ?? "").trimmingCharacters(in: .whitespaces)
-            return !text.isEmpty && Self.number(text) == nil
-        }
+    /// A field in kilograms or centimetres, or nil when it is blank, not a
+    /// number, or hidden.
+    func number(_ field: Field) -> Double? {
+        guard shownFields.contains(field) else { return nil }
+        return Self.number(values[field] ?? "").map { metric($0, field) }
+    }
+
+    private func metric(_ value: Double, _ field: Field) -> Double {
+        guard units.imperial else { return (value * 10).rounded() / 10 }
+        let converted = field.isMass ? value / LiftMath.poundsPerKg : value * TrainingStatsUnits.cmPerInch
+        return (converted * 10).rounded() / 10
+    }
+
+    /// Why a field cannot be sent, in the person's language and unit.
+    func problem(_ field: Field) -> String? {
+        let text = (values[field] ?? "").trimmingCharacters(in: .whitespaces)
+        guard shownFields.contains(field), !text.isEmpty else { return nil }
+        guard let value = number(field) else { return String(localized: "Enter a number.") }
+        guard !field.bounds.contains(value) else { return nil }
+        let bounds = shownBounds(field)
+        return String(localized: "Enter a number from \(bounds.lowerBound.formatted()) to \(bounds.upperBound.formatted()).")
+    }
+
+    /// The bounds as whole numbers in the person's unit, just inside what
+    /// the server accepts.
+    func shownBounds(_ field: Field) -> ClosedRange<Int> {
+        let scale = !units.imperial ? 1 : field.isMass ? LiftMath.poundsPerKg : 1 / TrainingStatsUnits.cmPerInch
+        return Int((field.bounds.lowerBound * scale).rounded(.up))...Int((field.bounds.upperBound * scale).rounded(.down))
+    }
+
+    var problems: [Field: String] {
+        Dictionary(uniqueKeysWithValues: shownFields.compactMap { field in problem(field).map { (field, $0) } })
     }
 
     var hasMeasurement: Bool {
-        Field.allCases.contains { number($0) != nil }
+        Field.measured.contains { number($0) != nil }
     }
 
-    func input(cadence: String? = nil) -> ProgressCheckInput {
+    // MARK: Working out
+
+    /// BMI and the tape estimate so far; a blank weight or height falls back
+    /// to the one on file.
+    func live(_ person: ProgressPerson) -> LiveComposition {
+        let sound = problems
+        func value(_ field: Field) -> Double? { sound[field] == nil ? number(field) : nil }
+        return LiveComposition(.init(
+            weightKg: value(.weight) ?? person.weightKg,
+            heightCm: value(.height) ?? person.heightCm,
+            equation: equation,
+            waistCm: value(.waist),
+            waistNarrowCm: value(.waistNarrow),
+            hipsCm: value(.hips),
+            neckCm: value(.neck),
+            adult: person.ageGate == nil
+        ))
+    }
+
+    /// What is saved. Nothing on this form is filled in from a photo, so the
+    /// list of such fields is always empty. A pose belongs to photos: on a
+    /// check without any it would only move it to another trend.
+    func input(withPhotos: Bool, estimateID: String? = nil) -> ProgressCheckInput {
         ProgressCheckInput(
             measuredOn: CalendarDay.string(from: measuredOn),
-            cadence: cadence,
             weightKg: number(.weight),
             waistCm: number(.waist),
             hipsCm: number(.hips),
             chestCm: number(.chest),
             thighCm: number(.thigh),
             armCm: number(.arm),
-            source: source,
-            assistConfidence: source == "assisted" ? assistConfidence : nil,
-            assistNotes: source == "assisted" ? assistNotes : nil
+            neckCm: number(.neck),
+            waistNarrowCm: number(.waistNarrow),
+            heightCm: number(.height),
+            equationProfile: equation?.rawValue,
+            poseState: withPhotos ? pose.rawValue : nil,
+            estimatedFields: [],
+            photoEstimateId: estimateID
         )
     }
 
-    /// Fills the empty fields from an estimate and keeps what was typed: the
-    /// person is about to save these numbers as theirs.
-    mutating func apply(_ estimate: Components.Schemas.ProgressEstimate) -> EstimateOutcome {
-        let guesses: [Field: Double?] = [.waist: estimate.waistCm, .hips: estimate.hipsCm, .chest: estimate.chestCm]
-        var outcome = EstimateOutcome(confidence: estimate.confidence, notes: estimate.notes, filled: 0, kept: 0)
-        for field in Field.estimated {
-            guard let guess = guesses[field] ?? nil, guess > 0 else { continue }
-            if number(field) == nil {
-                values[field] = guess.formatted(.number.precision(.fractionLength(0...1)).grouping(.never))
-                outcome.filled += 1
-            } else {
-                outcome.kept += 1
-            }
-        }
-        if outcome.filled > 0 {
-            source = "assisted"
-            assistConfidence = estimate.confidence
-            assistNotes = estimate.notes
-        }
-        return outcome
-    }
-}
-
-/// One measurement of a saved check as the history shows it.
-struct ProgressChip: Equatable, Identifiable {
-    var field: ProgressCheckDraft.Field
-    var value: Double
-    /// The change since the check before, when that had it too; nil when
-    /// there is nothing to compare or nothing changed.
-    var delta: Double?
-    /// A weight copied from the last known one, not read off a scale.
-    var carried: Bool
-    var id: ProgressCheckDraft.Field { field }
-}
-
-extension ProgressCheck {
-    func value(_ field: ProgressCheckDraft.Field) -> Double? {
-        switch field {
-        case .weight: weightKg
-        case .waist: waistCm
-        case .hips: hipsCm
-        case .chest: chestCm
-        case .thigh: thighCm
-        case .arm: armCm
-        }
-    }
-
-    /// Each number against the check before it. A carried weight is not a
-    /// reading, so it neither shows a change nor is one to compare against.
-    func chips(since older: ProgressCheck?) -> [ProgressChip] {
-        ProgressCheckDraft.Field.allCases.compactMap { field in
-            guard let value = value(field) else { return nil }
-            let isWeight = field == .weight
-            if isWeight, weightCarried { return ProgressChip(field: field, value: value, delta: nil, carried: true) }
-            var delta: Double?
-            if let older, let was = older.value(field), !(isWeight && older.weightCarried) {
-                let change = ((value - was) * 10).rounded() / 10
-                delta = change == 0 ? nil : change
-            }
-            return ProgressChip(field: field, value: value, delta: delta, carried: false)
-        }
-    }
-
-    func photo(_ pose: ProgressPose) -> Components.Schemas.ProgressPhoto? {
-        photos.first { $0.pose == pose.rawValue }
-    }
-
-    var isAssisted: Bool { source == "assisted" }
-}
-
-extension ProgressChecks {
-    /// For each pose, the newest photo any check has: a check saved with
-    /// numbers only still leaves the last photos to compare against.
-    var lastPhotos: [ProgressPose: Components.Schemas.ProgressPhoto] {
-        var out: [ProgressPose: Components.Schemas.ProgressPhoto] = [:]
-        for check in checks {
-            for pose in ProgressPose.allCases where out[pose] == nil {
-                out[pose] = check.photo(pose)
-            }
-        }
-        return out
+    /// What goes to the model beside the photos, named one by one: it must
+    /// never see a tape measurement, or the two could not be compared.
+    func setup(_ person: ProgressPerson) -> Components.Schemas.BodyFatSetup {
+        .init(
+            heightCm: number(.height) ?? person.heightCm,
+            weightKg: number(.weight) ?? person.weightKg,
+            equationProfile: equation?.rawValue,
+            poseState: pose.rawValue
+        )
     }
 }
