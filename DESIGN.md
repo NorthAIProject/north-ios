@@ -114,7 +114,7 @@ Cool white and deep navy ink, with ocean blue as the accent and one hue per area
 ### Primary / Accent
 
 - **Ocean** (Color Sets: `AccentColor`, `Signal`, `Ring`; dark variant: yes): links, the Next badge, eyebrow highlights, progress gauges, the prominent button fill. Controls only; training data is Training Teal.
-- **Coach Violet** (Color Set: `Agent`; dark variant: yes): anything the coach says or does. Never used for user content.
+- **Coach Violet** (Color Set: `Agent`; dark variant: yes): a small mark beside what the coach says or proposes (`CoachMark`), and nothing else. Not in navigation, lists, headers, the composer or buttons, and never for user content.
 - **Training Teal** (Color Set: `Train`; dark variant: yes): sets, volume, sessions and records, and the body figure's heat ramp (`HeatLow` to `HeatHigh`). A mark colour at 3:1; words take `TrainText`.
 - **Ember** (Color Set: `Ember`; dark variant: yes): the ribbon's hot pink, for streaks, effort and runs.
 - **Text steps** (`SignalText`, `AgentText`, `TrainText`, and `Day…Text`): the same hue for small text on its own tint, or where the mark colour is only 3:1.
@@ -182,7 +182,7 @@ This system is flat by design. Depth comes from tone: a card is one grouped-back
 
 - **System bars** (stock iOS 26 glass): navigation, tab bar, toolbars. Never restyled.
 - **Floating overlay** (`.regularMaterial`): the saving spinner over a list, the quick coach reply over Today, anything that genuinely floats over content. It is the only material tier in use.
-- **Shadow** (two uses in the app, on the coach orb and the quick coach reply): reserved for objects that float free of the layout. Cards never cast one.
+- **Shadow** (one use in the app, on the quick coach reply): reserved for objects that float free of the layout. Cards never cast one.
 
 ### Named Rules
 
@@ -217,10 +217,12 @@ This system is flat by design. Depth comes from tone: a card is one grouped-back
 
 ### Navigation
 
-- `TabView` with five tabs (Today, Coach, Training, Progress, More), each a `NavigationStack`. Large titles on roots, inline titles on pushed screens.
-- Secondary actions live in a toolbar `Menu` (`ellipsis.circle`). Creation flows are sheets; a live workout is a full-screen cover.
+- `TabView` with five tabs (Today, Plan, Coach, Progress, More), each a `NavigationStack`. Every screen has one home; a link to it from another tab switches tab.
+- Plan holds Training, Meals and Week behind one segmented control, and no screen under it adds a second. Coach is the chat list. More is rows with a subtitle, grouped by what they are for.
+- Today's toolbar steps through days and holds the microphone, the bell and settings. Titles are inline; the date is Today's title.
+- Secondary actions live in a toolbar `Menu` with a name (`Manage`), or `ellipsis.circle` on pushed screens. Creation flows are sheets; a live workout is a full-screen cover.
 - Loading, failed and empty states: `ProgressView`, then `ContentUnavailableView` with `wifi.exclamationmark` and a Try Again button, or a `ContentUnavailableView` that names the first action.
-- Session rows: `TrainingSessionRow`, weekday and badge leading, reminder time and count trailing; the trailing column moves under the text at accessibility sizes.
+- Session rows: `WeekDayRow` on Training and Week, the day leading and the state trailing (Today, Done, Missed, Moved, Skipped), always in words. A missed session offers Move, Skip and Mark done in plain sight.
 
 ### SF Symbols usage
 
@@ -229,9 +231,13 @@ This system is flat by design. Depth comes from tone: a card is one grouped-back
 - **Recurring set:** `plus`, `trash`, `square.and.arrow.up`, `chevron.right`, `ellipsis.circle`, `sparkles` (AI), `figure.strengthtraining.traditional`, `figure.run`, `target`, `exclamationmark.triangle`, `wifi.exclamationmark`.
 - **Badge:** `IconBadge`, a 44pt circle of `tertiarySystemFill` behind a semibold symbol, for timeline and fitness rows.
 
-### Coach Orb
+### Hold to Talk
 
-The one floating control: a brand orb at the bottom trailing corner of Today. Tap opens the coach, hold to speak. It is hidden during the tour and when AI is declined, and Today's scroll content is inset 88pt so the last card clears it.
+A neutral microphone in Today's toolbar (`HoldToTalkButton`). Hold to speak, tap to type; the reply arrives in the quick coach overlay. It is hidden when AI is declined. Nothing floats over Today.
+
+### Coach
+
+The title carries the coach's state: a 6pt dot and a word or two (`CoachTitle`). Green is ready, the accent is at work, amber is waiting for the person. A proposed change is an `ApprovalCard` with Apply change and Dismiss; a moved session shows the day it is on and the day it would go to.
 
 ### Brand Mark and Mascot
 

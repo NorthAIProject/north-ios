@@ -37,15 +37,14 @@ final class ScreenshotUITests: XCTestCase {
         }
 
         go(app, "Today")
-        XCTAssertTrue(app.staticTexts["Streak"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.buttons["tile-nutrition"].waitForExistence(timeout: 20))
         try shoot("today")
 
         go(app, "Coach")
         tap(app.staticTexts["Legs after the long run"])
         XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'warm-up'")).firstMatch.waitForExistence(timeout: 20))
         try shoot("coach")
-        // The thread hides the navigation bar; the header has its own Back.
-        tap(app.buttons["Back"])
+        app.navigationBars.buttons.element(boundBy: 0).tap()
 
         go(app, "Plan")
         tap(app.segmentedControls.buttons["Training"].firstMatch)
@@ -107,7 +106,7 @@ final class ScreenshotUITests: XCTestCase {
     /// Picks the sample plan in Files and waits for the review it opens.
     @MainActor
     private func importPlan(_ app: XCUIApplication) {
-        tap(app.buttons["Training Options"].firstMatch)
+        tap(app.buttons["manage-training"].firstMatch)
         tap(app.buttons["Import Plan"].firstMatch)
         tap(app.buttons["Choose File or Photo"])
         tap(app.buttons["Files"].firstMatch)

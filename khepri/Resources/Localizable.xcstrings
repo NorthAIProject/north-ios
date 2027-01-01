@@ -859,6 +859,28 @@
         }
       }
     },
+    "Catching up" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poniéndose al día"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se atualizando"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A pôr-se a par"
+          }
+        }
+      }
+    },
     "Change a weight and its calories follow. Swipe to take a food off the plate." : {
       "localizations" : {
         "es" : {
@@ -1409,6 +1431,28 @@
         }
       }
     },
+    "Finished" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pronto"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminado"
+          }
+        }
+      }
+    },
     "Follow a training plan and its week shows here." : {
       "localizations" : {
         "es" : {
@@ -1449,6 +1493,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Do teu coach"
+          }
+        }
+      }
+    },
+    "Hit a snag" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Algo ha fallado"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Algo deu errado"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Algo falhou"
           }
         }
       }
@@ -1669,6 +1735,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "mais leve hoje"
+          }
+        }
+      }
+    },
+    "Listening" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escuchando"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvindo"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A ouvir"
           }
         }
       }
@@ -2113,6 +2201,28 @@
         }
       }
     },
+    "Needs your OK" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Necesita tu visto bueno"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Precisa do seu OK"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Precisa do teu OK"
+          }
+        }
+      }
+    },
     "Next week" : {
       "localizations" : {
         "es" : {
@@ -2439,6 +2549,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "de %@ kcal"
+          }
+        }
+      }
+    },
+    "On it" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En ello"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuidando disso"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A tratar disso"
           }
         }
       }
@@ -3103,6 +3235,28 @@
         }
       }
     },
+    "Reflection finished" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reflexión terminada"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reflexão concluída"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reflexão terminada"
+          }
+        }
+      }
+    },
     "Reminders cannot reach your Lock Screen until you allow notifications for Rumosol in iPhone Settings." : {
       "localizations" : {
         "es" : {
@@ -3697,6 +3851,28 @@
         }
       }
     },
+    "Still thinking" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sigue pensando"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda pensando"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda a pensar"
+          }
+        }
+      }
+    },
     "Take today lighter?" : {
       "localizations" : {
         "es" : {
@@ -3913,6 +4089,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ainda não estão disponíveis. Tudo o resto em Progresso funciona como sempre."
+          }
+        }
+      }
+    },
+    "Thinking" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pensando"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pensando"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A pensar"
           }
         }
       }
@@ -4793,6 +4991,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Funciona com assistentes de IA compatíveis com MCP. É opcional; revoga uma ligação aqui a qualquer momento."
+          }
+        }
+      }
+    },
+    "Writing" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escribiendo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escrevendo"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A escrever"
           }
         }
       }
@@ -21216,29 +21436,6 @@
         }
       }
     },
-    "finished this reflection" : {
-      "comment" : "Follows the coach's name: “Rumosol is thinking”",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "terminó esta reflexión"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "terminou esta reflexão"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "terminou esta reflexão"
-          }
-        }
-      }
-    },
     "First and latest, compared" : {
       "localizations" : {
         "es" : {
@@ -23315,29 +23512,6 @@
         }
       }
     },
-    "hit a snag" : {
-      "comment" : "Follows the coach's name: “Rumosol is thinking”",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "tuvo un problema"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "teve um problema"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "encontrou um problema"
-          }
-        }
-      }
-    },
     "Hold" : {
       "comment" : "Weekly training volume: keep the plan as written",
       "localizations" : {
@@ -24552,167 +24726,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ferro"
-          }
-        }
-      }
-    },
-    "is catching up" : {
-      "comment" : "Follows the coach's name: “Rumosol is thinking”",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "se está poniendo al día"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "está se atualizando"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "está a pôr-se em dia"
-          }
-        }
-      }
-    },
-    "is done" : {
-      "comment" : "Follows the coach's name: “Rumosol is thinking”",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ha terminado"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "terminou"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "terminou"
-          }
-        }
-      }
-    },
-    "is listening" : {
-      "comment" : "Follows the coach's name: “Rumosol is thinking”",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "está escuchando"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "está ouvindo"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "está a ouvir"
-          }
-        }
-      }
-    },
-    "is on it" : {
-      "comment" : "Follows the coach's name: “Rumosol is thinking”",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "se está encargando"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "está cuidando disso"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "está a tratar disso"
-          }
-        }
-      }
-    },
-    "is still thinking" : {
-      "comment" : "Follows the coach's name: “Rumosol is thinking”",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "sigue pensando"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ainda está pensando"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ainda está a pensar"
-          }
-        }
-      }
-    },
-    "is thinking" : {
-      "comment" : "Follows the coach's name: “Rumosol is thinking”",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "está pensando"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "está pensando"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "está a pensar"
-          }
-        }
-      }
-    },
-    "is writing" : {
-      "comment" : "Follows the coach's name: “Rumosol is thinking”",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "está escribiendo"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "está escrevendo"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "está a escrever"
           }
         }
       }
@@ -29250,29 +29263,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pescoço"
-          }
-        }
-      }
-    },
-    "needs your OK" : {
-      "comment" : "Follows the coach's name: “Rumosol is thinking”",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "necesita tu visto bueno"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "precisa do seu OK"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "precisa do teu OK"
           }
         }
       }

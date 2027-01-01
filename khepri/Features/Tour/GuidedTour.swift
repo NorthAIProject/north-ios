@@ -25,8 +25,8 @@ enum TourStep: Int, CaseIterable, Identifiable {
 
     var message: String {
         switch self {
-        case .today: String(localized: "One next step, your streak, and what moved. Pull down to refresh; the web and Telegram update the same day.")
-        case .coach: String(localized: "Ask anything, from how to do a push-up to how your week went. Same coach as Telegram, with more room.")
+        case .today: String(localized: "Your workout, your food, water and sleep as they stand now. Log from here, or hold the microphone and say it.")
+        case .coach: String(localized: "Every chat in one place. Ask about today, your plan or how your week went. Same coach as Telegram, with more room.")
         case .plan: String(localized: "Your workouts, your meals and the week ahead, in one place.")
         }
     }
