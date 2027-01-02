@@ -216,12 +216,13 @@ private struct PoseSlot: View {
                 }
             }
             Button { choosing = true } label: {
-                Label(
-                    preparing ? "Preparing…" : photo == nil ? "Take or choose" : "Change",
-                    systemImage: "camera"
-                )
-                // Sized to its words, a wrapped title loses its last letter.
-                .frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : nil)
+                let title: LocalizedStringKey = preparing ? "Preparing…" : photo == nil ? "Take or choose" : "Change"
+                // Beside an icon, a title that wraps in a list loses letters.
+                if typeSize.isAccessibilitySize {
+                    Text(title).fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity)
+                } else {
+                    Label(title, systemImage: "camera")
+                }
             }
             .buttonStyle(.bordered)
             .disabled(preparing)
@@ -369,9 +370,13 @@ private struct BoxControls: View {
             if !photo.foundFace {
                 Label("No face was found. Check that the box covers yours.", systemImage: "exclamationmark.triangle")
                     .font(.caption)
+                    .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("progress-no-face")
             }
-            Text("Hold the box to move it.").font(.caption).foregroundStyle(.secondary)
+            Text("Hold the box to move it.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 12) {
                 button("Smaller box", "minus") { $0.scaled(by: 1 / 1.15) }
                 button("Bigger box", "plus") { $0.scaled(by: 1.15) }
