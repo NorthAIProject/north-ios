@@ -37,8 +37,7 @@ final class ProgressCheckUITests: XCTestCase {
         attach(app, "02-new-check")
         // Hips and chest are not in the men's equation, so they wait below.
         type(app.textFields["progress-waist"], "112")
-        tap(app.buttons["progress-next-field"])
-        type(app.textFields["progress-neck"], "41")
+        typeInNextField(app, "progress-neck", "41")
         app.buttons["Done"].firstMatch.tap()
         for (field, value) in [("hips", "114"), ("chest", "118")] {
             if field == "hips" {
@@ -100,8 +99,7 @@ final class ProgressCheckUITests: XCTestCase {
         tap(app.buttons["Progress check"].firstMatch)
         startCheck(app)
         type(app.textFields["progress-waist"], "89")
-        tap(app.buttons["progress-next-field"])
-        type(app.textFields["progress-neck"], "39.5")
+        typeInNextField(app, "progress-neck", "39.5")
         app.buttons["Done"].firstMatch.tap()
         scroll(app, to: app.buttons["progress-next"])
         tap(app.buttons["progress-next"])
@@ -162,27 +160,46 @@ final class ProgressCheckUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["New check"].waitForExistence(timeout: 10))
     }
 
-    /// A swipe that starts on the face box scrolls the page. Were it to move
-    /// the box, scrolling past a photo would uncover the face.
+    /// The button over the number pad has to move the keyboard by itself.
+    @MainActor
+    private func typeInNextField(_ app: XCUIApplication, _ identifier: String, _ text: String) {
+        let field = app.textFields[identifier]
+        tap(app.buttons["progress-next-field"])
+        expectation(for: NSPredicate(format: "hasKeyboardFocus == true"), evaluatedWith: field)
+        waitForExpectations(timeout: 5)
+        field.typeText(text)
+    }
+
+    /// Held, the face box follows the finger, and again from where it was
+    /// left. A swipe that starts on it scrolls the page and leaves it alone:
+    /// were it to move, scrolling past a photo would uncover the face.
     @MainActor
     private func checkBoxOnlyMovesWhenHeld(_ app: XCUIApplication) {
-        let photo = app.descendants(matching: .any)["Front photo as it will be sent"].firstMatch
         let button = app.buttons["pose-front"]
-        XCTAssertTrue(photo.exists, "no preview of the front photo")
-        let box = photo.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12))
+        let box = app.descendants(matching: .any)["face-box"].firstMatch
+        XCTAssertTrue(box.exists, "no face box")
+        // Against the button under the photo, so that scrolling does not count.
+        func place() -> CGPoint { CGPoint(x: box.frame.midX, y: box.frame.midY - button.frame.minY) }
+        func drag(hold: TimeInterval, _ x: CGFloat, _ y: CGFloat) {
+            let from = box.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            from.press(forDuration: hold, thenDragTo: from.withOffset(CGVector(dx: x, dy: y)))
+            sleep(1)
+        }
 
-        let before = photo.screenshot().pngRepresentation
-        let place = button.frame.minY
-        box.press(forDuration: 0.8, thenDragTo: box.withOffset(CGVector(dx: 40, dy: 30)))
-        sleep(1)
-        XCTAssertEqual(button.frame.minY, place, accuracy: 2, "holding the box scrolled the page")
-        XCTAssertNotEqual(photo.screenshot().pngRepresentation, before, "holding the box did not move it")
+        let start = place()
+        let page = button.frame.minY
+        drag(hold: 0.8, 40, 30)
+        drag(hold: 0.8, 20, 30)
+        let moved = place()
+        XCTAssertEqual(moved.x - start.x, 60, accuracy: 12, "two holds did not add up")
+        XCTAssertEqual(moved.y - start.y, 60, accuracy: 12, "two holds did not add up")
+        XCTAssertEqual(button.frame.minY, page, accuracy: 2, "holding the box scrolled the page")
         attach(app, "10a-box-moved")
 
-        let moved = photo.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12)).withOffset(CGVector(dx: 40, dy: 30))
-        moved.press(forDuration: 0, thenDragTo: moved.withOffset(CGVector(dx: 0, dy: -150)))
-        sleep(1)
-        XCTAssertLessThan(button.frame.minY, place - 50, "a swipe on the box did not scroll the page")
+        drag(hold: 0, 0, -150)
+        XCTAssertLessThan(button.frame.minY, page - 50, "a swipe on the box did not scroll the page")
+        XCTAssertEqual(place().x, moved.x, accuracy: 1, "a swipe moved the box")
+        XCTAssertEqual(place().y, moved.y, accuracy: 1, "a swipe moved the box")
         attach(app, "10b-page-scrolled")
     }
 

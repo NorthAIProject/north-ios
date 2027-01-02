@@ -23,11 +23,11 @@ final class ProgressPhotoLock {
 
     private let defaults: UserDefaults
     private let authenticate: (String) async throws -> Bool
-    private let hasPasscode: () -> Bool
+    private let hasPasscode: @MainActor () -> Bool
 
     init(
         defaults: UserDefaults = .standard,
-        hasPasscode: @escaping () -> Bool = ProgressPhotoLock.deviceHasPasscode,
+        hasPasscode: @escaping @MainActor () -> Bool = ProgressPhotoLock.deviceHasPasscode,
         authenticate: @escaping (String) async throws -> Bool = ProgressPhotoLock.askDevice
     ) {
         self.defaults = defaults

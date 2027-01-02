@@ -859,6 +859,28 @@
         }
       }
     },
+    "Box that hides your face" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recuadro que oculta tu cara"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caixa que esconde seu rosto"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caixa que esconde a tua cara"
+          }
+        }
+      }
+    },
     "Change a weight and its calories follow. Swipe to take a food off the plate." : {
       "localizations" : {
         "es" : {

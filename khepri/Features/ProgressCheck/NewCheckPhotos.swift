@@ -157,6 +157,8 @@ struct NewCheckPhotos: View {
                         .accessibilityIdentifier("progress-save-photos")
                 } footer: { disclaimer }
             }
+        } else {
+            Section {} footer: { disclaimer }
         }
     }
 
@@ -299,6 +301,9 @@ private struct MaskedPhoto: View {
                             ))
                             .frame(width: rect.width, height: rect.height)
                             .contentShape(.rect.inset(by: -12))
+                            .accessibilityElement()
+                            .accessibilityLabel("Box that hides your face")
+                            .accessibilityIdentifier("face-box")
                             .position(x: rect.midX, y: rect.midY)
                             .gesture(drag(in: proxy.size))
                     }
@@ -308,6 +313,9 @@ private struct MaskedPhoto: View {
             .clipShape(.rect(cornerRadius: NorthRadius.small))
             .frame(maxHeight: 360)
             .frame(maxWidth: .infinity)
+            // A new photo or a turned phone: what was picked up is not there now.
+            .onChange(of: photo.id) { held = nil }
+            .onGeometryChange(for: CGSize.self, of: \.size) { _ in held = nil }
             .sensoryFeedback(trigger: held != nil) { _, isHeld in isHeld ? .impact : nil }
     }
 
