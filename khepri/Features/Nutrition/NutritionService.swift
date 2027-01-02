@@ -30,8 +30,13 @@ enum PlanWrite<Saved: Sendable>: Sendable {
 
 protocol NutritionServicing: Sendable {
     func log() async throws -> FoodLog
+    /// Today's planned meals, what was eaten, and the totals Today shows.
+    func today() async throws -> NutritionToday
+    /// Makes today's meals come from this plan.
+    func follow(plan id: String) async throws
     func logFood(_ ingredientID: String, grams: Double) async throws -> FoodLog
-    func logMeal(_ mealID: String) async throws -> FoodLog
+    /// `entryID` is made up here and the same on every retry of one tap.
+    func logMeal(_ mealID: String, entryID: String) async throws -> FoodLog
     func deleteEntry(_ id: String) async throws -> FoodLog
     func ingredients(matching query: String) async throws -> [Ingredient]
     func createIngredient(name: String, per100g: Macros) async throws
@@ -66,8 +71,14 @@ struct NutritionService: NutritionServicing {
     func logFood(_ ingredientID: String, grams: Double) async throws -> FoodLog {
         try await NorthAPI.call { try await api.logFood(body: .json(.init(ingredientId: ingredientID, quantityGrams: grams))).created.body.json }
     }
-    func logMeal(_ mealID: String) async throws -> FoodLog {
-        try await NorthAPI.call { try await api.logPlanMeal(body: .json(.init(mealId: mealID))).created.body.json }
+    func today() async throws -> NutritionToday {
+        try await NorthAPI.call { try await api.getNutritionToday().ok.body.json }
+    }
+    func follow(plan id: String) async throws {
+        try await NorthAPI.call { _ = try await api.followMealPlan(body: .json(.init(planId: id))).ok }
+    }
+    func logMeal(_ mealID: String, entryID: String) async throws -> FoodLog {
+        try await NorthAPI.call { try await api.logPlanMeal(body: .json(.init(id: entryID, mealId: mealID))).created.body.json }
     }
     func deleteEntry(_ id: String) async throws -> FoodLog {
         try await NorthAPI.call { try await api.deleteFoodLogEntry(path: .init(entryID: id)).ok.body.json }

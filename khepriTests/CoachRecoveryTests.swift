@@ -49,7 +49,7 @@ struct ConversationRecoveryTests {
         #expect(store.isAwaitingReply)
         #expect(store.replyError == nil)
         #expect(!store.canSend, "the reply is still owed")
-        #expect(CoachActivity.resolve(store, flash: nil, isListening: false).status == "is still thinking")
+        #expect(CoachActivity.resolve(store, flash: nil, isListening: false).status == "Still thinking")
         #expect(coach.fetches == 1)
 
         background.value = false

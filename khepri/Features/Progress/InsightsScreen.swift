@@ -7,12 +7,12 @@ import SwiftUI
 /// numbers worth watching, and the health data Apple Health sends.
 struct InsightsScreen: View {
     @State private var store = InsightsStore()
-    @State private var showsOwnAwards = false
+    @State private var path = NavigationPath()
     @Environment(AppRouter.self) private var router
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             content
                 .navigationTitle("Progress")
                 .toolbar {
@@ -25,6 +25,7 @@ struct InsightsScreen: View {
                         }
                     }
                 }
+                .navigationDestination(for: ProgressSection.self) { screen(for: $0) }
                 .navigationDestination(for: MetricRoute.self) { route in
                     MetricDetailView(key: route.key, range: store.range, service: store.service)
                 }
@@ -33,13 +34,6 @@ struct InsightsScreen: View {
                 }
                 .navigationDestination(for: AreasRoute.self) { _ in
                     AreasScreen()
-                }
-                .navigationDestination(isPresented: $showsOwnAwards) { OwnAwardsDestination() }
-                // "View on Profile" in the celebration lands here.
-                .onChange(of: router.opensOwnAwards, initial: true) { _, opens in
-                    guard opens else { return }
-                    router.opensOwnAwards = false
-                    showsOwnAwards = true
                 }
                 .navigationDestination(for: ConsistencyRoute.self) { _ in
                     ConsistencyPage(service: store.service)
@@ -50,28 +44,51 @@ struct InsightsScreen: View {
                 .refreshable { await store.load() }
         }
         .task(id: store.range) { await store.load() }
+        // A link, a nudge or the web naming one of these screens lands on it.
+        .onChange(of: router.openProgress, initial: true) { _, section in
+            guard let section else { return }
+            router.openProgress = nil
+            path = NavigationPath([section])
+        }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { Task { await store.load() } }
         }
     }
 
-    @ViewBuilder
+    /// The screens this tab holds are there whatever the numbers are doing.
     private var content: some View {
-        switch store.phase {
-        case .loading:
-            ProgressView()
-        case .failed(let message):
-            ContentUnavailableView {
-                Label("Progress did not load", systemImage: "wifi.exclamationmark")
-            } description: {
-                Text(message)
-            } actions: {
-                Button("Try Again") { Task { await store.load() } }
+        List {
+            AwardsCard()
+            ProgressLinks()
+            switch store.phase {
+            case .loading:
+                ProgressView()
+                    .frame(maxWidth: .infinity)
+                    .listRowBackground(Color.clear)
+            case .failed(let message):
+                Section {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Label("Progress did not load", systemImage: "wifi.exclamationmark").font(.headline)
+                        Text(message).font(.subheadline).foregroundStyle(.secondary)
+                        Button("Try Again") { Task { await store.load() } }
+                    }
+                }
+            case .ready:
+                if let summary = store.summary {
+                    SummarySections(summary: summary, health: store.health, recovery: store.recovery)
+                }
             }
-        case .ready:
-            if let summary = store.summary {
-                SummaryList(summary: summary, health: store.health, recovery: store.recovery)
-            }
+        }
+    }
+
+    @ViewBuilder
+    private func screen(for section: ProgressSection) -> some View {
+        switch section {
+        case .goals: GoalsScreen()
+        case .progressCheck: ProgressCheckScreen()
+        case .checkIns: CheckInsScreen()
+        case .reports: ReportsScreen()
+        case .awards: OwnAwardsDestination()
         }
     }
 }
@@ -80,111 +97,99 @@ struct MetricRoute: Hashable {
     let key: String
 }
 
-private struct SummaryList: View {
-    @Environment(AppRouter.self) private var router
+private struct SummarySections: View {
     let summary: InsightsSummary
     let health: [InsightsHealthMetric]
     let recovery: InsightsRecovery?
 
+    @ViewBuilder
     var body: some View {
-        List {
-            AwardsCard()
-
-            if summary.empty {
-                Section {
-                    Text("Nothing is logged for this window yet. Check-ins, sleep, water and workouts fill this in, and so does Apple Health once it is connected.")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
-            } else if summary.judged > 0 {
-                Section {
-                    Text("\(summary.onTrack) of \(summary.judged) on track")
-                        .northDisplayNumber(.title)
-                        .padding(.vertical, 4)
-                }
-            }
-
-            if let recovery {
-                Section {
-                    RecoveryHeadline(recovery: recovery)
-                    ForEach(recovery.signals, id: \.key) { signal in
-                        NavigationLink(value: MetricRoute(key: signal.key)) { RecoverySignalRow(signal: signal) }
-                    }
-                } header: {
-                    Text("Recovery Today")
-                } footer: {
-                    Text("HRV, resting heart rate and last night's sleep, each against your last four weeks.")
-                }
-            }
-
-            if !summary.scores.isEmpty {
-                Section("Areas") {
-                    NavigationLink(value: AreasRoute()) {
-                        Label("By Week", systemImage: "chart.line.uptrend.xyaxis")
-                    }
-                    ForEach(summary.scores, id: \.key) { score in
-                        if let domain = InsightsDomain(rawValue: score.key) {
-                            NavigationLink(value: domain) { ScoreRow(score: score) }
-                        } else {
-                            ScoreRow(score: score)
-                        }
-                    }
-                }
-            }
-
-            if !summary.pinned.isEmpty {
-                Section("Worth Watching") {
-                    ForEach(summary.pinned, id: \.label) { pinned in
-                        if let key = pinned.metricKey {
-                            NavigationLink(value: MetricRoute(key: key)) { PinnedRow(pinned: pinned) }
-                        } else {
-                            PinnedRow(pinned: pinned)
-                        }
-                    }
-                }
-            }
-
+        if summary.empty {
             Section {
-                if health.isEmpty {
-                    Text("Nothing from Apple Health in the last two weeks.")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
-                ForEach(health, id: \.key) { metric in
-                    NavigationLink(value: MetricRoute(key: metric.key)) { HealthRow(metric: metric) }
+                Text("Nothing is logged for this window yet. Check-ins, sleep, water and workouts fill this in, and so does Apple Health once it is connected.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+        } else if summary.judged > 0 {
+            Section {
+                Text("\(summary.onTrack) of \(summary.judged) on track")
+                    .northDisplayNumber(.title)
+                    .padding(.vertical, 4)
+            }
+        }
+
+        if let recovery {
+            Section {
+                RecoveryHeadline(recovery: recovery)
+                ForEach(recovery.signals, id: \.key) { signal in
+                    NavigationLink(value: MetricRoute(key: signal.key)) { RecoverySignalRow(signal: signal) }
                 }
             } header: {
-                Text("Health")
+                Text("Recovery Today")
             } footer: {
-                Text("From Apple Health, against your own last four weeks. Connect it in Settings → Connections.")
+                Text("HRV, resting heart rate and last night's sleep, each against your last four weeks.")
             }
+        }
 
-            if !summary.highlights.isEmpty {
-                Section("Highlights") {
-                    ForEach(summary.highlights, id: \.self) { Text($0).font(.subheadline) }
+        if !summary.scores.isEmpty {
+            Section("Areas") {
+                NavigationLink(value: AreasRoute()) {
+                    Label("By Week", systemImage: "chart.line.uptrend.xyaxis")
                 }
-            }
-
-            Section("More") {
-                NavigationLink(value: TrainingStatsRoute()) {
-                    Label("Training Stats", systemImage: "chart.bar.xaxis")
-                }
-                .accessibilityIdentifier("insights-training-stats")
-                // Insights look back; Horizon is the same logs looking ahead.
-                Button {
-                    router.open(.horizon)
-                } label: {
-                    Label("Horizon", systemImage: "binoculars")
-                }
-                .tint(.primary)
-                .accessibilityIdentifier("insights-horizon")
-                NavigationLink(value: ConsistencyRoute()) {
-                    Label("Consistency", systemImage: "calendar")
-                }
-                ForEach([InsightsDomain.sleep, .cardio, .patterns, .timeline, .coach, .spend]) { domain in
-                    NavigationLink(value: domain) {
-                        Label(domain.title, systemImage: domain.systemImage)
+                ForEach(summary.scores, id: \.key) { score in
+                    if let domain = InsightsDomain(rawValue: score.key) {
+                        NavigationLink(value: domain) { ScoreRow(score: score) }
+                    } else {
+                        ScoreRow(score: score)
                     }
+                }
+            }
+        }
+
+        if !summary.pinned.isEmpty {
+            Section("Worth Watching") {
+                ForEach(summary.pinned, id: \.label) { pinned in
+                    if let key = pinned.metricKey {
+                        NavigationLink(value: MetricRoute(key: key)) { PinnedRow(pinned: pinned) }
+                    } else {
+                        PinnedRow(pinned: pinned)
+                    }
+                }
+            }
+        }
+
+        Section {
+            if health.isEmpty {
+                Text("Nothing from Apple Health in the last two weeks.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            ForEach(health, id: \.key) { metric in
+                NavigationLink(value: MetricRoute(key: metric.key)) { HealthRow(metric: metric) }
+            }
+        } header: {
+            Text("Health")
+        } footer: {
+            Text("From Apple Health, against your own last four weeks. Connect it in Settings → Connections.")
+        }
+
+        if !summary.highlights.isEmpty {
+            Section("Highlights") {
+                ForEach(summary.highlights, id: \.self) { Text($0).font(.subheadline) }
+            }
+        }
+
+        Section("More") {
+            NavigationLink(value: TrainingStatsRoute()) {
+                Label("Training Stats", systemImage: "chart.bar.xaxis")
+            }
+            .accessibilityIdentifier("insights-training-stats")
+            NavigationLink(value: ConsistencyRoute()) {
+                Label("Consistency", systemImage: "calendar")
+            }
+            ForEach([InsightsDomain.sleep, .cardio, .patterns, .timeline, .coach, .spend]) { domain in
+                NavigationLink(value: domain) {
+                    Label(domain.title, systemImage: domain.systemImage)
                 }
             }
         }

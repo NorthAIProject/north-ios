@@ -16,8 +16,7 @@ final class GoalsUITests: XCTestCase {
         ])
         let app = launchSignedIn(email: email, password: password)
 
-        openTab(app, "More")
-        tap(app.buttons["Goals"])
+        openRow(app, "Progress", "progress-goals")
 
         // Onboarding's near-term goal may already be one; create another either way.
         tap(app.navigationBars.buttons["New Goal"])
@@ -52,7 +51,7 @@ final class GoalsUITests: XCTestCase {
         // Today's check-in.
         app.navigationBars.buttons.element(boundBy: 0).tap()
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        tap(app.buttons["Check-ins"])
+        openRow(app, "Progress", "progress-check-ins")
         let mood4 = app.segmentedControls.firstMatch.buttons["4"]
         tap(mood4)
         type(app.textFields["A win, however small"], "Long run done")

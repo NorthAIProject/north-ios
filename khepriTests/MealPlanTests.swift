@@ -11,12 +11,12 @@ struct MealPlanTests {
     private static let oats = Macros(calories: 380, proteinG: 13, fatG: 7, carbG: 68)
 
     /// A plan with one Monday breakfast and 30 g of carbs left that day.
-    private static func plan(mode: MealPlanMode, carbsLeft: Double = 30) -> MealPlanDetail {
+    fileprivate static func plan(mode: MealPlanMode, carbsLeft: Double = 30) -> MealPlanDetail {
         let target = Macros(calories: 1600, proteinG: 150, fatG: 70, carbG: 40)
         let consumed = Macros(calories: 40, proteinG: 0, fatG: 0, carbG: 40 - carbsLeft)
         let remaining = Macros(calories: 1560, proteinG: 150, fatG: 70, carbG: carbsLeft)
         return MealPlanDetail(
-            value1: .init(id: planID, name: "Week", description: "", planType: .lowCarb, mode: mode, dayCount: 1, totalMacros: consumed),
+            value1: .init(id: planID, name: "Week", description: "", planType: .lowCarb, mode: mode, dayCount: 1, totalMacros: consumed, following: true),
             value2: .init(objective: "", activityLevel: "", gender: "", target: target, days: [
                 .init(id: monday, weekday: 1,
                       status: .init(target: target, consumed: consumed, remaining: remaining,
@@ -243,6 +243,45 @@ extension MealPlanTests {
     }
 }
 
+@MainActor
+struct MealsStoreTests {
+    private func store(_ service: FakeNutrition) -> MealsStore { MealsStore(service: service) }
+
+    private func service() -> FakeNutrition {
+        FakeNutrition(plan: MealPlanTests.plan(mode: .easy))
+    }
+
+    @Test func oneTapLogsTheMealAndShowsIt() async {
+        let meals = store(service())
+        await meals.load()
+        #expect(await meals.log("m1"))
+        #expect(meals.today?.slots.first?.entry != nil)
+        #expect(meals.today?.totals.calories == 300)
+    }
+
+    @Test func aRetryAfterALostAnswerIsTheSameMeal() async {
+        let fake = service()
+        let meals = store(fake)
+        await meals.load()
+        fake.losesNextAnswer = true
+        #expect(await !meals.log("m1"))
+        #expect(meals.error != nil)
+        #expect(await meals.log("m1"))
+        #expect(fake.logged.count == 1, "the server already had it")
+    }
+
+    @Test func removingAMealOpensItsSlotAgain() async throws {
+        let meals = store(service())
+        await meals.load()
+        _ = await meals.log("m1")
+        let entry = try #require(meals.today?.slots.first?.entry)
+        #expect(await meals.delete(entry.id))
+        #expect(meals.today?.slots.first?.entry == nil)
+        #expect(await meals.log("m1"), "a second helping after an undo is a new entry")
+        #expect(meals.today?.slots.first?.entry?.id != entry.id)
+    }
+}
+
 /// A nutrition service that answers from memory.
 private final class FakeNutrition: NutritionServicing, @unchecked Sendable {
     var plan: MealPlanDetail
@@ -286,9 +325,32 @@ private final class FakeNutrition: NutritionServicing, @unchecked Sendable {
 
     struct Unused: Error {}
     func log() async throws -> FoodLog { throw Unused() }
+    /// Meals logged, by the entry id they were sent under, as the server keeps
+    /// them: a repeated id is the same meal.
+    private(set) var logged: [String: String] = [:]
+    /// The server stores the meal, and its answer is lost on the way back.
+    var losesNextAnswer = false
+    func today() async throws -> NutritionToday {
+        let none = Macros(calories: 0, proteinG: 0, fatG: 0, carbG: 0)
+        return NutritionToday(date: "2027-01-01", totals: .init(calories: Double(logged.count) * 300, proteinG: 0, fatG: 0, carbG: 0), slots: [
+            .init(mealNumber: 1, name: "Breakfast", optional: false, options: [.init(id: "m1", macros: none)],
+                  entry: logged.first { $0.value == "m1" }.map { .init(id: $0.key, mealId: "m1", label: "Breakfast", macros: none, loggedAt: .now) }),
+        ], others: [])
+    }
+    func follow(plan id: String) async throws {}
     func logFood(_ ingredientID: String, grams: Double) async throws -> FoodLog { throw Unused() }
-    func logMeal(_ mealID: String) async throws -> FoodLog { throw Unused() }
-    func deleteEntry(_ id: String) async throws -> FoodLog { throw Unused() }
+    func logMeal(_ mealID: String, entryID: String) async throws -> FoodLog {
+        logged[entryID] = mealID
+        if losesNextAnswer {
+            losesNextAnswer = false
+            throw URLError(.networkConnectionLost)
+        }
+        return FoodLog(date: "2027-01-01", entries: [], totals: .init(calories: 0, proteinG: 0, fatG: 0, carbG: 0))
+    }
+    func deleteEntry(_ id: String) async throws -> FoodLog {
+        logged[id] = nil
+        return FoodLog(date: "2027-01-01", entries: [], totals: .init(calories: 0, proteinG: 0, fatG: 0, carbG: 0))
+    }
     func ingredients(matching query: String) async throws -> [Ingredient] { [] }
     func createIngredient(name: String, per100g: Macros) async throws {}
     func deleteIngredient(_ id: String) async throws {}

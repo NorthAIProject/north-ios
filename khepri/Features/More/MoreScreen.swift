@@ -2,8 +2,8 @@ import NorthAPI
 import os
 import SwiftUI
 
-/// Everything that does not earn a tab: the rest of the web app's sections,
-/// and Settings.
+/// Everything that does not earn a tab: your account, the quieter parts of the
+/// day, and the people in it.
 struct MoreScreen: View {
     let user: APIUser
     @Environment(AppRouter.self) private var router
@@ -19,73 +19,67 @@ struct MoreScreen: View {
     /// can name a space the stack never showed.
     @State private var shownCrew: UUID?
     private let crewsService: CrewsServicing = CrewsService()
+    private let settings: SettingsServicing = SettingsService()
     private static let log = Logger(subsystem: "com.fernandocorreia.khepri", category: "crews")
 
     private struct Section: Identifiable {
         let id: String
         let title: LocalizedStringKey
+        let subtitle: LocalizedStringKey
         let systemImage: String
     }
 
-    private let growth: [Section] = [
-        .init(id: "daily", title: "Daily Post", systemImage: "newspaper"),
-        .init(id: "goals", title: "Goals", systemImage: "target"),
-        .init(id: "check-ins", title: "Check-ins", systemImage: "checkmark.circle"),
-        .init(id: "progress-check", title: "Progress check", systemImage: "ruler"),
-        .init(id: "reports", title: "Reports", systemImage: "doc.text"),
-        .init(id: "memories", title: "Memories", systemImage: "brain"),
-        .init(id: "knowledge", title: "Knowledge", systemImage: "books.vertical"),
-        .init(id: "awards", title: "Awards", systemImage: "rosette"),
-        .init(id: "friends", title: "Friends", systemImage: "person.2"),
-        .init(id: "crews", title: "Crews", systemImage: "flag.2.crossed"),
-        .init(id: "inbox", title: "Inbox", systemImage: "tray"),
+    private let care: [Section] = [
+        .init(id: "care", title: "Care", subtitle: "Water, sleep, habits and reminders", systemImage: "drop")
     ]
 
-    private let life: [Section] = [
-        .init(id: "nutrition", title: "Nutrition", systemImage: "fork.knife"),
-        .init(id: "care", title: "Care", systemImage: "drop"),
-        .init(id: "mind", title: "Mind", systemImage: "sparkles"),
-        .init(id: "decisions", title: "Decisions", systemImage: "arrow.triangle.branch"),
+    private let reflection: [Section] = [
+        .init(id: "daily", title: "Daily post", subtitle: "One short read a day", systemImage: "newspaper"),
+        .init(id: "mind", title: "Mind", subtitle: "Your private journal", systemImage: "book.closed"),
+        .init(
+            id: "decisions", title: "Decisions", subtitle: "What you chose, and how it turned out",
+            systemImage: "arrow.triangle.branch"
+        ),
+        .init(id: "inbox", title: "Inbox", subtitle: "Saved for later, to sort", systemImage: "tray")
+    ]
+
+    private let social: [Section] = [
+        .init(id: "friends", title: "Friends", subtitle: "Who you follow, and your invite link", systemImage: "person.2"),
+        .init(id: "crews", title: "Crews", subtitle: "Small groups that keep each other going", systemImage: "flag.2.crossed")
     ]
 
     var body: some View {
         @Bindable var router = router
         NavigationStack(path: $path) {
             List {
-                SwiftUI.Section {
-                    // A sheet rather than a pushed screen: the Sunday nudge
-                    // opens the same flow over whatever tab is showing.
-                    Button {
-                        router.open(.weeklyReview)
-                    } label: {
-                        Label("Plan the Week", systemImage: "calendar.badge.checkmark")
+                SwiftUI.Section("Account & settings") {
+                    NavigationLink(value: MoreRoute.settings(.profile)) {
+                        ProfileLabel(name: user.displayName, email: user.email)
                     }
-                    .foregroundStyle(.primary)
-                    Button {
-                        router.open(.horizon)
-                    } label: {
-                        Label("Horizon", systemImage: "binoculars")
-                    }
-                    .foregroundStyle(.primary)
-                }
-                sectionRows("Growth", growth)
-                sectionRows("Life", life)
-                SwiftUI.Section {
+                    settingsRow(.units, "Units", "Metric or imperial", systemImage: "ruler")
+                    settingsRow(.notifications, "Notifications", "What reaches you, and when", systemImage: "bell")
+                    settingsRow(.health, "Apple Health", "What Rumosol reads and writes", systemImage: "heart")
                     Button {
                         router.showsSettings = true
                     } label: {
-                        Label("Settings", systemImage: "gearshape")
+                        SubtitledLabel(
+                            "All settings", "Coach, connections, language, privacy", systemImage: "gearshape", opensSheet: true
+                        )
                     }
                     .foregroundStyle(.primary)
+                    .accessibilityIdentifier("more-settings")
                 }
+                sectionRows("Care", care)
+                sectionRows("Reflection", reflection)
+                sectionRows("Social", social)
             }
             .navigationTitle("More")
             .navigationDestination(for: MoreRoute.self) { route in
                 switch route {
                 case .section(let id):
-                    if let section = (growth + life).first(where: { $0.id == id }) {
-                        destination(for: section)
-                    }
+                    destination(forSection: id)
+                case .settings(let page):
+                    settingsPage(page)
                 case .crew(let opened):
                     // Each opening is its own space, with its own live stream,
                     // never an earlier one's state. (An id on the destination
@@ -99,9 +93,6 @@ struct MoreScreen: View {
                     .onAppear { shownCrew = opened.id }
                     .onDisappear { if shownCrew == opened.id { shownCrew = nil } }
                 }
-            }
-            .sheet(isPresented: $router.showsSettings) {
-                SettingsScreen(user: user)
             }
         }
         // A crew push or link. Handled here, at the stack's root, and not by
@@ -190,19 +181,11 @@ struct MoreScreen: View {
     }
 
     @ViewBuilder
-    private func destination(for section: Section) -> some View {
-        switch section.id {
-        case "goals": GoalsScreen()
-        case "check-ins": CheckInsScreen()
-        case "progress-check": ProgressCheckScreen()
-        case "reports": ReportsScreen()
-        case "memories": MemoriesScreen()
-        case "knowledge": KnowledgeScreen()
-        case "nutrition": NutritionScreen()
+    private func destination(forSection id: String) -> some View {
+        switch id {
         case "care": CareScreen()
         case "mind": JournalScreen()
         case "decisions": DecisionsScreen()
-        case "awards": AwardsScreen()
         case "friends": FriendsScreen()
         case "crews": CrewsScreen(path: $path)
         case "inbox": InboxScreen()
@@ -211,26 +194,70 @@ struct MoreScreen: View {
         }
     }
 
+    @ViewBuilder
+    private func settingsPage(_ page: SettingsPage) -> some View {
+        switch page {
+        case .profile: ProfileSettings(service: settings)
+        case .units: PreferenceSettings(service: settings)
+        case .notifications: NotificationSettings(service: settings)
+        case .health: HealthSettings()
+        }
+    }
+
     private func sectionRows(_ header: LocalizedStringKey, _ sections: [Section]) -> some View {
         SwiftUI.Section(header) {
             ForEach(sections) { section in
                 NavigationLink(value: MoreRoute.section(section.id)) {
-                    Label(section.title, systemImage: section.systemImage)
+                    SubtitledLabel(section.title, section.subtitle, systemImage: section.systemImage)
                 }
                 .badge(section.id == "crews" ? crewUnread.total : 0)
+                .accessibilityIdentifier("more-\(section.id)")
             }
         }
     }
+
+    private func settingsRow(
+        _ page: SettingsPage, _ title: LocalizedStringKey, _ subtitle: LocalizedStringKey, systemImage: String
+    ) -> some View {
+        NavigationLink(value: MoreRoute.settings(page)) { SubtitledLabel(title, subtitle, systemImage: systemImage) }
+            .accessibilityIdentifier("more-\(page.rawValue)")
+    }
 }
 
-/// A screen on the More tab's stack: a section, or one crew's space over
-/// Crews. Crew spaces live on the path itself rather than in a nested
+/// Who is signed in, by name when there is one.
+private struct ProfileLabel: View {
+    let name: String
+    let email: String
+
+    var body: some View {
+        Label {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(verbatim: name.isEmpty ? String(localized: "Account") : name)
+                Text(verbatim: email)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+        } icon: {
+            Image(systemName: "person.crop.circle")
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// The settings opened straight from More. The rest are behind All settings.
+enum SettingsPage: String, Hashable {
+    case profile, units, notifications, health
+}
+
+/// A screen on the More tab's stack: a section, one settings page, or one
+/// crew's space over Crews. Crew spaces live on the path itself rather than in a nested
 /// `navigationDestination(item:)`: a path-bound stack drops item-pushed
 /// screens whenever it updates (a link setting the tab and section is
 /// enough), which left a stale space on screen and pushed a second one under
 /// it.
 enum MoreRoute: Hashable {
     case section(String)
+    case settings(SettingsPage)
     case crew(OpenedCrew)
 }
 

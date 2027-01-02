@@ -45,7 +45,8 @@ extension View {
         }
         // Move to the step's tab as it starts, so its anchor exists to find.
         .onChange(of: tour.current) { _, step in
-            if let step { router.selectedTab = step.tab }
+            // Plan's spot is on Training, whichever segment was left showing.
+            if step == .plan { router.open(.plan(.training)) } else if let step { router.selectedTab = step.tab }
         }
         .animation(.easeInOut(duration: 0.25), value: tour.current)
     }

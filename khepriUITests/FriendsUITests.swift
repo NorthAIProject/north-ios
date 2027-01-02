@@ -20,14 +20,15 @@ final class FriendsUITests: XCTestCase {
         }
         let app = launchSignedIn(email: email, password: password)
 
-        openTab(app, "More")
-        tap(app.buttons["Friends"])
+        openRow(app, "More", "more-friends")
         XCTAssertTrue(app.navigationBars["Friends"].waitForExistence(timeout: 15))
         XCTAssertTrue(app.buttons["Share Your Invite Link"].waitForExistence(timeout: 15))
         XCTAssertTrue(named("Leo", in: app).waitForExistence(timeout: 10), "the inviter is not listed")
         // Leo shares goals and achieved one: it is in Recent, with kudos.
         XCTAssertTrue(app.staticTexts["Achieved a goal: Run a half marathon"].waitForExistence(timeout: 10), "Leo's goal is not in Recent")
-        tap(app.buttons["Give kudos"])
+        let kudos = app.buttons["Give kudos"].firstMatch
+        scroll(app, to: kudos)
+        tap(kudos)
         XCTAssertTrue(app.buttons["Take back kudos"].waitForExistence(timeout: 10), "kudos did not stick")
         attach(app, "01-friends")
 

@@ -87,7 +87,7 @@ struct ConversationStoreTests {
             try await Task.sleep(for: .milliseconds(2))
         }
         #expect(store.isDeciding)
-        #expect(CoachActivity.resolve(store, flash: nil, isListening: false) == CoachActivity(mood: .working, status: "is on it"))
+        #expect(CoachActivity.resolve(store, flash: nil, isListening: false) == CoachActivity(mood: .working, status: "On it"))
 
         await store.decide(approve: true)
         await first.value
@@ -256,22 +256,22 @@ struct ConversationStoreTests {
 struct CoachActivityTests {
     @Test func eachStateHasItsMoodAndStatus() {
         #expect(CoachActivity.resolve(phase: .ready) == .ready)
-        #expect(CoachActivity.resolve(phase: .loading) == CoachActivity(mood: .working, status: "is catching up"))
-        #expect(CoachActivity.resolve(phase: .replying) == CoachActivity(mood: .working, status: "is thinking"))
-        #expect(CoachActivity.resolve(phase: .replying, hasReplyText: true) == CoachActivity(mood: .working, status: "is writing"))
-        #expect(CoachActivity.resolve(phase: .ready, awaitingApproval: true) == CoachActivity(mood: .idle, status: "needs your OK"))
-        #expect(CoachActivity.resolve(phase: .ready, awaitingApproval: true, isDeciding: true) == CoachActivity(mood: .working, status: "is on it"))
-        #expect(CoachActivity.resolve(phase: .ready, flash: .done) == CoachActivity(mood: .celebrating, status: "is done"))
-        #expect(CoachActivity.resolve(phase: .ready, isListening: true) == CoachActivity(mood: .listening, status: "is listening"))
-        #expect(CoachActivity.resolve(phase: .ready, replyFailed: true) == CoachActivity(mood: .idle, status: "hit a snag"))
-        #expect(CoachActivity.resolve(phase: .failed("offline")) == CoachActivity(mood: .idle, status: "hit a snag"))
-        #expect(CoachActivity.resolve(phase: .ready, ended: true) == CoachActivity(mood: .idle, status: "finished this reflection"))
+        #expect(CoachActivity.resolve(phase: .loading) == CoachActivity(mood: .working, status: "Catching up"))
+        #expect(CoachActivity.resolve(phase: .replying) == CoachActivity(mood: .working, status: "Thinking"))
+        #expect(CoachActivity.resolve(phase: .replying, hasReplyText: true) == CoachActivity(mood: .working, status: "Writing"))
+        #expect(CoachActivity.resolve(phase: .ready, awaitingApproval: true) == CoachActivity(mood: .waiting, status: "Needs your OK"))
+        #expect(CoachActivity.resolve(phase: .ready, awaitingApproval: true, isDeciding: true) == CoachActivity(mood: .working, status: "On it"))
+        #expect(CoachActivity.resolve(phase: .ready, flash: .done) == CoachActivity(mood: .celebrating, status: "Finished"))
+        #expect(CoachActivity.resolve(phase: .ready, isListening: true) == CoachActivity(mood: .listening, status: "Listening"))
+        #expect(CoachActivity.resolve(phase: .ready, replyFailed: true) == CoachActivity(mood: .waiting, status: "Hit a snag"))
+        #expect(CoachActivity.resolve(phase: .failed("offline")) == CoachActivity(mood: .waiting, status: "Hit a snag"))
+        #expect(CoachActivity.resolve(phase: .ready, ended: true) == CoachActivity(mood: .idle, status: "Reflection finished"))
     }
 
     @Test func aReplyBeingWrittenOutranksEverythingElse() {
         let activity = CoachActivity.resolve(phase: .replying, awaitingApproval: true, replyFailed: true, flash: .done, isListening: true)
-        #expect(activity.status == "is thinking")
-        #expect(CoachActivity.resolve(phase: .ready, awaitingApproval: true, isListening: true).status == "needs your OK")
+        #expect(activity.status == "Thinking")
+        #expect(CoachActivity.resolve(phase: .ready, awaitingApproval: true, isListening: true).status == "Needs your OK")
         #expect(CoachActivity.resolve(phase: .ready, replyFailed: true, isListening: true).mood == .listening)
     }
 
@@ -286,12 +286,12 @@ struct CoachActivityTests {
     @Test func theStoreDrivesTheHeaderFromThinkingToWriting() async throws {
         let coach = FakeCoach(reply: [.token("Hands under "), .done(messageID: "stored-1")])
         let store = ConversationStore(conversationID: "c1", title: "", coach: coach)
-        #expect(CoachActivity.resolve(store, flash: nil, isListening: false).status == "is catching up")
+        #expect(CoachActivity.resolve(store, flash: nil, isListening: false).status == "Catching up")
         await store.load()
         #expect(CoachActivity.resolve(store, flash: nil, isListening: false) == .ready)
 
         store.send("How do I do a push-up?")
-        #expect(CoachActivity.resolve(store, flash: nil, isListening: false).status == "is thinking")
+        #expect(CoachActivity.resolve(store, flash: nil, isListening: false).status == "Thinking")
         for _ in 0..<200 where store.phase != .ready {
             try await Task.sleep(for: .milliseconds(5))
         }
@@ -391,13 +391,29 @@ final class FakeCoach: CoachServicing, @unchecked Sendable {
         return history[0]
     }
 
-    func conversations() async throws -> [ConversationSummary] { [] }
+    /// Chats the list pages through, two at a time, or as many as were asked
+    /// for when `pageSize` is nil.
+    var chats: [ConversationSummary] = []
+    var pageSize: Int? = 2
+    var deleteError: Error?
+    func conversations(matching query: String, before: String?, limit: Int) async throws -> ConversationPage {
+        let found = chats.filter { query.isEmpty || $0.title.contains(query) }
+        let start = before.flatMap(Int.init) ?? 0
+        let end = min(start + (pageSize ?? limit), found.count)
+        return .init(conversations: Array(found[start..<end]), nextBefore: end < found.count ? "\(end)" : nil)
+    }
+    func rename(_ id: String, to title: String) async throws -> ConversationSummary {
+        ConversationSummary(id: id, title: title, kind: .chat, ended: false, updatedAt: .now)
+    }
     func start(reflection: Bool) async throws -> ConversationSummary {
         started += 1
         if let startError { throw startError }
         return ConversationSummary(id: "c\(started)", title: "New", kind: .chat, ended: false, updatedAt: .now)
     }
-    func delete(_ id: String) async throws {}
+    func delete(_ id: String) async throws {
+        if let deleteError { throw deleteError }
+        chats.removeAll { $0.id == id }
+    }
     func exercise(_ slug: String) async throws -> ExerciseDetail { throw APIError.invalidResponse }
 
     private static func stream(

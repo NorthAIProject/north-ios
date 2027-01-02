@@ -1,5 +1,6 @@
 import Foundation
 import NorthAPI
+import NorthKit
 import Testing
 @testable import khepri
 
@@ -31,9 +32,32 @@ private func response(date: String = "2026-09-26", isToday: Bool = true) -> DayR
     )
 }
 
-actor FakeDayService: DayServicing {
+func liveDay(date: String = "2026-09-26", isToday: Bool = true, waterMl: Int = 0, status: String = "none") -> DaySnapshot {
+    DaySnapshot(
+        date: date, isToday: isToday, now: .now, summary: isToday ? "Still to log: water." : "", coachPrompts: [],
+        workout: .init(status: status, exerciseCount: 0, lighter: false),
+        finished: .init(count: 0, minutes: 0, calories: 0, labels: []),
+        nutrition: .init(logged: false, entries: 0, calories: 0, proteinG: 0, carbG: 0, fatG: 0),
+        water: .init(totalMl: waterMl, targetMl: 2000, incrementMl: 250),
+        habits: [], consistency: .init(checkInStreak: 0, sessionsDone: 0, sessionsPlanned: 0)
+    )
+}
+
+@MainActor
+final class FakeDayService: DayServicing {
     private(set) var asked: [String?] = []
     var fail = false
+    /// What the server has counted so far.
+    var waterMl = 0
+    /// Runs while a live answer is on its way.
+    var duringLive: (() async -> Void)?
+
+    func live(_ date: String?) async throws -> DaySnapshot {
+        if fail { throw URLError(.notConnectedToInternet) }
+        let answer = liveDay(date: date ?? "2026-09-26", isToday: date == nil, waterMl: waterMl)
+        await duringLive?()
+        return answer
+    }
 
     func day(_ date: String?) async throws -> DayResponse {
         asked.append(date)
@@ -107,7 +131,6 @@ struct DayMathTests {
         let rings = DayMath.activityRings(day.activity)
         #expect(rings.map(\.fraction) == [0.5, 1, 0])
         #expect(DayMath.fraction(10, 0) == 0)
-        #expect(DayMath.macroRings(day.food).map(\.fraction) == [0.5, 0.5, 1])
     }
 
     @Test func theTimelineReadsLatestFirstWithNowAndMarkersInPlace() {
@@ -140,9 +163,16 @@ struct DayMathTests {
     }
 }
 
-actor RecordingActions: DayActing {
+@MainActor
+final class RecordingActions: DayActing {
     private(set) var calls: [String] = []
-    func logWater(_ ml: Int) async throws { calls.append("water \(ml)") }
+    var onWater: ((Int) async throws -> Void)?
+    func logWater(_ ml: Int) async throws {
+        try await onWater?(ml)
+        calls.append("water \(ml)")
+    }
+    func logSleep(_ request: Components.Schemas.SleepRequest) async throws { calls.append("sleep \(request.durationMinutes)") }
+    func setHabit(id: String, done: Bool) async throws { calls.append("habit \(id) \(done)") }
     func logCaffeine(preset: String) async throws { calls.append("caffeine \(preset)") }
     func logCaffeine(mg: Int, label: String?) async throws { calls.append("caffeine \(mg) \(label ?? "")") }
     func logSupplement(preset: String, count: Int) async throws { calls.append("supplement \(preset) \(count)") }
@@ -177,6 +207,110 @@ struct DayActionTests {
         #expect(store.actionError != nil)
         #expect(await service.asked.count == 1)
         #expect(store.writes == 0, "nothing changed, so nothing else reloads")
+    }
+}
+
+@MainActor
+struct WaterTests {
+    /// Three quick taps: each is on the tile at once, none is lost when the
+    /// answers come back, and the day is read after the last.
+    @Test func quickTapsAddUp() async {
+        let service = FakeDayService(), actions = RecordingActions()
+        let store = DayStore(service: service, actions: actions)
+        await store.load()
+        var taps: [Task<Void, Never>] = []
+        actions.onWater = { ml in
+            if taps.count < 3 { taps.append(Task { await store.drinkWater() }); await Task.yield() }
+            service.waterMl += ml
+        }
+        await store.drinkWater()
+        for tap in taps { await tap.value }
+        #expect(actions.calls.count == 4)
+        #expect(store.waterMl == 1000)
+        #expect(service.waterMl == 1000)
+    }
+
+    @Test func theTileMovesBeforeTheServerAnswers() async {
+        let service = FakeDayService(), actions = RecordingActions()
+        let store = DayStore(service: service, actions: actions)
+        await store.load()
+        var shown = 0
+        actions.onWater = { ml in
+            shown = store.waterMl
+            service.waterMl += ml
+        }
+        await store.drinkWater()
+        #expect(shown == 250)
+        #expect(store.waterMl == 250)
+        #expect(store.writes == 1)
+    }
+
+    @Test func aRefusedTapGoesBack() async {
+        let service = FakeDayService(), actions = RecordingActions()
+        service.waterMl = 500
+        let store = DayStore(service: service, actions: actions)
+        await store.load()
+        actions.onWater = { _ in throw URLError(.notConnectedToInternet) }
+        await store.drinkWater()
+        #expect(store.waterMl == 500)
+        #expect(store.actionError != nil)
+        #expect(store.writes == 0)
+    }
+
+    /// Yesterday's name over today's numbers would be worse than an error.
+    @Test func aDayThatDidNotLoadShowsNoOtherDaysNumbers() async {
+        let service = FakeDayService()
+        let store = DayStore(service: service)
+        await store.load()
+        service.failNext()
+        await store.step(-1)
+        #expect(store.live == nil)
+        #expect(store.day == nil)
+        #expect(store.error != nil)
+    }
+
+    /// Two loads of the same day: the one asked last is the one that counts.
+    @Test func aSlowLoadDoesNotReplaceANewerOne() async {
+        let service = FakeDayService()
+        let store = DayStore(service: service)
+        service.duringLive = {
+            service.duringLive = nil
+            service.waterMl = 500
+            await store.load()
+        }
+        await store.load()
+        #expect(store.live?.water.totalMl == 500)
+    }
+
+    /// Today is the account's: on Kiritimati it is often tomorrow already.
+    @Test(arguments: ["Pacific/Kiritimati", "Pacific/Pago_Pago"])
+    func steppingStartsFromTheAccountsToday(_ name: String) async throws {
+        let zone = try #require(TimeZone(identifier: name))
+        let service = FakeDayService()
+        let store = DayStore(service: service, timeZone: { zone })
+        await store.step(-1)
+        var account = Calendar(identifier: .gregorian)
+        account.timeZone = zone
+        let parts = account.dateComponents([.year, .month, .day], from: try #require(account.date(byAdding: .day, value: -1, to: .now)))
+        let expected = String(format: "%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
+        #expect(service.asked == [expected])
+        #expect(store.isYesterday)
+        await store.step(1)
+        #expect(service.asked.last == .some(nil))
+    }
+
+    /// An answer for the day just left must not land on the one now showing.
+    @Test func aLateAnswerForAnotherDateIsDropped() async {
+        let service = FakeDayService()
+        let store = DayStore(service: service)
+        await store.load()
+        service.duringLive = {
+            service.duringLive = nil
+            await store.goToToday()
+        }
+        await store.step(-1)
+        #expect(store.isToday)
+        #expect(store.live?.isToday == true)
     }
 }
 

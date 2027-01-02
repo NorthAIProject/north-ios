@@ -3,7 +3,7 @@ import NorthAPI
 import Observation
 import SwiftUI
 
-/// One visit to the quick coach, from the hold on Today's orb until the
+/// One visit to the quick coach, from the hold on Today's microphone until the
 /// overlay closes: listening, the question, and the same conversation for any
 /// follow-ups. The conversation is a normal Coach chat, made when the first
 /// message goes, so opening and closing leaves nothing behind.

@@ -5,6 +5,8 @@ import NorthAPI
 /// store reloads the day afterwards rather than patching it by hand.
 protocol DayActing: Sendable {
     func logWater(_ ml: Int) async throws
+    func logSleep(_ request: Components.Schemas.SleepRequest) async throws
+    func setHabit(id: String, done: Bool) async throws
     func logCaffeine(preset: String) async throws
     /// A drink with no preset: the amount typed by hand and an optional name.
     func logCaffeine(mg: Int, label: String?) async throws
@@ -25,6 +27,12 @@ struct DayActions: DayActing {
 
     func logWater(_ ml: Int) async throws {
         _ = try await NorthAPI.call { try await api.logWater(body: .json(.init(amountMl: ml))).created.body.json }
+    }
+    func logSleep(_ request: Components.Schemas.SleepRequest) async throws {
+        _ = try await CareService(api: api).logSleep(request)
+    }
+    func setHabit(id: String, done: Bool) async throws {
+        _ = try await CareService(api: api).setHabit(id, done: done)
     }
     func logCaffeine(preset: String) async throws {
         _ = try await NorthAPI.call { try await api.logCaffeine(body: .json(.init(preset: preset))).created.body.json }

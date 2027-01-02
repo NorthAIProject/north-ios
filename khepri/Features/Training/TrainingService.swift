@@ -45,6 +45,12 @@ protocol TrainingServicing: Sendable {
     func week(next: Bool) async throws -> TrainingWeek
     func setWeek(_ request: WeekRequest, next: Bool) async throws -> TrainingWeek
     func resetWeek(next: Bool) async throws -> TrainingWeek
+    /// One session of this week put on another day, let go, or put back.
+    func moveSession(_ weekday: String, to: String) async throws -> TrainingWeek
+    func skipSession(_ weekday: String) async throws -> TrainingWeek
+    func undoSession(_ weekday: String) async throws -> TrainingWeek
+    /// How a plan reads: its name, notes and day names.
+    func describe(plan: String, as description: Components.Schemas.PlanDescription) async throws -> PlanEditResult
     /// What `setWeek` would make of a request, without saving it.
     func suggestWeek(_ request: WeekRequest, next: Bool) async throws -> WeekSuggestion
 }
@@ -149,6 +155,24 @@ struct TrainingService: TrainingServicing {
         try await NorthAPI.call { try await api.resetTrainingWeek(query: .init(week: next ? .next : nil)).ok.body.json }
     }
 
+    func moveSession(_ weekday: String, to: String) async throws -> TrainingWeek {
+        try await NorthAPI.call {
+            try await api.moveTrainingSession(path: .init(weekday: weekday), body: .json(.init(to: to))).ok.body.json
+        }
+    }
+
+    func skipSession(_ weekday: String) async throws -> TrainingWeek {
+        try await NorthAPI.call { try await api.skipTrainingSession(path: .init(weekday: weekday)).ok.body.json }
+    }
+
+    func undoSession(_ weekday: String) async throws -> TrainingWeek {
+        try await NorthAPI.call { try await api.undoTrainingSession(path: .init(weekday: weekday)).ok.body.json }
+    }
+
+    func describe(plan: String, as description: Components.Schemas.PlanDescription) async throws -> PlanEditResult {
+        try await edit { try await api.describePlan(path: .init(planID: plan), body: .json(description)) }
+    }
+
     func suggestWeek(_ request: WeekRequest, next: Bool) async throws -> WeekSuggestion {
         try await NorthAPI.call {
             try await api.suggestTrainingWeek(query: .init(week: next ? .next : nil), body: .json(request)).ok.body.json
@@ -221,6 +245,15 @@ extension Operations.MoveExercise.Output: PlanEditOutput {
 }
 
 extension Operations.SetPrescription.Output: PlanEditOutput {
+    var savedPlan: PlanDetail? {
+        get throws { if case .ok(let ok) = self { try ok.body.json } else { nil } }
+    }
+    var supersededPlan: PlanDetail? {
+        get throws { if case .conflict(let conflict) = self { try conflict.body.json } else { nil } }
+    }
+}
+
+extension Operations.DescribePlan.Output: PlanEditOutput {
     var savedPlan: PlanDetail? {
         get throws { if case .ok(let ok) = self { try ok.body.json } else { nil } }
     }

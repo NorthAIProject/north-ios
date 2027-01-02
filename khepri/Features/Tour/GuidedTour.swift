@@ -3,15 +3,15 @@ import Observation
 
 /// One stop on the tour: a tab, and what to say about it.
 enum TourStep: Int, CaseIterable, Identifiable {
-    case today, coach, training
+    case today, plan, coach
 
     var id: Int { rawValue }
 
     var tab: AppTab {
         switch self {
         case .today: .today
+        case .plan: .plan
         case .coach: .coach
-        case .training: .training
         }
     }
 
@@ -19,15 +19,15 @@ enum TourStep: Int, CaseIterable, Identifiable {
         switch self {
         case .today: String(localized: "Your day, at a glance")
         case .coach: String(localized: "Your coach")
-        case .training: String(localized: "Training")
+        case .plan: String(localized: "Your plan")
         }
     }
 
     var message: String {
         switch self {
-        case .today: String(localized: "One next step, your streak, and what moved. Pull down to refresh; the web and Telegram update the same day.")
-        case .coach: String(localized: "Ask anything, from how to do a push-up to how your week went. Same coach as Telegram, with more room.")
-        case .training: String(localized: "Your plan, each workout, and a reminder before it starts.")
+        case .today: String(localized: "Your workout, your food, water and sleep as they stand now. Log from here, or hold the microphone and say it.")
+        case .coach: String(localized: "Every chat in one place. Ask about today, your plan or how your week went. Same coach as Telegram, with more room.")
+        case .plan: String(localized: "Your workouts, your meals and the week ahead, in one place.")
         }
     }
 }

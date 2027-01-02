@@ -28,8 +28,7 @@ final class ProgressCheckUITests: XCTestCase {
         attach(app, "00-today-modelled")
         attachFigure(app, "00-figure-modelled")
 
-        openTab(app, "More")
-        tap(app.buttons["Progress check"].firstMatch)
+        openRow(app, "Progress", "progress-progress-check")
         XCTAssertTrue(app.navigationBars["Progress check"].waitForExistence(timeout: 10))
         attach(app, "01-progress-empty")
         tap(app.buttons["progress-new"])

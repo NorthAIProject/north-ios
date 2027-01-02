@@ -93,7 +93,7 @@ struct FirstWeekReviewFlow: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             next(String(localized: "Build a habit", comment: "First-week review link to Care"), systemImage: "leaf", to: .section("care"))
-            next(String(localized: "Pick a training plan", comment: "First-week review link to Training"), systemImage: "figure.strengthtraining.traditional", to: .tab(.training))
+            next(String(localized: "Pick a training plan", comment: "First-week review link to Training"), systemImage: "figure.strengthtraining.traditional", to: .plan(.training))
             next(String(localized: "Join a crew", comment: "First-week review link to Crews"), systemImage: "person.3", to: .section("crews"))
         }
     }

@@ -17,8 +17,7 @@ final class KnowledgeUITests: XCTestCase {
         ])
         let app = launchSignedIn(email: email, password: password)
 
-        openTab(app, "More")
-        tap(app.buttons["Knowledge"])
+        openCoachContext(app, "Knowledge")
         // A new account's library is empty, and the empty state offers the
         // note directly.
         XCTAssertTrue(app.staticTexts["Your library is empty"].waitForExistence(timeout: 15))
@@ -38,7 +37,8 @@ final class KnowledgeUITests: XCTestCase {
         }, evaluatedWith: nil)
         wait(for: [ready], timeout: 60)
 
-        let search = app.searchFields.firstMatch
+        // By name: the chat list behind this sheet has a search field too.
+        let search = app.searchFields["Search your library"]
         if !search.exists { app.swipeDown() }
         type(search, "wall sits")
         let match = app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'Wall sits'")).firstMatch
@@ -94,8 +94,7 @@ final class KnowledgeUITests: XCTestCase {
         wait(for: [ready], timeout: 60)
         let app = launchSignedIn(email: email, password: password)
 
-        openTab(app, "More")
-        tap(app.buttons["Knowledge"])
+        openCoachContext(app, "Knowledge")
         tap(app.staticTexts["Half marathon plan"])
         let contents = app.staticTexts.matching(NSPredicate(format: "label ==[c] 'Contents'")).firstMatch
         XCTAssertTrue(contents.waitForExistence(timeout: 15))

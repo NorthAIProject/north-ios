@@ -22,16 +22,6 @@ enum DayMath {
         ]
     }
 
-    /// Macro rings against the plan. Without a plan every ring reads empty
-    /// rather than full: there is nothing to have met.
-    static func macroRings(_ f: Components.Schemas.DayFood) -> [RingValue] {
-        [
-            RingValue(id: "protein", fraction: fraction(f.proteinG, f.goal?.proteinG ?? 0), color: NorthColor.Day.protein),
-            RingValue(id: "carb", fraction: fraction(f.carbG, f.goal?.carbG ?? 0), color: NorthColor.Day.carb),
-            RingValue(id: "fat", fraction: fraction(f.fatG, f.goal?.fatG ?? 0), color: NorthColor.Day.fat),
-        ]
-    }
-
     static let stageOrder = ["deep", "rem", "core", "awake"]
 
     static func stageName(_ stage: String) -> LocalizedStringKey {

@@ -58,11 +58,7 @@ final class AppearanceUITests: XCTestCase {
 
     @MainActor
     private func openSettings(_ app: XCUIApplication) {
-        openTab(app, "More")
-        // The last row of a lazy list: not in the tree until scrolled to.
-        let settings = app.buttons["Settings"]
-        for _ in 0..<4 where !settings.isHittable { app.swipeUp() }
-        tap(settings)
+        openRow(app, "More", "more-settings")
     }
 
     /// The App section, where the picker is, in view.

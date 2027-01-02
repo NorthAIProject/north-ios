@@ -19,7 +19,10 @@ final class ParityUITests: XCTestCase {
         // A score row opens its domain page.
         openTab(app, "Progress")
         XCTAssertTrue(app.navigationBars["Progress"].waitForExistence(timeout: 15))
-        tap(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Body'")).firstMatch)
+        // Below the screens this tab links to, and a List builds only what shows.
+        let body = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Body'")).firstMatch
+        scroll(app, to: body)
+        tap(body)
         XCTAssertTrue(app.navigationBars["Body"].waitForExistence(timeout: 15))
         XCTAssertTrue(app.staticTexts["Hours Slept"].waitForExistence(timeout: 15), "the body page did not load")
         attach(app, "01-body")
@@ -34,8 +37,8 @@ final class ParityUITests: XCTestCase {
         attach(app, "02-timeline")
 
         // Log an activity after the fact; it lands in the history.
-        openTab(app, "Training")
-        tap(app.buttons["Training Options"])
+        openPlan(app, "Training")
+        tap(app.buttons["Manage"])
         tap(app.buttons["Activity History"])
         XCTAssertTrue(app.navigationBars["Activity History"].waitForExistence(timeout: 15))
         tap(app.buttons["Log Activity"])
@@ -47,8 +50,7 @@ final class ParityUITests: XCTestCase {
 
         // A diet switched is still switched after leaving and coming back, so
         // it reached the server.
-        openTab(app, "More")
-        tap(app.buttons["Settings"])
+        openRow(app, "More", "more-settings")
         let diets = app.buttons["Diets"]
         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 15))
         for _ in 0..<6 where !diets.isHittable { app.swipeUp() }

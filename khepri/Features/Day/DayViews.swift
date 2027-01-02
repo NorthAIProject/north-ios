@@ -4,9 +4,11 @@ import SwiftUI
 
 /// My Day: the vitals strip, the card grid, the body and the day's timeline.
 /// Every card opens its detail in a sheet.
-struct DayDashboard: View {
+struct DayDashboard<Activity: View>: View {
     let day: DayResponse
     var store: DayStore?
+    /// The week's activity, which another screen owns, under the day's cards.
+    @ViewBuilder let activity: Activity
     @State private var detail: DayCardKind?
     @State private var editingBody = false
     @State private var soreRegion: String?
@@ -14,13 +16,14 @@ struct DayDashboard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             VitalsStrip(day: day)
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
-                ForEach(DayCardKind.allCases) { kind in
-                    Button { detail = kind } label: { DayCardView(kind: kind, day: day) }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("day-card-\(kind.rawValue)")
+            Grid(horizontalSpacing: 12, verticalSpacing: 12) {
+                GridRow {
+                    card(.fast)
+                    card(.activity)
                 }
+                card(.nutrients)
             }
+            activity
             BodyCard(
                 measurements: day.body, bodyMap: store?.bodyMap, shape: store?.bodyShape ?? .modelled,
                 soreness: store?.sorenessFigure
@@ -46,22 +49,24 @@ struct DayDashboard: View {
             if let store { BodySheet(day: day, store: store, startingRegion: soreRegion) }
         }
     }
+
+    private func card(_ kind: DayCardKind) -> some View {
+        Button { detail = kind } label: { DayCardView(kind: kind, day: day) }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("day-card-\(kind.rawValue)")
+    }
 }
 
 enum DayCardKind: String, CaseIterable, Identifiable {
-    case fast, food, water, activity, sleep, workouts, nutrients, streak
+    case fast, activity, nutrients, sleep
     var id: String { rawValue }
 
     var title: LocalizedStringKey {
         switch self {
         case .fast: "Fasting"
         case .nutrients: "Nutrients"
-        case .food: "Food"
-        case .water: "Water"
         case .activity: "Activity"
         case .sleep: "Sleep"
-        case .workouts: "Workouts"
-        case .streak: "Streak"
         }
     }
 
@@ -69,12 +74,8 @@ enum DayCardKind: String, CaseIterable, Identifiable {
         switch self {
         case .fast: "timer"
         case .nutrients: "leaf"
-        case .food: "fork.knife"
-        case .water: "drop"
         case .activity: "waveform.path.ecg"
         case .sleep: "moon"
-        case .workouts: "figure.run"
-        case .streak: "flame"
         }
     }
 
@@ -82,24 +83,17 @@ enum DayCardKind: String, CaseIterable, Identifiable {
         switch self {
         case .fast: NorthColor.Day.food
         case .nutrients: NorthColor.Day.food
-        case .food: NorthColor.Day.food
-        case .water: NorthColor.Day.water
         case .activity: NorthColor.Day.move
         case .sleep: NorthColor.Day.sleep
-        case .workouts: NorthColor.train
-        case .streak: NorthColor.ember
         }
     }
 
     /// The same hue for the card's title, which is small text.
     var textColor: Color {
         switch self {
-        case .fast, .nutrients, .food: NorthColor.Day.foodText
-        case .water: NorthColor.Day.waterText
+        case .fast, .nutrients: NorthColor.Day.foodText
         case .activity: NorthColor.Day.moveText
         case .sleep: NorthColor.Day.sleepText
-        case .workouts: NorthColor.trainText
-        case .streak: NorthColor.ember
         }
     }
 }
@@ -122,9 +116,6 @@ struct VitalsStrip: View {
             if let tracker = day.milestones.first {
                 VitalTile(label: LocalizedStringKey(tracker.name), value: String(tracker.monthsSince), unit: String(localized: "mo", comment: "Months, unit"),
                           fraction: tracker.fraction, color: tracker.due ? NorthColor.Day.move : NorthColor.Day.stand)
-            } else {
-                VitalTile(label: "Streak", value: String(day.streak), unit: String(localized: "d", comment: "Days, unit"),
-                          fraction: Double(day.streak % 7) / 7, color: NorthColor.ember)
             }
         }
     }
@@ -155,7 +146,7 @@ private struct VitalTile: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 10)
-        .background(NorthColor.surface, in: .rect(cornerRadius: NorthRadius.medium))
+        .background(Color(.secondarySystemBackground), in: .rect(cornerRadius: NorthRadius.medium))
         .accessibilityElement(children: .combine)
     }
 }
@@ -179,18 +170,15 @@ private struct DayCardView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         }
         .padding(12)
-        .frame(minHeight: 150, alignment: .top)
-        .background(NorthColor.surface, in: .rect(cornerRadius: NorthRadius.large))
+        .frame(minHeight: kind == .nutrients ? 0 : 150, alignment: .top)
+        .background(Color(.secondarySystemBackground), in: .rect(cornerRadius: NorthRadius.large))
         .contentShape(.rect)
     }
 
     private var meta: String {
         switch kind {
-        case .food: String(localized: "\(Int(day.food.calories.rounded())) kcal")
-        case .workouts: String(day.workouts.count)
         case .sleep: day.sleep?.quality.map { "\($0)/5" } ?? ""
         case .fast: day.fast.map { DayMath.phaseName($0.phase) } ?? ""
-        case .streak: String(localized: "Level \(day.level)")
         default: ""
         }
     }
@@ -217,27 +205,6 @@ private struct DayCardView: View {
                         .font(.caption).foregroundStyle(NorthColor.warning).lineLimit(2)
                 }
             }
-        case .food:
-            HStack {
-                MultiRingView(rings: DayMath.macroRings(day.food), lineWidth: 6)
-                    .frame(width: 64, height: 64)
-                Spacer()
-                VStack(alignment: .trailing, spacing: 2) {
-                    MacroLine(letter: String(localized: "P", comment: "Protein, one-letter abbreviation"), grams: day.food.proteinG, color: NorthColor.Day.protein)
-                    MacroLine(letter: String(localized: "C", comment: "Carbohydrates, one-letter abbreviation"), grams: day.food.carbG, color: NorthColor.Day.carb)
-                    MacroLine(letter: String(localized: "F", comment: "Fat, one-letter abbreviation"), grams: day.food.fatG, color: NorthColor.Day.fat)
-                }
-            }
-        case .water:
-            HStack(alignment: .bottom) {
-                VStack(alignment: .leading) {
-                    Text(day.water.totalMl, format: .number).font(.title.weight(.semibold).monospacedDigit())
-                    Text("ml today").font(.caption).foregroundStyle(NorthColor.mutedForeground)
-                }
-                Spacer()
-                WaterGlass(fraction: DayMath.fraction(Double(day.water.totalMl), Double(day.water.targetMl)))
-                    .frame(width: 34, height: 48)
-            }
         case .activity:
             HStack {
                 MultiRingView(rings: DayMath.activityRings(day.activity), lineWidth: 7)
@@ -261,18 +228,6 @@ private struct DayCardView: View {
             } else {
                 Text("Not logged").font(.subheadline).foregroundStyle(NorthColor.mutedForeground)
             }
-        case .workouts:
-            VStack(alignment: .leading, spacing: 4) {
-                (Text(day.workouts.minutes, format: .number) + Text(" min").font(.subheadline).foregroundStyle(NorthColor.mutedForeground))
-                    .font(.title.weight(.semibold).monospacedDigit())
-                if !day.workouts.labels.isEmpty {
-                    Text(day.workouts.labels.joined(separator: " · ")).font(.caption).foregroundStyle(NorthColor.mutedForeground).lineLimit(1)
-                }
-            }
-        case .streak:
-            Label { Text(day.streak, format: .number) } icon: { Image(systemName: "flame.fill") }
-                .font(.largeTitle.weight(.semibold).monospacedDigit())
-                .foregroundStyle(NorthColor.ember)
         }
     }
 }
@@ -299,44 +254,12 @@ private struct RingValueLine: View {
     }
 }
 
-private struct MacroLine: View {
-    let letter: String
-    let grams: Double
-    let color: Color
-
-    var body: some View {
-        HStack(spacing: 5) {
-            RingKey(color: color)
-            Text(letter).font(.caption2).foregroundStyle(NorthColor.mutedForeground)
-            Text(grams, format: .number.precision(.fractionLength(0))).font(.subheadline.weight(.semibold).monospacedDigit())
-        }
-    }
-}
-
-private struct WaterGlass: View {
-    let fraction: Double
-
-    var body: some View {
-        GeometryReader { proxy in
-            ZStack(alignment: .bottom) {
-                UnevenRoundedRectangle(bottomLeadingRadius: 6, bottomTrailingRadius: 6)
-                    .fill(NorthColor.Day.water.opacity(0.15))
-                UnevenRoundedRectangle(bottomLeadingRadius: 6, bottomTrailingRadius: 6)
-                    .fill(NorthColor.Day.water)
-                    .frame(height: proxy.size.height * fraction)
-            }
-        }
-        .accessibilityHidden(true)
-    }
-}
-
 // MARK: - Details
 
-private struct DayCardDetail: View {
+struct DayCardDetail: View {
     let kind: DayCardKind
     let day: DayResponse
     var store: DayStore?
-    @Environment(AppRouter.self) private var router
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -366,20 +289,6 @@ private struct DayCardDetail: View {
                     Text(day.nutrients.missing.map(DayMath.nutrientName).joined(separator: " · "))
                         .foregroundStyle(NorthColor.mutedForeground)
                 }
-            case .food:
-                Grid(alignment: .leading, verticalSpacing: 8) {
-                    FoodRow(label: "Energy", value: day.food.calories, goal: day.food.goal?.calories, unit: String(localized: "kcal"))
-                    FoodRow(label: "Protein", value: day.food.proteinG, goal: day.food.goal?.proteinG, unit: String(localized: "g", comment: "Grams, unit"), color: NorthColor.Day.protein)
-                    FoodRow(label: "Carbs", value: day.food.carbG, goal: day.food.goal?.carbG, unit: String(localized: "g", comment: "Grams, unit"), color: NorthColor.Day.carb)
-                    FoodRow(label: "Fat", value: day.food.fatG, goal: day.food.goal?.fatG, unit: String(localized: "g", comment: "Grams, unit"), color: NorthColor.Day.fat)
-                }
-                if day.food.goal == nil {
-                    Text("Set a calorie goal in Body and goal to see how today compares.").font(.subheadline).foregroundStyle(NorthColor.mutedForeground)
-                }
-            case .water:
-                (Text(Double(day.water.totalMl) / 1000, format: .number.precision(.fractionLength(1))) + Text(" L"))
-                    .font(.largeTitle.weight(.semibold).monospacedDigit())
-                Text("of \(day.water.targetMl) ml").foregroundStyle(NorthColor.mutedForeground)
             case .activity:
                 Grid(alignment: .leading, verticalSpacing: 8) {
                     RingRow(label: "Move", ring: day.activity.move, unit: String(localized: "kcal"), color: NorthColor.Day.move)
@@ -409,15 +318,6 @@ private struct DayCardDetail: View {
                 } else {
                     Text("No sleep recorded for last night.").foregroundStyle(NorthColor.mutedForeground)
                 }
-            case .workouts:
-                if day.workouts.labels.isEmpty {
-                    Text("No workouts on this day.").foregroundStyle(NorthColor.mutedForeground)
-                } else {
-                    ForEach(Array(day.workouts.labels.enumerated()), id: \.offset) { _, label in Text(label) }
-                }
-            case .streak:
-                Text("\(day.streak) days in a row with a check-in.")
-                Button("Check in") { router.open(.checkInFlow) }.northProminentButton()
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -430,26 +330,6 @@ private struct StageLabelStyle: LabelStyle {
         HStack(spacing: 8) {
             configuration.icon.font(.system(size: 8)).foregroundStyle(color)
             configuration.title
-        }
-    }
-}
-
-private struct FoodRow: View {
-    let label: LocalizedStringKey
-    let value: Double
-    let goal: Double?
-    let unit: String
-    var color: Color?
-
-    var body: some View {
-        GridRow {
-            HStack(spacing: 6) {
-                if let color { RingKey(color: color) }
-                Text(label).foregroundStyle(NorthColor.mutedForeground)
-            }
-            Text("\(value, format: .number.precision(.fractionLength(0))) \(unit)").monospacedDigit()
-            Text(goal.map { "\($0.formatted(.number.precision(.fractionLength(0)))) \(unit)" } ?? "")
-                .foregroundStyle(NorthColor.mutedForeground).gridColumnAlignment(.trailing)
         }
     }
 }
@@ -520,7 +400,7 @@ private struct BodyCard: View {
                 .accessibilityIdentifier("body-horizon")
         }
         .padding(16)
-        .background(NorthColor.surface, in: .rect(cornerRadius: NorthRadius.large))
+        .background(Color(.secondarySystemBackground), in: .rect(cornerRadius: NorthRadius.large))
     }
 
     /// The figure across the card. In soreness mode a tap opens the sheet on
@@ -706,7 +586,7 @@ struct DayTimeline: View {
             }
         }
         .padding(16)
-        .background(NorthColor.surface, in: .rect(cornerRadius: NorthRadius.large))
+        .background(Color(.secondarySystemBackground), in: .rect(cornerRadius: NorthRadius.large))
     }
 
     private var rows: [DayMath.TimelineRow] { DayMath.timeline(day) }

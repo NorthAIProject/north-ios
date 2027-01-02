@@ -25,11 +25,11 @@ struct MainTabView: View {
             Tab("Today", systemImage: "sun.horizon", value: AppTab.today) {
                 TodayScreen()
             }
+            Tab("Plan", systemImage: "calendar", value: AppTab.plan) {
+                PlanScreen()
+            }
             Tab("Coach", systemImage: "bubble.left.and.text.bubble.right", value: AppTab.coach) {
                 CoachScreen()
-            }
-            Tab("Training", systemImage: "figure.strengthtraining.traditional", value: AppTab.training) {
-                TrainingScreen()
             }
             Tab("Progress", systemImage: "chart.line.uptrend.xyaxis", value: AppTab.progress) {
                 InsightsScreen()
@@ -50,7 +50,7 @@ struct MainTabView: View {
         }
         .sheet(isPresented: $router.showsCheckInFlow) {
             NavigationStack {
-                CheckInsScreen()
+                CheckInsScreen(takesLinkedMood: true)
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
                             Button("Done") { router.showsCheckInFlow = false }
@@ -62,6 +62,9 @@ struct MainTabView: View {
         // went away: Done or a swipe.
         .onChange(of: router.showsCheckInFlow) { _, shown in
             if !shown { router.dataChanged() }
+        }
+        .sheet(isPresented: $router.showsSettings) {
+            SettingsScreen(user: user)
         }
         .sheet(isPresented: $router.showsWeeklyReview) {
             WeeklyReviewFlow()
@@ -105,8 +108,7 @@ struct MainTabView: View {
                 onViewProfile: {
                     Task { await awards.dismiss() }
                     celebrating = false
-                    router.opensOwnAwards = true
-                    router.open(.tab(.progress))
+                    router.open(.progress(.awards))
                 },
                 onDone: {
                     Task { await awards.dismiss() }

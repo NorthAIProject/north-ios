@@ -33,7 +33,7 @@ struct TrendsSection: View {
                     }
                 }
                 .padding(12)
-                .background(NorthColor.surface, in: .rect(cornerRadius: NorthRadius.large))
+                .background(Color(.secondarySystemBackground), in: .rect(cornerRadius: NorthRadius.large))
             }
         }
     }
@@ -63,7 +63,7 @@ private struct TrendCard: View {
             .frame(height: 36)
         }
         .padding(12)
-        .background(NorthColor.surface, in: .rect(cornerRadius: NorthRadius.large))
+        .background(Color(.secondarySystemBackground), in: .rect(cornerRadius: NorthRadius.large))
     }
 
     private var title: LocalizedStringKey {

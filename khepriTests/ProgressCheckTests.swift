@@ -121,7 +121,8 @@ struct ProgressCheckStoreTests {
     }
 }
 
-private actor FakeProgressService: ProgressCheckServicing {
+@MainActor
+private final class FakeProgressService: ProgressCheckServicing {
     private(set) var saved: [ProgressCheckInput] = []
     private(set) var listed = 0
     private var compareFails = false

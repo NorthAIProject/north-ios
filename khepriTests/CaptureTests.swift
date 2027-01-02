@@ -4,7 +4,8 @@ import Testing
 @testable import khepri
 
 /// Reads back a fixed list and records what was committed.
-actor StubCapture: CaptureServicing {
+@MainActor
+final class StubCapture: CaptureServicing {
     let reading: CaptureReading
     private(set) var committed: [[CaptureItem]] = []
 

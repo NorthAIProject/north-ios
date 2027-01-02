@@ -24,7 +24,7 @@ final class CoachUITests: XCTestCase {
 
         let app = launchSignedIn(email: email, password: password)
         openTab(app, "Coach")
-        // Rumosol's mark heads the tab, saying it is ready.
+        // The title says the coach is ready.
         let ready = NSPredicate(format: "identifier == 'coach-header' AND label CONTAINS 'Ready'")
         XCTAssertTrue(app.descendants(matching: .any).matching(ready).firstMatch.waitForExistence(timeout: 15), "no ready coach header")
         // Onboarding opened a first thread; start a fresh one for the test.
@@ -41,7 +41,62 @@ final class CoachUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Helpful"].isSelected)
     }
 
-    /// A tap on Today's orb goes to the Coach tab. A hold listens, letting go
+    /// A new chat says where the day stands and offers questions; asking one
+    /// puts the chat on the list, where it can be found, renamed and deleted.
+    /// A chat left without a word never shows up there.
+    @MainActor
+    func testAnOfferedQuestionBecomesAChatToFindAndRename() throws {
+        let email = "chats+\(Int(Date().timeIntervalSince1970))@example.com"
+        let password = "Correct-horse-9"
+        let token = try Server.signUp(email: email, password: password)
+        try Server.post("/api/v1/onboarding", token: token, body: [
+            "focusAreas": ["fitness"], "coachingStyle": "direct", "nearTermGoal": "Get stronger",
+        ])
+        let app = launchSignedIn(email: email, password: password)
+        openTab(app, "Coach")
+        let rows = app.collectionViews.firstMatch.buttons.matching(NSPredicate(format: "NOT identifier IN %@", ["coach-context", "new-conversation"]))
+        XCTAssertTrue(rows.firstMatch.waitForExistence(timeout: 20), "onboarding's thread is not listed")
+        let before = try chatCount(token)
+
+        // Left without a word.
+        tap(app.buttons["new-conversation"])
+        XCTAssertTrue(app.buttons["coach-prompt"].firstMatch.waitForExistence(timeout: 20), "no questions offered")
+        attach(app, "09-new-chat")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(app.buttons["new-conversation"].waitForExistence(timeout: 10))
+        XCTAssertEqual(try chatCount(token), before, "an empty chat is listed")
+
+        tap(app.buttons["new-conversation"])
+        tap(app.buttons["coach-prompt"].firstMatch)
+        XCTAssertTrue(app.buttons["Helpful"].waitForExistence(timeout: 60), "no finished reply")
+        attach(app, "10-thread")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(app.staticTexts["Today"].firstMatch.waitForExistence(timeout: 10))
+        XCTAssertEqual(try chatCount(token), before + 1)
+        attach(app, "11-chats")
+
+        rows.firstMatch.swipeLeft()
+        tap(app.buttons["Rename"])
+        let name = app.alerts.textFields.firstMatch
+        XCTAssertTrue(name.waitForExistence(timeout: 10))
+        // The caret starts at the end of the old name.
+        let old = name.value as? String ?? ""
+        name.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: old.count) + "Knee plan")
+        tap(app.alerts.buttons["Save"])
+        XCTAssertTrue(app.staticTexts["Knee plan"].waitForExistence(timeout: 10), "the new name does not show")
+
+        type(app.searchFields.firstMatch, "Knee")
+        expectation(for: NSPredicate(format: "count == 1"), evaluatedWith: rows)
+        waitForExpectations(timeout: 15)
+        attach(app, "12-search")
+    }
+
+    private func chatCount(_ token: String) throws -> Int {
+        (try Server.get("/api/v1/conversations", token: token)["conversations"] as? [Any])?.count ?? -1
+    }
+
+    /// A tap on Today's microphone opens the quick coach to type in. A hold
+    /// listens, letting go
     /// sends what was heard, the reply lands in the overlay, a typed follow-up
     /// joins it, and "Open in chat" continues that same thread.
     @MainActor
@@ -55,17 +110,18 @@ final class CoachUITests: XCTestCase {
 
         let app = launchSignedIn(email: email, password: password)
         openTab(app, "Today")
-        let orb = app.buttons["coach-orb"]
-        XCTAssertTrue(orb.waitForExistence(timeout: 20), "no orb on Today")
-        attach(app, "05-orb")
+        let mic = app.buttons["hold-to-talk"]
+        XCTAssertTrue(mic.waitForExistence(timeout: 20), "no microphone on Today")
+        attach(app, "05-microphone")
 
-        // Real touches at its centre: the orb's gesture is what is under test.
-        let orbCentre = orb.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
-        orbCentre.tap()
-        XCTAssertTrue(app.buttons["new-conversation"].waitForExistence(timeout: 20), "a tap did not open Coach")
-        openTab(app, "Today")
+        // Real touches at its centre: the button's gesture is what is under test.
+        let centre = mic.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        centre.tap()
+        XCTAssertTrue(app.textFields["composer"].waitForExistence(timeout: 20), "a tap did not open the quick coach")
+        tap(app.buttons["quick-coach-close"])
+        XCTAssertTrue(app.textFields["composer"].waitForNonExistence(timeout: 10), "the quick coach did not close")
 
-        orbCentre.press(forDuration: 2)
+        centre.press(forDuration: 2)
         let phrase = NSPredicate(format: "label == %@", "How many rest days should I take")
         XCTAssertTrue(app.staticTexts.matching(phrase).firstMatch.waitForExistence(timeout: 20), "the heard words were not sent")
         XCTAssertTrue(app.buttons["Helpful"].waitForExistence(timeout: 60), "no finished reply in the overlay")
@@ -96,7 +152,8 @@ final class CoachUITests: XCTestCase {
         }
         let app = launchSignedIn(email: email, password: password)
         openTab(app, "Coach")
-        tap(app.cells.firstMatch)
+        // The newest chat; the list's first cell is the date above it.
+        tap(app.buttons.matching(NSPredicate(format: "label CONTAINS 'Quick chat'")).firstMatch)
 
         let card = app.buttons.containing(NSPredicate(format: "label CONTAINS[c] 'push'")).firstMatch
         XCTAssertTrue(card.waitForExistence(timeout: 20), "no exercise card on the seeded reply")
@@ -140,11 +197,6 @@ final class CoachUITests: XCTestCase {
         tap(app.buttons["Send"])
         XCTAssertTrue(app.buttons["Helpful"].waitForExistence(timeout: 60), "no finished reply")
     }
-
-
-
-
-
 }
 
 /// Calls the local server directly, for setting up accounts.

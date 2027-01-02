@@ -16,6 +16,9 @@ extension XCTestCase {
         type(app.textFields["Email address"], email, file: file, line: line)
         type(app.secureTextFields["Password"], password, file: file, line: line)
         app.buttons.matching(NSPredicate(format: "label == 'Sign In'")).element(boundBy: 1).tap()
+        // The prompt comes a few seconds after the first screen, and would
+        // take the first tap of a test that does not look for it.
+        _ = app.tabBars.firstMatch.waitForExistence(timeout: 20)
         dismissSavePassword(app)
         return app
     }
@@ -126,6 +129,32 @@ extension XCTestCase {
         XCTFail("no tappable \(name) tab", file: file, line: line)
     }
 
+    /// Opens one of a tab's rows by its identifier, scrolling to it first: a
+    /// lazy list has no row below the fold in its tree.
+    @MainActor
+    func openRow(_ app: XCUIApplication, _ tab: String, _ id: String, file: StaticString = #filePath, line: UInt = #line) {
+        openTab(app, tab, file: file, line: line)
+        let row = app.buttons[id].firstMatch
+        _ = row.waitForExistence(timeout: 5)
+        for _ in 0..<6 where !(row.exists && row.isHittable) { app.swipeUp() }
+        tap(row, file: file, line: line)
+    }
+
+    /// What the coach knows: Memories or Knowledge, over the Coach tab.
+    @MainActor
+    func openCoachContext(_ app: XCUIApplication, _ page: String, file: StaticString = #filePath, line: UInt = #line) {
+        openTab(app, "Coach", file: file, line: line)
+        tap(app.buttons["coach-context"], file: file, line: line)
+        tap(app.segmentedControls.buttons[page].firstMatch, file: file, line: line)
+    }
+
+    /// Plan, on one of its segments.
+    @MainActor
+    func openPlan(_ app: XCUIApplication, _ segment: String, file: StaticString = #filePath, line: UInt = #line) {
+        openTab(app, "Plan", file: file, line: line)
+        tap(app.segmentedControls.buttons[segment].firstMatch, file: file, line: line)
+    }
+
     @MainActor
     func type(_ element: XCUIElement, _ text: String, file: StaticString = #filePath, line: UInt = #line) {
         XCTAssertTrue(element.waitForExistence(timeout: 15), "missing \(element)", file: file, line: line)
@@ -154,6 +183,13 @@ extension XCTestCase {
             usleep(250_000)
         }
         XCTFail(element.exists ? "never became tappable: \(element)" : "missing \(element)", file: file, line: line)
+    }
+
+    /// Scrolls down until the element can be tapped: a lazy list builds only
+    /// what is near the screen.
+    @MainActor
+    func scroll(_ app: XCUIApplication, to element: XCUIElement, swipes: Int = 8) {
+        for _ in 0..<swipes where !(element.exists && element.isHittable) { app.swipeUp() }
     }
 
     @MainActor
