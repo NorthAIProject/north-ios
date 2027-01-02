@@ -130,29 +130,38 @@ struct NewCheckPhotos: View {
         return result.rejectionReasons.map { ProgressCheckText.rejection($0) }.filter { seen.insert($0).inserted }
     }
 
-    private var actions: some View {
-        Section {
-            if let message = model.message { ErrorRow(message) }
-            if model.rejection != nil {
-                // The refusal above holds the two ways on.
-            } else if model.reader != nil {
-                SaveButton(title: "Estimate and save", model: model) { await save(.estimate) }
-                    .disabled(!model.canRead || !model.preparing.isEmpty)
-                    .accessibilityIdentifier("progress-read")
-                let keeps = model.keepsPhotos && !model.photos.isEmpty
-                Button(keeps ? "Save without an estimate" : "Save numbers only") {
-                    Task { await save(keeps ? .photos : .numbers) }
-                }
-                .disabled(!model.preparing.isEmpty)
-                .accessibilityIdentifier("progress-save-unread")
-            } else {
-                SaveButton(title: "Save check", model: model) { await save(.photos) }
-                    .disabled(!model.preparing.isEmpty)
-                    .accessibilityIdentifier("progress-save-photos")
-            }
-        } footer: {
-            Text("A wellness estimate, not a medical scan or a diagnosis.")
+    @ViewBuilder private var actions: some View {
+        if let message = model.message {
+            Section { ErrorRow(message) }
         }
+        // A refusal has its own two ways on.
+        if model.rejection == nil {
+            if model.reader != nil {
+                Section {
+                    SaveButton(title: "Estimate and save", model: model, isMain: true) { await save(.estimate) }
+                        .disabled(!model.canRead || !model.preparing.isEmpty)
+                        .accessibilityIdentifier("progress-read")
+                }
+                Section {
+                    let keeps = model.keepsPhotos && !model.photos.isEmpty
+                    Button(keeps ? "Save without an estimate" : "Save numbers only") {
+                        Task { await save(keeps ? .photos : .numbers) }
+                    }
+                    .disabled(!model.preparing.isEmpty)
+                    .accessibilityIdentifier("progress-save-unread")
+                } footer: { disclaimer }
+            } else {
+                Section {
+                    SaveButton(title: "Save check", model: model, isMain: true) { await save(.photos) }
+                        .disabled(!model.preparing.isEmpty)
+                        .accessibilityIdentifier("progress-save-photos")
+                } footer: { disclaimer }
+            }
+        }
+    }
+
+    private var disclaimer: some View {
+        Text("A wellness estimate, not a medical scan or a diagnosis.")
     }
 }
 
@@ -175,15 +184,21 @@ private struct PoseSlot: View {
     @State private var browsing = false
     @State private var picked: PhotosPickerItem?
     @State private var shooting = false
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .top, spacing: 12) {
+            // Side by side, large text leaves the words no room.
+            let layout = typeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+                : AnyLayout(HStackLayout(alignment: .top, spacing: 12))
+            layout {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(pose.title).font(.body.weight(.medium))
                     Text(note).font(.caption).foregroundStyle(.secondary)
                 }
-                Spacer()
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 if let last {
                     VStack(spacing: 2) {
                         PrivateProgressPhoto(url: last.url, lock: lock).frame(width: 45, height: 60)
@@ -205,12 +220,15 @@ private struct PoseSlot: View {
                     preparing ? "Preparing…" : photo == nil ? "Take or choose" : "Change",
                     systemImage: "camera"
                 )
+                // Sized to its words, a wrapped title loses its last letter.
+                .frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : nil)
             }
             .buttonStyle(.bordered)
             .disabled(preparing)
             .accessibilityIdentifier("pose-\(pose.rawValue)")
         }
         .padding(.vertical, 4)
+        .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
         .confirmationDialog(pose.title, isPresented: $choosing) {
             Button("Photo Library") { browsing = true }
             if UIImagePickerController.isSourceTypeAvailable(.camera) {
@@ -253,17 +271,16 @@ private struct PoseSlot: View {
     }
 }
 
-/// The photo with the box over the face. The box moves under a finger; the
-/// copy that is sent has the same box painted in. Covered whenever the app is
+/// The photo with the box over the face. Held, the box moves under a finger;
+/// the copy that is sent has the same box painted in. Covered whenever the app is
 /// not in front, so the app switcher never shows it.
 private struct MaskedPhoto: View {
     let photo: CheckPhoto
     let hidesFace: Bool
     let onBox: (FaceBox) -> Void
     @Environment(\.scenePhase) private var scenePhase
-    /// Where the box was when this drag began. Keyed by the touch, because a
-    /// drag the list takes over never says it ended.
-    @State private var start: (touch: CGPoint, box: FaceBox)?
+    /// Where the box was when it was picked up; nil while nobody holds it.
+    @State private var held: FaceBox?
 
     var body: some View {
         Image(uiImage: photo.image)
@@ -276,7 +293,9 @@ private struct MaskedPhoto: View {
                         let rect = photo.box.rect(in: proxy.size)
                         Rectangle()
                             .fill(Color(uiColor: .darkGray))
-                            .overlay(Rectangle().strokeBorder(Color(.systemBackground), lineWidth: 2))
+                            .overlay(Rectangle().strokeBorder(
+                                held == nil ? Color(.systemBackground) : NorthColor.primary, lineWidth: held == nil ? 2 : 4
+                            ))
                             .frame(width: rect.width, height: rect.height)
                             .contentShape(.rect.inset(by: -12))
                             .position(x: rect.midX, y: rect.midY)
@@ -288,16 +307,52 @@ private struct MaskedPhoto: View {
             .clipShape(.rect(cornerRadius: NorthRadius.small))
             .frame(maxHeight: 360)
             .frame(maxWidth: .infinity)
+            .sensoryFeedback(trigger: held != nil) { _, isHeld in isHeld ? .impact : nil }
     }
 
-    private func drag(in size: CGSize) -> some Gesture {
-        DragGesture(minimumDistance: 0)
-            .onChanged { value in
-                if start?.touch != value.startLocation { start = (value.startLocation, photo.box) }
-                guard let from = start?.box else { return }
-                onBox(from.moved(x: value.translation.width / size.width, y: value.translation.height / size.height))
-            }
-            .onEnded { _ in start = nil }
+    private func drag(in size: CGSize) -> HoldToDrag {
+        HoldToDrag { held = photo.box } onMove: { moved in
+            guard let held else { return }
+            onBox(held.moved(x: moved.width / size.width, y: moved.height / size.height))
+        } onEnd: { held = nil }
+    }
+}
+
+/// A drag that starts after a short hold. A swipe that starts on the box has
+/// to scroll the page, not slide the box off the face. UIKit's recognizer,
+/// because SwiftUI's long press followed by a drag keeps the list from
+/// scrolling.
+private struct HoldToDrag: UIGestureRecognizerRepresentable {
+    let onStart: () -> Void
+    let onMove: (CGSize) -> Void
+    let onEnd: () -> Void
+
+    final class Coordinator {
+        var start = CGPoint.zero
+    }
+
+    func makeCoordinator(converter: CoordinateSpaceConverter) -> Coordinator { Coordinator() }
+
+    func makeUIGestureRecognizer(context: Context) -> UILongPressGestureRecognizer {
+        let press = UILongPressGestureRecognizer()
+        press.minimumPressDuration = 0.25
+        return press
+    }
+
+    func handleUIGestureRecognizerAction(_ recognizer: UILongPressGestureRecognizer, context: Context) {
+        let point = context.converter.location(in: .global)
+        switch recognizer.state {
+        case .began:
+            context.coordinator.start = point
+            onStart()
+        case .changed:
+            let start = context.coordinator.start
+            onMove(CGSize(width: point.x - start.x, height: point.y - start.y))
+        case .ended, .cancelled, .failed:
+            onEnd()
+        default:
+            break
+        }
     }
 }
 
@@ -316,6 +371,7 @@ private struct BoxControls: View {
                     .font(.caption)
                     .accessibilityIdentifier("progress-no-face")
             }
+            Text("Hold the box to move it.").font(.caption).foregroundStyle(.secondary)
             HStack(spacing: 12) {
                 button("Smaller box", "minus") { $0.scaled(by: 1 / 1.15) }
                 button("Bigger box", "plus") { $0.scaled(by: 1.15) }

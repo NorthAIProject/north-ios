@@ -32,11 +32,15 @@ final class ProgressCheckUITests: XCTestCase {
         tap(app.buttons["Progress check"].firstMatch)
         XCTAssertTrue(app.navigationBars["Progress check"].waitForExistence(timeout: 10))
         attach(app, "01-progress-empty")
-        tap(app.buttons["progress-new"])
+        startCheck(app)
         XCTAssertTrue(app.navigationBars["New check"].waitForExistence(timeout: 5))
         attach(app, "02-new-check")
         // Hips and chest are not in the men's equation, so they wait below.
-        for (field, value) in [("waist", "112"), ("neck", "41"), ("hips", "114"), ("chest", "118")] {
+        type(app.textFields["progress-waist"], "112")
+        tap(app.buttons["progress-next-field"])
+        type(app.textFields["progress-neck"], "41")
+        app.buttons["Done"].firstMatch.tap()
+        for (field, value) in [("hips", "114"), ("chest", "118")] {
             if field == "hips" {
                 let more = app.buttons["More measurements"].firstMatch
                 for _ in 0..<6 where !more.isHittable { app.swipeUp() }
@@ -45,6 +49,7 @@ final class ProgressCheckUITests: XCTestCase {
             let input = app.textFields["progress-\(field)"]
             for _ in 0..<6 where !input.isHittable { app.swipeUp() }
             type(input, value)
+            app.buttons["Done"].firstMatch.tap()
         }
         attach(app, "03-new-check-filled")
         for _ in 0..<6 where !app.buttons["progress-save"].isHittable { app.swipeUp() }
@@ -93,18 +98,22 @@ final class ProgressCheckUITests: XCTestCase {
         let (app, token) = try signedInAdult()
         openTab(app, "More")
         tap(app.buttons["Progress check"].firstMatch)
-        tap(app.buttons["progress-new"])
+        startCheck(app)
         type(app.textFields["progress-waist"], "89")
+        tap(app.buttons["progress-next-field"])
         type(app.textFields["progress-neck"], "39.5")
         app.buttons["Done"].firstMatch.tap()
         scroll(app, to: app.buttons["progress-next"])
         tap(app.buttons["progress-next"])
 
-        XCTAssertTrue(app.descendants(matching: .any)["progress-consent"].firstMatch.waitForExistence(timeout: 10)
-            || app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH 'Estimating sends these photos'")).firstMatch.exists)
+        // Who reads the photos is said on the screen that sends them.
+        let consent = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Estimating sends these photos'")).firstMatch
+        scroll(app, to: consent)
+        XCTAssertTrue(consent.exists, "the reader is not named before a photo is sent")
         scroll(app, to: app.buttons["pose-front"], up: true)
         addPhoto(app, "front")
         attach(app, "10-front-masked")
+        checkBoxOnlyMovesWhenHeld(app)
         scroll(app, to: app.buttons["pose-side"])
         addPhoto(app, "side")
         attach(app, "11-side-masked")
@@ -140,6 +149,41 @@ final class ProgressCheckUITests: XCTestCase {
             "weightKg": 97, "heightCm": 182, "dateOfBirth": "1990-04-02", "sex": "male"
         ], method: "PUT")
         return (launchSignedIn(email: email, password: password), token)
+    }
+
+    /// "New check" waits for the person and their units.
+    @MainActor
+    private func startCheck(_ app: XCUIApplication) {
+        let new = app.buttons["progress-new"]
+        XCTAssertTrue(new.waitForExistence(timeout: 15))
+        expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: new)
+        waitForExpectations(timeout: 20)
+        tap(new)
+        XCTAssertTrue(app.navigationBars["New check"].waitForExistence(timeout: 10))
+    }
+
+    /// A swipe that starts on the face box scrolls the page. Were it to move
+    /// the box, scrolling past a photo would uncover the face.
+    @MainActor
+    private func checkBoxOnlyMovesWhenHeld(_ app: XCUIApplication) {
+        let photo = app.descendants(matching: .any)["Front photo as it will be sent"].firstMatch
+        let button = app.buttons["pose-front"]
+        XCTAssertTrue(photo.exists, "no preview of the front photo")
+        let box = photo.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12))
+
+        let before = photo.screenshot().pngRepresentation
+        let place = button.frame.minY
+        box.press(forDuration: 0.8, thenDragTo: box.withOffset(CGVector(dx: 40, dy: 30)))
+        sleep(1)
+        XCTAssertEqual(button.frame.minY, place, accuracy: 2, "holding the box scrolled the page")
+        XCTAssertNotEqual(photo.screenshot().pngRepresentation, before, "holding the box did not move it")
+        attach(app, "10a-box-moved")
+
+        let moved = photo.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12)).withOffset(CGVector(dx: 40, dy: 30))
+        moved.press(forDuration: 0, thenDragTo: moved.withOffset(CGVector(dx: 0, dy: -150)))
+        sleep(1)
+        XCTAssertLessThan(button.frame.minY, place - 50, "a swipe on the box did not scroll the page")
+        attach(app, "10b-page-scrolled")
     }
 
     private func checks(_ token: String) throws -> [[String: Any]] {

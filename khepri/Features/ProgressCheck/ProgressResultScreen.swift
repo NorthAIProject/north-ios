@@ -10,6 +10,7 @@ struct ProgressResultScreen: View {
     let id: String
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(AppRouter.self) private var router
     @State private var confirming = false
 
@@ -69,7 +70,7 @@ struct ProgressResultScreen: View {
             Section("What you measured") {
                 ForEach(chips) { chip in
                     LabeledContent(chip.field.title) {
-                        VStack(alignment: .trailing) {
+                        VStack(alignment: typeSize.isAccessibilitySize ? .leading : .trailing) {
                             Text("\(ProgressCheckText.number(chip.value)) \(chip.field.isMass ? store.units.weightUnit : store.units.lengthUnit)")
                                 .foregroundStyle(.primary)
                             if let delta = chip.delta { Text(ProgressCheckText.delta(delta)).font(.caption) }
@@ -110,7 +111,11 @@ struct FatConfidence: View {
                 .font(.caption)
                 .padding(.horizontal, 8)
                 .padding(.vertical, 3)
-                .overlay(Capsule().stroke(fat.differs ? NorthColor.warning : .secondary.opacity(0.5)))
+                // Not a capsule: its ends cut into the words once they wrap.
+                .overlay(
+                    RoundedRectangle(cornerRadius: NorthRadius.small)
+                        .stroke(fat.differs ? NorthColor.warning : .secondary.opacity(0.5))
+                )
                 .accessibilityIdentifier("fat-confidence")
         }
     }

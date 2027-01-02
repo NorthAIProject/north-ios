@@ -74,19 +74,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rumosol usa la cámara cuando fotografías una comida, un plan para importarlo o a ti para una revisión de progreso."
+            "value" : "Rumosol usa la cámara cuando fotografías una comida, un plan para importarlo o a ti para un registro de progreso."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Rumosol usa a câmera quando você fotografa uma refeição, um plano para importar ou a si para uma análise de progresso."
+            "value" : "O Rumosol usa a câmera quando você fotografa uma refeição, um plano para importar ou a si para um registro de progresso."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Rumosol usa a câmara quando fotografas uma refeição, um plano para importar ou a ti para uma análise de progresso."
+            "value" : "O Rumosol usa a câmara quando fotografas uma refeição, um plano para importar ou a ti para um registo de progresso."
           }
         }
       }

@@ -42,6 +42,11 @@ struct NewProgressCheckSheet: View {
                         }
                     }
                     ToolbarItemGroup(placement: .keyboard) {
+                        // A number pad has no return key, and the next field
+                        // is often behind it.
+                        Button("Next field", systemImage: "chevron.down") { focus = nextField }
+                            .disabled(nextField == nil)
+                            .accessibilityIdentifier("progress-next-field")
                         Spacer()
                         Button("Done") { focus = nil }
                     }
@@ -85,12 +90,19 @@ struct NewProgressCheckSheet: View {
                 Text("Optional. Chest also shapes the figure on Today.")
             }
             live
+            if let message = model.message {
+                Section { ErrorRow(message) }
+            }
             Section {
-                if let message = model.message { ErrorRow(message) }
-                Button("Continue to photos") {
+                Button {
                     if soundNumbers() { addingPhotos = true }
+                } label: {
+                    Text("Continue to photos").mainButtonLabel()
                 }
+                .mainButtonRow()
                 .accessibilityIdentifier("progress-next")
+            }
+            Section {
                 SaveButton(title: "Save numbers only", model: model) { await save(.numbers) }
                     .accessibilityIdentifier("progress-save")
             } footer: {
@@ -164,7 +176,17 @@ struct NewProgressCheckSheet: View {
         guard !wrong.isEmpty || model.dateError != nil else { return }
         addingPhotos = false
         if model.draft.moreFields.contains(where: { wrong[$0] != nil }) { showsMore = true }
-        focus = ([.height, .weight] + model.draft.tapeFields + model.draft.moreFields).first { wrong[$0] != nil }
+        focus = fields.first { wrong[$0] != nil }
+    }
+
+    /// The fields on screen, top to bottom.
+    private var fields: [ProgressCheckDraft.Field] {
+        [.height, .weight] + model.draft.tapeFields + (showsMore ? model.draft.moreFields : [])
+    }
+
+    private var nextField: ProgressCheckDraft.Field? {
+        guard let focus, let index = fields.firstIndex(of: focus), index + 1 < fields.count else { return nil }
+        return fields[index + 1]
     }
 
     private func save(_ what: NewCheckModel.Saving) async {
@@ -183,17 +205,36 @@ struct NewProgressCheckSheet: View {
 struct SaveButton: View {
     let title: LocalizedStringKey
     let model: NewCheckModel
+    /// The step's main button, as opposed to one of the other ways on.
+    var isMain = false
     let action: () async -> Void
 
     var body: some View {
-        Button { Task { await action() } } label: {
-            switch model.phase {
-            case .editing: Text(title)
-            case .reading: HStack { ProgressView(); Text("Reading the photos…") }
-            case .saving: HStack { ProgressView(); Text("Saving…") }
-            }
+        let button = Button { Task { await action() } } label: {
+            if isMain { label.mainButtonLabel() } else { label }
         }
         .disabled(model.isBusy)
+        if isMain { button.mainButtonRow() } else { button }
+    }
+
+    @ViewBuilder private var label: some View {
+        switch model.phase {
+        case .editing: Text(title)
+        case .reading: HStack { ProgressView(); Text("Reading the photos…") }
+        case .saving: HStack { ProgressView(); Text("Saving…") }
+        }
+    }
+}
+
+/// A step's main button in a form: full width, in place of its row, as the
+/// workout day starts a workout.
+private extension View {
+    func mainButtonLabel() -> some View {
+        font(.headline).frame(maxWidth: .infinity).padding(.vertical, 4)
+    }
+
+    func mainButtonRow() -> some View {
+        northProminentButton().listRowInsets(EdgeInsets()).listRowBackground(Color.clear)
     }
 }
 

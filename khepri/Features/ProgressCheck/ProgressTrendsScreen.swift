@@ -82,6 +82,7 @@ struct ProgressTrendChart: View {
     let units: TrainingStatsUnits
     /// Small and without axes, for the summary.
     var compact = false
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -124,7 +125,11 @@ struct ProgressTrendChart: View {
             }
             .chartYScale(domain: .automatic(includesZero: false))
             .chartYAxisLabel(compact ? "" : metric.unit(units))
-            .chartXAxis(compact ? .hidden : .automatic)
+            .chartXAxis {
+                if !compact {
+                    AxisMarks(values: .automatic(desiredCount: typeSize.isAccessibilitySize ? 2 : 4))
+                }
+            }
             .chartYAxis(compact ? .hidden : .automatic)
             .chartLegend(.hidden)
             .frame(height: compact ? 64 : 220)

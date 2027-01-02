@@ -1514,13 +1514,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ao estimar, estas fotos são enviadas com sua altura, peso, equação e pose para %@, com sua própria chave. Os termos desse provedor dizem por quanto tempo ele as guarda. As medidas com fita não são enviadas, e a Rumosol não guarda as fotos a menos que você escolha acima."
+            "value" : "Ao estimar, estas fotos são enviadas com sua altura, peso, equação e pose para %@, com sua própria chave. Os termos desse provedor dizem por quanto tempo ele as guarda. As medidas com fita não são enviadas, e o Rumosol não guarda as fotos a menos que você escolha acima."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ao estimar, estas fotografias são enviadas com a tua altura, peso, equação e pose para %@, com a tua própria chave. Os termos desse fornecedor dizem durante quanto tempo as guarda. As medidas com fita não são enviadas, e a Rumosol não guarda as fotografias a não ser que o escolhas acima."
+            "value" : "Ao estimar, estas fotografias são enviadas com a tua altura, peso, equação e pose para %@, com a tua própria chave. Os termos desse fornecedor dizem durante quanto tempo as guarda. As medidas com fita não são enviadas, e o Rumosol não guarda as fotografias a não ser que o escolhas acima."
           }
         }
       }
@@ -1536,13 +1536,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ao estimar, estas fotos são enviadas com sua altura, peso, equação e pose para %@. As medidas com fita não são enviadas. A Rumosol não guarda as fotos a menos que você escolha acima, e a Anthropic normalmente as exclui em até 30 dias."
+            "value" : "Ao estimar, estas fotos são enviadas com sua altura, peso, equação e pose para %@. As medidas com fita não são enviadas. O Rumosol não guarda as fotos a menos que você escolha acima, e a Anthropic normalmente as exclui em até 30 dias."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ao estimar, estas fotografias são enviadas com a tua altura, peso, equação e pose para %@. As medidas com fita não são enviadas. A Rumosol não guarda as fotografias a não ser que o escolhas acima, e a Anthropic normalmente apaga-as no prazo de 30 dias."
+            "value" : "Ao estimar, estas fotografias são enviadas com a tua altura, peso, equação e pose para %@. As medidas com fita não são enviadas. O Rumosol não guarda as fotografias a não ser que o escolhas acima, e a Anthropic normalmente apaga-as no prazo de 30 dias."
           }
         }
       }
@@ -1851,6 +1851,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esconder a minha cara"
+          }
+        }
+      }
+    },
+    "Hold the box to move it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantén pulsado el recuadro para moverlo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segure a caixa para movê-la."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantém o dedo na caixa para a mover."
           }
         }
       }
@@ -2471,6 +2493,28 @@
         }
       }
     },
+    "Next field" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Campo siguiente"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próximo campo"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Campo seguinte"
+          }
+        }
+      }
+    },
     "No body fat was guessed, and nothing was saved." : {
       "localizations" : {
         "es" : {
@@ -2878,13 +2922,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Só a estimativa é salva. A Rumosol não guarda as fotos."
+            "value" : "Só a estimativa é salva. O Rumosol não guarda as fotos."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Só a estimativa é guardada. A Rumosol não guarda as fotografias."
+            "value" : "Só a estimativa é guardada. O Rumosol não guarda as fotografias."
           }
         }
       }
@@ -13056,6 +13100,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Voltar"
+          }
+        }
+      }
+    },
+    "Back (pose)" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Back"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espalda"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Costas"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Costas"
           }
         }
       }
@@ -29724,19 +29797,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nueva revisión"
+            "value" : "Nuevo registro"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nova análise"
+            "value" : "Novo registro"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nova análise"
+            "value" : "Novo registo"
           }
         }
       }

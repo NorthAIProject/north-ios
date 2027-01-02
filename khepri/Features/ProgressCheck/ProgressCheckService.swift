@@ -25,7 +25,8 @@ enum ProgressPose: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .front: String(localized: "Front")
         case .side: String(localized: "Side")
-        case .back: String(localized: "Back")
+        // Its own key: "Back" alone is the way back in every other language.
+        case .back: String(localized: "Back (pose)", defaultValue: "Back")
         }
     }
 }
