@@ -776,8 +776,9 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "$(APP_DISPLAY_NAME)";
 				INFOPLIST_KEY_GIDClientID = "$(GOOGLE_IOS_CLIENT_ID)";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				INFOPLIST_KEY_NSCameraUsageDescription = "Rumosol uses the camera only when you photograph a meal to estimate it, or a plan to import.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Rumosol uses the camera when you photograph a meal, a plan to import, or yourself for a progress check.";
 				INFOPLIST_KEY_NSContactsUsageDescription = "Rumosol turns your contacts' email addresses into hashes on this iPhone and sends only those, to show which of your contacts are already on Rumosol. Nothing about your contacts is kept.";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Rumosol uses Face ID to unlock the progress photos you keep, and nothing else.";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "Rumosol reads your workouts, activity, heart rate, breathing, blood oxygen, mindful minutes, sleep and weight so your coach can see how training and recovery are going.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Rumosol saves workouts you finish in the app to Apple Health.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Rumosol listens only while the microphone button is on, to turn what you say into text.";
@@ -836,8 +837,9 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "$(APP_DISPLAY_NAME)";
 				INFOPLIST_KEY_GIDClientID = "$(GOOGLE_IOS_CLIENT_ID)";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				INFOPLIST_KEY_NSCameraUsageDescription = "Rumosol uses the camera only when you photograph a meal to estimate it, or a plan to import.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Rumosol uses the camera when you photograph a meal, a plan to import, or yourself for a progress check.";
 				INFOPLIST_KEY_NSContactsUsageDescription = "Rumosol turns your contacts' email addresses into hashes on this iPhone and sends only those, to show which of your contacts are already on Rumosol. Nothing about your contacts is kept.";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Rumosol uses Face ID to unlock the progress photos you keep, and nothing else.";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "Rumosol reads your workouts, activity, heart rate, breathing, blood oxygen, mindful minutes, sleep and weight so your coach can see how training and recovery are going.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Rumosol saves workouts you finish in the app to Apple Health.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Rumosol listens only while the microphone button is on, to turn what you say into text.";
@@ -1001,8 +1003,9 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "$(APP_DISPLAY_NAME)";
 				INFOPLIST_KEY_GIDClientID = "$(GOOGLE_IOS_CLIENT_ID)";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				INFOPLIST_KEY_NSCameraUsageDescription = "Rumosol uses the camera only when you photograph a meal to estimate it, or a plan to import.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Rumosol uses the camera when you photograph a meal, a plan to import, or yourself for a progress check.";
 				INFOPLIST_KEY_NSContactsUsageDescription = "Rumosol turns your contacts' email addresses into hashes on this iPhone and sends only those, to show which of your contacts are already on Rumosol. Nothing about your contacts is kept.";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Rumosol uses Face ID to unlock the progress photos you keep, and nothing else.";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "Rumosol reads your workouts, activity, heart rate, breathing, blood oxygen, mindful minutes, sleep and weight so your coach can see how training and recovery are going.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Rumosol saves workouts you finish in the app to Apple Health.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Rumosol listens only while the microphone button is on, to turn what you say into text.";

@@ -68,25 +68,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rumosol uses the camera only when you photograph a meal to estimate it, or a plan to import."
+            "value" : "Rumosol uses the camera when you photograph a meal, a plan to import, or yourself for a progress check."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rumosol usa la cámara solo cuando fotografías una comida para estimarla o un plan para importarlo."
+            "value" : "Rumosol usa la cámara cuando fotografías una comida, un plan para importarlo o a ti para un registro de progreso."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Rumosol usa a câmera apenas quando você fotografa uma refeição para estimá-la ou um plano para importar."
+            "value" : "O Rumosol usa a câmera quando você fotografa uma refeição, um plano para importar ou a si para um registro de progresso."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Rumosol usa a câmara apenas quando fotografas uma refeição para a estimar ou um plano para importar."
+            "value" : "O Rumosol usa a câmara quando fotografas uma refeição, um plano para importar ou a ti para um registo de progresso."
           }
         }
       }
@@ -117,6 +117,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O Rumosol converte os endereços de email dos teus contactos em hashes neste iPhone e envia apenas esses hashes, para mostrar quais dos teus contactos já estão no Rumosol. Nada sobre os teus contactos é guardado."
+          }
+        }
+      }
+    },
+    "NSFaceIDUsageDescription" : {
+      "comment" : "Permission prompt",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rumosol uses Face ID to unlock the progress photos you keep, and nothing else."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rumosol usa Face ID para desbloquear las fotos de progreso que guardas, y para nada más."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Rumosol usa o Face ID para desbloquear as fotos de progresso que você guarda, e para mais nada."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Rumosol usa o Face ID para desbloquear as fotografias de progresso que guardas, e para mais nada."
           }
         }
       }

@@ -517,6 +517,16 @@ struct ContractTests {
         #expect(assist.available && assist.ownProvider)
     }
 
+    @Test func bodyFat() throws {
+        let check = try #require(try decode(Schemas.ProgressChecks.self, "progress_checks").checks.first)
+        #expect(check.composition?.bodyFat?.source == "hybrid" && check.photoEstimate?.model != nil)
+        let read = try decode(Schemas.BodyFatResult.self, "body_fat")
+        #expect(read.estimate != nil && read.rejectionReasons.isEmpty)
+        let refused = try decode(Schemas.BodyFatResult.self, "body_fat_rejected")
+        #expect(refused.estimate == nil && !refused.rejectionReasons.isEmpty)
+        #expect(try !decode(Schemas.BodyScans.self, "body_scans").scans.isEmpty)
+    }
+
     @Test func weekly() throws {
         let review = try decode(Schemas.WeeklyReview.self, "weekly-review")
         #expect(review.planning == "2026-10-05" && review.report?.ready == true)
@@ -672,6 +682,7 @@ struct ContractTests {
                             "decision-calibration", "inbox", "inbox-item", "insights-areas", "today-lighter",
                             "outreach_open", "outreach_answered", "progress_checks", "body_current",
                             "progress_comparison", "progress_estimate", "progress_assist",
+                            "body_fat", "body_fat_rejected", "body_scans",
                             "awards", "unseen", "feed-badge", "profiles-profile-awards",
                             "awards-monthly", "unseen-monthly", "feed-monthly", "profiles-profile-monthly",
                             "first_week_active", "first_week_none", "first_week_finished",
