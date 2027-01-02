@@ -152,7 +152,8 @@ final class CoachUITests: XCTestCase {
         }
         let app = launchSignedIn(email: email, password: password)
         openTab(app, "Coach")
-        tap(app.cells.firstMatch)
+        // The newest chat; the list's first cell is the date above it.
+        tap(app.buttons.matching(NSPredicate(format: "label CONTAINS 'Quick chat'")).firstMatch)
 
         let card = app.buttons.containing(NSPredicate(format: "label CONTAINS[c] 'push'")).firstMatch
         XCTAssertTrue(card.waitForExistence(timeout: 20), "no exercise card on the seeded reply")

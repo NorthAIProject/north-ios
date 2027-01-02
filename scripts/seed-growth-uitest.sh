@@ -8,7 +8,7 @@
 set -euo pipefail
 WEB="${NORTH_WEB_APP:-$(cd "$(dirname "$0")/../../.." && pwd)/north-client}"
 python3 - "$WEB" <<'PY'
-import json, subprocess, sys, time, urllib.request, uuid
+import json, os, subprocess, sys, time, urllib.request, uuid
 web = sys.argv[1]
 base = "http://localhost:8090/api/v1"
 def call(method, path, token=None, body=None):
@@ -29,7 +29,9 @@ values ('{uuid.uuid4()}', '{user}', 'weekly', '2026-09-14', '2026-09-20', 'Week 
 insert into user_memories (id, user_id, category, content, status, source, created_at, updated_at)
 values ('{uuid.uuid4()}', '{user}', 'injury', 'Left knee aches on long downhill runs.', 'pending', 'extraction', now(), now());
 """
-subprocess.run(["docker-compose", "exec", "-T", "postgres", "psql", "-U", "north", "-d", "north", "-v", "ON_ERROR_STOP=1", "-c", sql],
+# SEED_PSQL runs psql against another local database, for a server on its own one.
+psql = os.environ.get("SEED_PSQL", "docker-compose exec -T postgres psql -U north -d north").split()
+subprocess.run(psql + ["-v", "ON_ERROR_STOP=1", "-c", sql],
                cwd=web, check=True, capture_output=True)
 print(f"export TEST_RUNNER_GROWTH_EMAIL='{email}' TEST_RUNNER_GROWTH_PASSWORD='{password}'")
 PY

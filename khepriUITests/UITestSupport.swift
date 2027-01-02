@@ -185,6 +185,13 @@ extension XCTestCase {
         XCTFail(element.exists ? "never became tappable: \(element)" : "missing \(element)", file: file, line: line)
     }
 
+    /// Scrolls down until the element can be tapped: a lazy list builds only
+    /// what is near the screen.
+    @MainActor
+    func scroll(_ app: XCUIApplication, to element: XCUIElement, swipes: Int = 8) {
+        for _ in 0..<swipes where !(element.exists && element.isHittable) { app.swipeUp() }
+    }
+
     @MainActor
     func attach(_ app: XCUIApplication, _ name: String) {
         let attachment = XCTAttachment(screenshot: app.screenshot())

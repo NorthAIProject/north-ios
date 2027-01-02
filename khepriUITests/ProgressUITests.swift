@@ -17,8 +17,9 @@ final class ProgressUITests: XCTestCase {
 
         openTab(app, "Progress")
         XCTAssertTrue(app.navigationBars["Progress"].waitForExistence(timeout: 15))
-        let steps = app.buttons["Steps"]
-        for _ in 0..<6 where !steps.isHittable { app.swipeUp() }
+        // The row reads as its name and its number.
+        let steps = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Steps'")).firstMatch
+        scroll(app, to: steps)
         attach(app, "01-progress")
 
         // The steps the seed synced, charted on the detail page.

@@ -19,7 +19,10 @@ final class ParityUITests: XCTestCase {
         // A score row opens its domain page.
         openTab(app, "Progress")
         XCTAssertTrue(app.navigationBars["Progress"].waitForExistence(timeout: 15))
-        tap(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Body'")).firstMatch)
+        // Below the screens this tab links to, and a List builds only what shows.
+        let body = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Body'")).firstMatch
+        scroll(app, to: body)
+        tap(body)
         XCTAssertTrue(app.navigationBars["Body"].waitForExistence(timeout: 15))
         XCTAssertTrue(app.staticTexts["Hours Slept"].waitForExistence(timeout: 15), "the body page did not load")
         attach(app, "01-body")
@@ -35,7 +38,7 @@ final class ParityUITests: XCTestCase {
 
         // Log an activity after the fact; it lands in the history.
         openPlan(app, "Training")
-        tap(app.buttons["Training Options"])
+        tap(app.buttons["Manage"])
         tap(app.buttons["Activity History"])
         XCTAssertTrue(app.navigationBars["Activity History"].waitForExistence(timeout: 15))
         tap(app.buttons["Log Activity"])

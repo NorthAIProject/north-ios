@@ -103,6 +103,8 @@ final class AwardsUITests: XCTestCase {
         XCTAssertTrue(done.waitForExistence(timeout: 30), "the waiting badge did not celebrate on launch")
         let page = NSPredicate(format: "label BEGINSWITH 'Award earned, First Follower'")
         XCTAssertTrue(app.staticTexts.matching(page).firstMatch.waitForExistence(timeout: 10))
+        // iOS offers to save the password over the cover right after signing in.
+        dismissSavePassword(app, within: 6)
         // Settled: the cover is still sliding up when the button first exists.
         let settled = expectation(for: NSPredicate(format: "isHittable == true"), evaluatedWith: done)
         wait(for: [settled], timeout: 10)

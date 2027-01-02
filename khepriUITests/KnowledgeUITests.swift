@@ -37,7 +37,8 @@ final class KnowledgeUITests: XCTestCase {
         }, evaluatedWith: nil)
         wait(for: [ready], timeout: 60)
 
-        let search = app.searchFields.firstMatch
+        // By name: the chat list behind this sheet has a search field too.
+        let search = app.searchFields["Search your library"]
         if !search.exists { app.swipeDown() }
         type(search, "wall sits")
         let match = app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'Wall sits'")).firstMatch

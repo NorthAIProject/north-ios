@@ -22,7 +22,9 @@ final class RecapUITests: XCTestCase {
             for set in 1...3 {
                 try Server.post("/api/v1/lifts/sets", token: token, body: [
                     "exerciseName": "Box squat", "exerciseSlug": "barbell-back-squat-to-box",
-                    "setNumber": set, "weightKg": 100, "reps": 5, "performedAt": performed,
+                    // Under 100 kg: a heavier set earns the Century award, whose cover
+                    // would hide Today.
+                    "setNumber": set, "weightKg": 90, "reps": 5, "performedAt": performed,
                 ])
             }
         }
@@ -31,6 +33,7 @@ final class RecapUITests: XCTestCase {
         let card = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Your week'")).firstMatch
         XCTAssertTrue(card.waitForExistence(timeout: 20), "the your-week card did not show")
         dismissSavePassword(app)
+        scroll(app, to: card)
         attach(app, "01-today-card")
         tap(card)
 
