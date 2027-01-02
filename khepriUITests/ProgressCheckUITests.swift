@@ -100,32 +100,32 @@ final class ProgressCheckUITests: XCTestCase {
         type(app.textFields["progress-waist"], "89")
         typeInNextField(app, "progress-neck", "39.5")
         app.buttons["Done"].firstMatch.tap()
-        scroll(app, to: app.buttons["progress-next"])
+        scrollSlowly(app, to: app.buttons["progress-next"])
         tap(app.buttons["progress-next"])
 
         // Who reads the photos is said on the screen that sends them.
         let consent = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Estimating sends these photos'")).firstMatch
-        scroll(app, to: consent)
+        scrollSlowly(app, to: consent)
         XCTAssertTrue(consent.exists, "the reader is not named before a photo is sent")
-        scroll(app, to: app.buttons["pose-front"], up: true)
+        scrollSlowly(app, to: app.buttons["pose-front"], up: true)
         addPhoto(app, "front")
         attach(app, "10-front-masked")
         checkBoxOnlyMovesWhenHeld(app)
-        scroll(app, to: app.buttons["pose-side"])
+        scrollSlowly(app, to: app.buttons["pose-side"])
         addPhoto(app, "side")
         attach(app, "11-side-masked")
-        scroll(app, to: app.buttons["progress-read"])
+        scrollSlowly(app, to: app.buttons["progress-read"])
         attach(app, "12-before-reading")
         tap(app.buttons["progress-read"])
         XCTAssertTrue(app.buttons["progress-retake"].waitForExistence(timeout: 30), "the refusal is not shown")
         attach(app, "13-refused")
         XCTAssertEqual(try checks(token).count, 0, "a refused photo saved a check")
 
-        scroll(app, to: app.buttons["progress-retake"])
+        scrollSlowly(app, to: app.buttons["progress-retake"])
         tap(app.buttons["progress-retake"])
-        scroll(app, to: app.buttons["pose-front"], up: true)
+        scrollSlowly(app, to: app.buttons["pose-front"], up: true)
         addPhoto(app, "front")
-        scroll(app, to: app.buttons["progress-read"])
+        scrollSlowly(app, to: app.buttons["progress-read"])
         tap(app.buttons["progress-read"])
         XCTAssertTrue(app.staticTexts["result-range"].waitForExistence(timeout: 30), "the result did not open")
         attach(app, "14-result-with-photos")
@@ -207,7 +207,7 @@ final class ProgressCheckUITests: XCTestCase {
     }
 
     @MainActor
-    private func scroll(_ app: XCUIApplication, to element: XCUIElement, up: Bool = false) {
+    private func scrollSlowly(_ app: XCUIApplication, to element: XCUIElement, up: Bool = false) {
         for _ in 0..<10 where !(element.exists && element.isHittable) {
             if up { app.swipeDown(velocity: .slow) } else { app.swipeUp(velocity: .slow) }
         }
