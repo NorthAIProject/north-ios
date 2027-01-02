@@ -34,7 +34,7 @@ struct NudgesBellButton: View {
             showing = true
         } label: {
             Image(systemName: unread > 0 ? "bell.badge" : "bell")
-                .symbolRenderingMode(.hierarchical)
+                .symbolRenderingMode(.monochrome)
         }
         .accessibilityLabel(unread > 0 ? Text("Notifications, \(unread) unread") : Text("Notifications"))
         .sheet(isPresented: $showing, onDismiss: { Task { await refresh() } }) {

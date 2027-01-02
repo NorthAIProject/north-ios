@@ -264,11 +264,12 @@ struct WeekdayPicker: View {
     }
 }
 
-private struct SleepSheet: View {
+struct SleepSheet: View {
     let onSave: (Components.Schemas.SleepRequest) async -> Void
     @State private var hours = 7
     @State private var minutes = 30
     @State private var quality = 3
+    @State private var saving = false
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -291,12 +292,13 @@ private struct SleepSheet: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") {
+                        saving = true
                         Task {
                             await onSave(.init(durationMinutes: hours * 60 + minutes, quality: quality))
                             dismiss()
                         }
                     }
-                    .disabled(hours * 60 + minutes == 0)
+                    .disabled(saving || hours * 60 + minutes == 0)
                 }
             }
         }

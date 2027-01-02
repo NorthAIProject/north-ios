@@ -6,7 +6,8 @@ import Testing
 
 /// A server in miniature: increasing seq, `after`/`before`, clientID dedupe,
 /// blocked authors hidden. Fetches and reports can be held open by a test.
-actor FakeCrewChat: CrewChatServicing {
+@MainActor
+final class FakeCrewChat: CrewChatServicing {
     private(set) var stored: [CrewMessage] = []
     private(set) var fetchCount = 0
     private(set) var afterCursors: [Int64?] = []

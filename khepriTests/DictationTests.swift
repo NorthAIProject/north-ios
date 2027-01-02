@@ -100,7 +100,8 @@ private final class Field {
 
 /// Hears whatever the test sends; `stop` settles one last word, as the real
 /// analyzer settles the volatile tail.
-private actor FakeTranscriber: SpeechTranscribing {
+@MainActor
+private final class FakeTranscriber: SpeechTranscribing {
     private let available: Bool
     private let failure: Error?
     private var continuation: AsyncThrowingStream<Transcript, Error>.Continuation?
@@ -169,7 +170,8 @@ struct DictationSettlingTests {
 
 /// Settles its last words some time after `stop`, as the on-device model does;
 /// with nothing to settle, its stream never ends.
-private actor SettlingTranscriber: SpeechTranscribing {
+@MainActor
+private final class SettlingTranscriber: SpeechTranscribing {
     private let settles: String?
     private let delay: Duration
     private var continuation: AsyncThrowingStream<Transcript, Error>.Continuation?

@@ -10,7 +10,7 @@
 set -euo pipefail
 WEB="${NORTH_WEB_APP:-$(cd "$(dirname "$0")/../../.." && pwd)/north-client}"
 python3 - "$WEB" <<'PY'
-import json, subprocess, sys, time, urllib.request
+import json, os, subprocess, sys, time, urllib.request
 web = sys.argv[1]
 base = "http://localhost:8090/api/v1"
 def call(method, path, token=None, body=None, timeout=120):
@@ -26,7 +26,9 @@ conversation = call("POST", "/conversations", token, {})["id"]
 call("POST", f"/conversations/{conversation}/reply", token, {"text": "How do I do a push-up?"})
 sql = ("update messages set evidence_refs = array['exercise:push-up'] where id = ("
        f"select id from messages where conversation_id = '{conversation}' and role = 'model' order by created_at desc limit 1)")
-subprocess.run(["docker-compose", "exec", "-T", "postgres", "psql", "-U", "north", "-d", "north", "-c", sql],
+# SEED_PSQL runs psql against another local database, for a server on its own one.
+psql = os.environ.get("SEED_PSQL", "docker-compose exec -T postgres psql -U north -d north").split()
+subprocess.run(psql + ["-c", sql],
                cwd=web, check=True, capture_output=True)
 print(f"export TEST_RUNNER_COACH_EMAIL='{email}' TEST_RUNNER_COACH_PASSWORD='{password}'")
 PY

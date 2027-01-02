@@ -1,15 +1,16 @@
 import Foundation
 
-/// What the mark in the coach's header shows. There is one piece of art; the
-/// mood is the ring around it, as in Loci's Muse chat.
+/// How the coach is, for the header's dot and the ring on the quick coach.
 enum CoachMood: Equatable {
     case idle
+    /// It asked something, or something went wrong: the next move is theirs.
+    case waiting
     case listening
     case working
     case celebrating
 }
 
-/// The header's ring and status line, derived from a conversation.
+/// The header's dot and status line, derived from a conversation.
 ///
 /// `resolve` is pure so every state can be tested without a screen. The state
 /// that lasts only a moment after a reply ends comes in as a `Flash` the
@@ -25,8 +26,8 @@ struct CoachActivity: Equatable {
         var duration: Duration { .milliseconds(1200) }
     }
 
-    static let ready = CoachActivity(mood: .idle, status: String(localized: "Ready", comment: "Coach status shown under the coach's name"))
-    static let catchingUp = CoachActivity(mood: .working, status: String(localized: "is catching up", comment: "Follows the coach's name: “Rumosol is thinking”"))
+    static let ready = CoachActivity(mood: .idle, status: String(localized: "Ready", comment: "Coach status, under the chat's title"))
+    static let catchingUp = CoachActivity(mood: .working, status: String(localized: "Catching up", comment: "Coach status, under the chat's title"))
 
     /// Precedence: loading, a reply being written, an answered question still
     /// running, a reply the app lost track of, a question for the person, a
@@ -46,24 +47,24 @@ struct CoachActivity: Equatable {
         case .loading:
             return .catchingUp
         case .failed:
-            return CoachActivity(mood: .idle, status: String(localized: "hit a snag", comment: "Follows the coach's name: “Rumosol is thinking”"))
+            return CoachActivity(mood: .waiting, status: String(localized: "Hit a snag", comment: "Coach status, under the chat's title"))
         case .replying:
             let status = hasReplyText
-                ? String(localized: "is writing", comment: "Follows the coach's name: “Rumosol is thinking”")
-                : String(localized: "is thinking", comment: "Follows the coach's name: “Rumosol is thinking”")
+                ? String(localized: "Writing", comment: "Coach status, under the chat's title")
+                : String(localized: "Thinking", comment: "Coach status, under the chat's title")
             return CoachActivity(mood: .working, status: status)
         case .ready:
             break
         }
         // Said yes: the write is running, so stop asking for the OK.
-        if isDeciding { return CoachActivity(mood: .working, status: String(localized: "is on it", comment: "Follows the coach's name: “Rumosol is thinking”")) }
+        if isDeciding { return CoachActivity(mood: .working, status: String(localized: "On it", comment: "Coach status, under the chat's title")) }
         // The connection dropped mid-reply; the server is still writing it.
-        if isStillThinking { return CoachActivity(mood: .working, status: String(localized: "is still thinking", comment: "Follows the coach's name: “Rumosol is thinking”")) }
-        if awaitingApproval { return CoachActivity(mood: .idle, status: String(localized: "needs your OK", comment: "Follows the coach's name: “Rumosol is thinking”")) }
-        if flash == .done { return CoachActivity(mood: .celebrating, status: String(localized: "is done", comment: "Follows the coach's name: “Rumosol is thinking”")) }
-        if isListening { return CoachActivity(mood: .listening, status: String(localized: "is listening", comment: "Follows the coach's name: “Rumosol is thinking”")) }
-        if replyFailed { return CoachActivity(mood: .idle, status: String(localized: "hit a snag", comment: "Follows the coach's name: “Rumosol is thinking”")) }
-        if ended { return CoachActivity(mood: .idle, status: String(localized: "finished this reflection", comment: "Follows the coach's name: “Rumosol is thinking”")) }
+        if isStillThinking { return CoachActivity(mood: .working, status: String(localized: "Still thinking", comment: "Coach status, under the chat's title")) }
+        if awaitingApproval { return CoachActivity(mood: .waiting, status: String(localized: "Needs your OK", comment: "Coach status, under the chat's title")) }
+        if flash == .done { return CoachActivity(mood: .celebrating, status: String(localized: "Finished", comment: "Coach status, under the chat's title")) }
+        if isListening { return CoachActivity(mood: .listening, status: String(localized: "Listening", comment: "Coach status, under the chat's title")) }
+        if replyFailed { return CoachActivity(mood: .waiting, status: String(localized: "Hit a snag", comment: "Coach status, under the chat's title")) }
+        if ended { return CoachActivity(mood: .idle, status: String(localized: "Reflection finished", comment: "Coach status, under the chat's title")) }
         return .ready
     }
 

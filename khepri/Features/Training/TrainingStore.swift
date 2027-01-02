@@ -21,6 +21,9 @@ final class TrainingStore {
     /// session each has. Nil when it could not be read; the plan's own days
     /// stand in for it then.
     private(set) var week: TrainingWeek?
+    private(set) var nextWeek: TrainingWeek?
+    /// What else was finished lately: the runs and classes an open day shows.
+    private(set) var recentActivities: [ActivitySession] = []
     /// Saved plans other than the one followed, read when a week puts one of
     /// their sessions on a day.
     private(set) var otherDetails: [String: PlanDetail] = [:]
@@ -33,17 +36,20 @@ final class TrainingStore {
     private(set) var isEditing = false
 
     let service: TrainingServicing
+    private let activity: ActivityServicing
     private let timeZone: () -> TimeZone
     private let reschedule: @MainActor (PlanDetail?, [TrainingWeek], TimeZone) async -> Void
 
     init(
         service: TrainingServicing = TrainingService(),
+        activity: ActivityServicing = ActivityService(),
         timeZone: @escaping () -> TimeZone = { .current },
         reschedule: @escaping @MainActor (PlanDetail?, [TrainingWeek], TimeZone) async -> Void = { plan, weeks, zone in
             await WorkoutReminders.schedule(WorkoutReminderSettings.enabled ? plan : nil, weeks: weeks, timeZone: zone)
         }
     ) {
         self.service = service
+        self.activity = activity
         self.timeZone = timeZone
         self.reschedule = reschedule
     }
@@ -65,7 +71,9 @@ final class TrainingStore {
             let detail = try await service.plan(followed.id)
             plan = detail
             phase = .ready
+            async let recent = try? activity.overview().recent
             await refreshWeek()
+            if let recent = await recent { recentActivities = recent }
         } catch {
             if plan == nil { phase = .failed(error.localizedDescription) }
         }
@@ -130,6 +138,37 @@ final class TrainingStore {
         await refreshWeek()
     }
 
+    /// Puts one of this week's sessions on another day. False, with the
+    /// reason in `notice`, when the server would not.
+    func move(_ weekday: String, to day: String) async -> Bool {
+        await change { try await self.service.moveSession(weekday, to: day) }
+    }
+
+    func skip(_ weekday: String) async -> Bool {
+        await change { try await self.service.skipSession(weekday) }
+    }
+
+    /// Puts back the session that left this weekday.
+    func undoChange(_ weekday: String) async -> Bool {
+        await change { try await self.service.undoSession(weekday) }
+    }
+
+    /// Runs one change to this week and shows the week it made. The caller
+    /// tells the rest of the app, which loads this again with its reminders.
+    private func change(_ run: () async throws -> TrainingWeek) async -> Bool {
+        guard !isEditing else { return false }
+        isEditing = true
+        defer { isEditing = false }
+        do {
+            week = try await run()
+            notice = nil
+            return true
+        } catch {
+            notice = error.localizedDescription
+            return false
+        }
+    }
+
     func resetWeek(next: Bool) async throws {
         let reset = try await service.resetWeek(next: next)
         if !next { week = reset }
@@ -143,6 +182,7 @@ final class TrainingStore {
         let this = try? await service.week(next: false)
         let following = try? await service.week(next: true)
         week = this
+        nextWeek = following
         for session in (this?.days ?? []) + (following?.days ?? []) where session.planId != plan?.id {
             await loadDetail(session.planId)
         }
@@ -150,6 +190,12 @@ final class TrainingStore {
     }
 
     // MARK: Edits
+
+    /// Renames the plan or its days, or rewrites its notes.
+    /// False, with the reason in `notice`, when it was not saved.
+    func describe(_ description: Components.Schemas.PlanDescription) async -> Bool {
+        await edit { plan in try await self.service.describe(plan: plan, as: description) }
+    }
 
     func setStartTime(day: Int, to time: String?) async {
         await edit { plan in try await self.service.setStartTime(plan: plan, day: day, to: time) }
@@ -179,8 +225,9 @@ final class TrainingStore {
 
     /// Runs one edit against the version on screen. Every edit makes a new
     /// version; the one returned replaces what is shown, and reminders follow.
-    private func edit(_ run: (String) async throws -> PlanEditResult) async {
-        guard let current = plan, !isEditing else { return }
+    @discardableResult
+    private func edit(_ run: (String) async throws -> PlanEditResult) async -> Bool {
+        guard let current = plan, !isEditing else { return false }
         isEditing = true
         defer { isEditing = false }
         do {
@@ -189,13 +236,16 @@ final class TrainingStore {
                 notice = nil
                 replace(current.id, with: updated.id)
                 await show(updated)
+                return true
             case .superseded(let newest):
                 notice = String(localized: "This plan changed on another device. You're looking at the latest version; try that again if it still needs doing.")
                 replace(current.id, with: newest.id)
                 await show(newest)
+                return false
             }
         } catch {
             notice = error.localizedDescription
+            return false
         }
     }
 }

@@ -323,7 +323,8 @@ struct FakeNextSets: NextSetServicing {
     }
 }
 
-actor FakeLifts: LiftServicing {
+@MainActor
+final class FakeLifts: LiftServicing {
     let history: [String: [LiftSet]]
     private(set) var logged: [Components.Schemas.LiftSetInput] = []
     private(set) var deleted: [String] = []

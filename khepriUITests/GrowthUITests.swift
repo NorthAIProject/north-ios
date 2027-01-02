@@ -19,8 +19,7 @@ final class GrowthUITests: XCTestCase {
         let app = launchSignedIn(email: email, password: password)
 
         // Inbox: save a thought, then file it in the journal.
-        openTab(app, "More")
-        tap(app.buttons["Inbox"])
+        openRow(app, "More", "more-inbox")
         type(app.textFields["A thought, a link, something that happened…"], "Felt calm after the long run")
         tap(app.buttons["Save to Inbox"])
         let row = app.staticTexts["Felt calm after the long run"]
@@ -33,9 +32,7 @@ final class GrowthUITests: XCTestCase {
 
         // Decision: looked back on, partly held.
         app.navigationBars.buttons.firstMatch.tap()
-        let decisions = app.buttons["Decisions"]
-        for _ in 0..<4 where !decisions.isHittable { app.swipeUp() }
-        tap(decisions)
+        openRow(app, "More", "more-decisions")
         tap(app.buttons.containing(NSPredicate(format: "label CONTAINS 'Run the half in March'")).firstMatch)
         tap(app.buttons["Partly"])
         attach(app, "02-held")

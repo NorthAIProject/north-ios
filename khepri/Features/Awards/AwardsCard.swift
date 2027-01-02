@@ -11,9 +11,7 @@ struct AwardsCard: View {
 
     var body: some View {
         Section("Awards") {
-            NavigationLink {
-                OwnAwardsDestination()
-            } label: {
+            NavigationLink(value: ProgressSection.awards) {
                 if let overview {
                     HStack(spacing: 12) {
                         VStack(alignment: .leading, spacing: 2) {

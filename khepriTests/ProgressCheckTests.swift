@@ -345,8 +345,8 @@ struct NewCheckModelTests {
         model.setPhoto(photo(), for: .front)
         model.setPhoto(photo(), for: .back)
         #expect(await model.save(.estimate) != nil)
-        #expect(await service.read == [[.front, .back]])
-        let saved = try #require(await service.saved.first)
+        #expect(service.read == [[.front, .back]])
+        let saved = try #require(service.saved.first)
         #expect(saved.input.photoEstimateId == "estimate-1" && saved.input.poseState == "relaxed")
         #expect(saved.poses.isEmpty)
     }
@@ -357,23 +357,23 @@ struct NewCheckModelTests {
         model.setPhoto(photo(), for: .front)
         model.keepsPhotos = true
         _ = await model.save(.estimate)
-        #expect(await service.saved.first?.poses == [.front])
+        #expect(service.saved.first?.poses == [.front])
     }
 
     /// The same photos and numbers are not read twice; a moved box is
     /// another photo.
     @Test func aFailedSaveDoesNotPayForTheReadingTwice() async {
         let service = FakeProgressService()
-        await service.failSaves(2)
+        service.failSaves(2)
         let model = await model(service)
         model.setPhoto(photo(), for: .front)
         #expect(await model.save(.estimate) == nil)
         #expect(model.message != nil && !model.isBusy)
         #expect(await model.save(.estimate) == nil)
-        #expect(await service.read.count == 1)
+        #expect(service.read.count == 1)
         model.setBox(FaceBox(x: 0, y: 0, width: 0.2, height: 0.2), for: .front)
         #expect(await model.save(.estimate) != nil)
-        #expect(await service.read.count == 2)
+        #expect(service.read.count == 2)
     }
 
     /// A tap while the sheet is closing must not save the check again.
@@ -382,7 +382,7 @@ struct NewCheckModelTests {
         let model = await model(service) { $0.values = [.waist: "89"] }
         #expect(await model.save(.numbers) != nil)
         #expect(await model.save(.numbers) == nil)
-        #expect(await service.saved.count == 1)
+        #expect(service.saved.count == 1)
     }
 
     /// The photo that is read has to be the one that is kept, so nothing is
@@ -393,20 +393,20 @@ struct NewCheckModelTests {
         model.setPhoto(photo(), for: .front)
         model.preparing = [.front]
         #expect(await model.save(.estimate) == nil)
-        #expect(await service.read.isEmpty)
+        #expect(service.read.isEmpty)
     }
 
     @Test func refusedPhotosSaveNothing() async {
         let service = FakeProgressService()
-        await service.refusePhotos()
+        service.refusePhotos()
         let model = await model(service) { $0.values = [.waist: "89"] }
         model.setPhoto(photo(), for: .front)
         #expect(await model.save(.estimate) == nil)
         #expect(model.rejection?.rejectionReasons == ["too_dark"])
-        #expect(await service.saved.isEmpty)
+        #expect(service.saved.isEmpty)
         // The way on without photos sends no pose and no estimate.
         #expect(await model.save(.numbers) != nil)
-        let saved = await service.saved.first
+        let saved = service.saved.first
         #expect(saved?.input.poseState == nil && saved?.input.photoEstimateId == nil && saved?.poses.isEmpty == true)
     }
 
@@ -416,7 +416,7 @@ struct NewCheckModelTests {
         model.setPhoto(photo(), for: .front)
         #expect(await model.save(.estimate) == nil)
         #expect(model.dateError != nil)
-        #expect(await service.read.isEmpty)
+        #expect(service.read.isEmpty)
     }
 
     @Test func aWrongNumberIsNeverSent() async {
@@ -424,12 +424,12 @@ struct NewCheckModelTests {
         let model = await model(service) { $0.values = [.waist: "5"] }
         #expect(await model.save(.numbers) == nil)
         #expect(model.fieldErrors[.waist] != nil)
-        #expect(await service.saved.isEmpty)
+        #expect(service.saved.isEmpty)
     }
 
     @Test func theServersRefusalLandsOnItsField() async {
         let service = FakeProgressService()
-        await service.refuseSaves(["neck_cm": "Too small."])
+        service.refuseSaves(["neck_cm": "Too small."])
         let model = await model(service) { $0.values = [.waist: "89"] }
         #expect(await model.save(.numbers) == nil)
         #expect(model.fieldErrors[.neck] == "Too small." && model.message == nil)
@@ -441,7 +441,7 @@ struct ProgressCheckStoreTests {
     /// Pounds must never be taken for kilograms because a request failed.
     @Test func aCheckWaitsForTheUnits() async {
         let service = FakeProgressService()
-        await service.failUnits()
+        service.failUnits()
         let store = ProgressCheckStore(service: service)
         #expect(!store.isReady)
         await store.load()
@@ -466,7 +466,7 @@ struct ProgressCheckStoreTests {
 
     @Test func aFailedComparisonSaysWhyAndKeepsTheList() async {
         let service = FakeProgressService()
-        await service.failCompare()
+        service.failCompare()
         let store = ProgressCheckStore(service: service)
         await store.load()
         await store.compare()
@@ -476,7 +476,8 @@ struct ProgressCheckStoreTests {
     }
 }
 
-private actor FakeProgressService: ProgressCheckServicing {
+@MainActor
+private final class FakeProgressService: ProgressCheckServicing {
     struct Saved {
         let input: ProgressCheckInput
         let poses: Set<ProgressPose>
@@ -514,7 +515,7 @@ private actor FakeProgressService: ProgressCheckServicing {
 
     func units() async throws -> TrainingStatsUnits {
         if unitsFail { throw APIError.server("Something went wrong.") }
-        return await TrainingStatsUnits("metric")
+        return TrainingStatsUnits("metric")
     }
 
     func save(_ input: ProgressCheckInput, photos: ProgressPhotos) async throws -> ProgressCheck {

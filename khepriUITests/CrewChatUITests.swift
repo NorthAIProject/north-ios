@@ -22,8 +22,7 @@ final class CrewChatUITests: XCTestCase {
             throw XCTSkip("seed with scripts/seed-crews-uitest.sh and pass TEST_RUNNER_CREW_CHAT_EMAIL/PASSWORD")
         }
         let app = launchSignedIn(email: email, password: password)
-        openTab(app, "More")
-        tap(labelled(app.buttons, "Crews"))
+        openRow(app, "More", "more-crews")
         tap(labelled(app.buttons, "Iron rats"))
 
         let welcome = app.staticTexts["Welcome to Iron rats!"]

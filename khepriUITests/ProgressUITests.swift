@@ -17,8 +17,9 @@ final class ProgressUITests: XCTestCase {
 
         openTab(app, "Progress")
         XCTAssertTrue(app.navigationBars["Progress"].waitForExistence(timeout: 15))
-        let steps = app.buttons["Steps"]
-        for _ in 0..<6 where !steps.isHittable { app.swipeUp() }
+        // The row reads as its name and its number.
+        let steps = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Steps'")).firstMatch
+        scroll(app, to: steps)
         attach(app, "01-progress")
 
         // The steps the seed synced, charted on the detail page.
@@ -30,8 +31,7 @@ final class ProgressUITests: XCTestCase {
         app.navigationBars.buttons.element(boundBy: 0).tap()
 
         // The two connections, from Settings.
-        openTab(app, "More")
-        tap(app.buttons["Settings"])
+        openRow(app, "More", "more-settings")
         tap(app.buttons["Apple Health"])
         XCTAssertTrue(app.switches["Sync Apple Health"].waitForExistence(timeout: 10))
         attach(app, "03-health")

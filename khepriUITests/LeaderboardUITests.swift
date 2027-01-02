@@ -19,11 +19,10 @@ final class LeaderboardUITests: XCTestCase {
         }
         let app = launchSignedIn(email: email, password: password)
 
-        openTab(app, "More")
-        tap(app.buttons["Friends"])
+        openRow(app, "More", "more-friends")
         tap(app.buttons["Leaderboard"])
         XCTAssertTrue(app.navigationBars["Leaderboard"].waitForExistence(timeout: 15))
-        XCTAssertTrue(app.staticTexts["XP this week"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label ENDSWITH[c] 'XP this week'")).firstMatch.waitForExistence(timeout: 15))
         attach(app, "01-level")
         // The board sits under the level card; a List builds rows only on screen.
         let hidden = app.staticTexts["Your friends don't see you on this board."]

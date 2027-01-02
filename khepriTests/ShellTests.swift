@@ -97,13 +97,13 @@ struct RouterTests {
         ("khepri://today", AppDestination.tab(.today)),
         ("khepri://coach", .tab(.coach)),
         ("khepri://settings", .settings),
-        ("/app/check-ins", .section("check-ins")),
+        ("/app/check-ins", .checkInFlow),
         ("khepri://care", .section("care")),
         ("khepri://more", .tab(.more)),
         ("khepri://training/next", .nextWorkout(start: false)),
         ("khepri://training/next/start", .nextWorkout(start: true)),
         ("/app/chat/33333333-3333-3333-3333-333333333333", .tab(.coach)),
-        ("https://kheprios.com/app/training/abc", .tab(.training)),
+        ("https://kheprios.com/app/training/abc", .plan(.training)),
         ("khepri://training/plan-1/2", .trainingDay(2)),
         ("khepri://training/plan-1/2/start", .startWorkout(2)),
         ("/app/decisions/44444444-4444-4444-4444-444444444444", .decision("44444444-4444-4444-4444-444444444444")),
@@ -120,25 +120,37 @@ struct RouterTests {
         ("khepri://crews", .section("crews")),
         ("khepri://exercises/push-up", .exercise("push-up")),
         ("/app/exercises/goblet-squat", .exercise("goblet-squat")),
-        ("khepri://exercises", .tab(.training)),
+        ("khepri://exercises", .plan(.training)),
         ("khepri://goals/55555555-5555-5555-5555-555555555555", .goal("55555555-5555-5555-5555-555555555555")),
-        ("khepri://goals/not-an-id", .section("goals")),
+        ("khepri://goals/not-an-id", .progress(.goals)),
         ("khepri://check-ins?mood=4", .checkIn(mood: 4)),
         ("/app/check-ins?mood=2", .checkIn(mood: 2)),
-        ("khepri://check-ins?mood=9", .section("check-ins")),
+        ("khepri://check-ins?mood=9", .checkInFlow),
         ("/app/daily", .section("daily")),
         ("khepri://daily", .section("daily")),
         // The web's /app/progress is the progress check, where its reminder
         // leads; khepri://progress is still the Progress tab.
-        ("/app/progress", .section("progress-check")),
-        ("https://kheprios.com/app/progress", .section("progress-check")),
-        ("https://rumosol.com/app/training/abc", .tab(.training)),
+        ("/app/progress", .progress(.progressCheck)),
+        ("https://kheprios.com/app/progress", .progress(.progressCheck)),
+        ("https://rumosol.com/app/training/abc", .plan(.training)),
         ("https://rumosol.com/i/k7m2p9qx4r", .invite("k7m2p9qx4r")),
         ("https://rumosol.com/i/c/q8w3n5k2ht", .crewJoin("q8w3n5k2ht")),
-        ("https://rumosol.com/app/progress", .section("progress-check")),
+        ("https://rumosol.com/app/progress", .progress(.progressCheck)),
         ("khepri://progress", .tab(.progress)),
-        ("khepri://progress-check", .section("progress-check")),
+        ("khepri://progress-check", .progress(.progressCheck)),
         ("/app/insights", .tab(.progress)),
+        ("khepri://plan", .tab(.plan)),
+        ("khepri://training", .plan(.training)),
+        ("khepri://workouts", .plan(.training)),
+        ("khepri://activity", .plan(.training)),
+        ("khepri://nutrition", .plan(.meals)),
+        ("/app/nutrition/log", .plan(.meals)),
+        ("khepri://reports", .progress(.reports)),
+        ("khepri://awards", .progress(.awards)),
+        ("khepri://memories", .coachContext(.memories)),
+        ("/app/knowledge", .coachContext(.knowledge)),
+        ("khepri://mind", .section("mind")),
+        ("khepri://inbox", .section("inbox")),
     ])
     func mapsLinksToDestinations(_ link: String, _ expected: AppDestination) throws {
         #expect(AppRouter.destination(for: try #require(URL(string: link))) == expected)
@@ -155,6 +167,53 @@ struct RouterTests {
         router.open(url: try #require(URL(string: "khepri://settings")))
         #expect(router.selectedTab == .more)
         #expect(router.showsSettings)
+    }
+
+    /// A link reaches its screen through the tab that now holds it.
+    @Test func movedScreensOpenInTheirNewHomes() {
+        let router = AppRouter(defaults: .ephemeral())
+        router.open(.plan(.meals))
+        #expect(router.selectedTab == .plan)
+        #expect(router.planSegment == .meals)
+        router.open(.startWorkout(1))
+        #expect(router.planSegment == .training)
+        #expect(router.openTrainingDay == 1)
+        router.open(.goal("55555555-5555-5555-5555-555555555555"))
+        #expect(router.selectedTab == .progress)
+        #expect(router.openProgress == .goals)
+        #expect(router.openGoal != nil)
+        router.open(.coachContext(.knowledge))
+        #expect(router.selectedTab == .coach)
+        #expect(router.coachContext == .knowledge)
+    }
+
+    /// Plan leaves an open workout for a link to a segment, but not for a link
+    /// to a workout, which opens its own.
+    @Test func onlyALinkToASegmentClearsWhatPlanHasOpen() {
+        let router = AppRouter(defaults: .ephemeral())
+        router.open(.trainingDay(0))
+        router.open(.startWorkout(1))
+        #expect(router.planLinks == 0)
+        router.open(.plan(.meals))
+        #expect(router.planLinks == 1)
+        router.open(.plan(.meals))
+        #expect(router.planLinks == 2, "the same link again still lands")
+    }
+
+    @Test func planComesBackOnTheSegmentLastChosen() {
+        let defaults = UserDefaults.ephemeral()
+        #expect(AppRouter(defaults: defaults).planSegment == .training)
+        AppRouter(defaults: defaults).open(.plan(.week))
+        #expect(AppRouter(defaults: defaults).planSegment == .week)
+    }
+
+    /// A nudge's mood starts the check-in where the person is.
+    @Test func aMoodLinkOpensTheCheckInOverTheTab() {
+        let router = AppRouter()
+        router.open(.checkIn(mood: 4))
+        #expect(router.selectedTab == .today)
+        #expect(router.showsCheckInFlow)
+        #expect(router.checkInMood == 4)
     }
 
     @Test func askingTheCoachOpensTheCoachTabWithADraft() {

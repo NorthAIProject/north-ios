@@ -1,20 +1,17 @@
-import NorthKit
 import SwiftUI
 
-/// Rumosol's mark floating over Today. A tap opens the Coach tab; a hold opens
-/// the quick coach and listens until the finger comes up.
-struct CoachOrb: View {
-    let onTap: () -> Void
+/// The microphone in Today's top bar. Held, it opens the quick coach and
+/// listens until the finger comes up. A tap opens it to type in.
+struct HoldToTalkButton: View {
     let onHoldBegan: () -> Void
     let onHoldEnded: () -> Void
-    /// VoiceOver cannot hold-and-speak, so it gets a way in for typing.
-    let onAskByTyping: () -> Void
+    /// Also VoiceOver's way in: it cannot hold and speak.
+    let onTap: () -> Void
 
     /// Long enough that a tap never opens the microphone.
     private static let holdThreshold: Duration = .milliseconds(350)
     /// A finger that slid this far was not tapping.
     private static let tapSlop: CGFloat = 12
-    private static let size: CGFloat = 60
 
     // Resets when a gesture is cancelled as well as when it ends. `onEnded` does
     // not run on a cancel (a call, Control Center), which would leave the
@@ -25,34 +22,11 @@ struct CoachOrb: View {
     @State private var slid = false
     @State private var holding = false
     @State private var holdTimer: Task<Void, Never>?
-    @AppStorage("quickCoach.hasHeld") private var hasHeld = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        HStack(spacing: 10) {
-            if !hasHeld {
-                Text("Hold to ask")
-                    .font(.north(.footnote).weight(.semibold))
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 8)
-                    .background(.regularMaterial, in: Capsule())
-                    .accessibilityHidden(true)
-                    .allowsHitTesting(false)
-            }
-            orb
-        }
-    }
-
-    private var orb: some View {
-        // The mark carries fixed brand colour; never tint it.
-        NorthBrand.markSmall
-            .resizable()
-            .scaledToFit()
-            .padding(10)
-            .frame(width: Self.size, height: Self.size)
-            .background(.regularMaterial, in: Circle())
-            .overlay { Circle().strokeBorder(NorthRibbon.ring, lineWidth: 2) }
-            .shadow(color: .black.opacity(0.18), radius: 10, y: 4)
+        Image(systemName: touching ? "mic.fill" : "mic")
+            .frame(width: 44, height: 44)
             .contentShape(Circle())
             .scaleEffect(touching && !reduceMotion ? 0.92 : 1)
             .animation(reduceMotion ? nil : .spring(duration: 0.3, bounce: 0.4), value: touching)
@@ -72,11 +46,11 @@ struct CoachOrb: View {
             }
             .onDisappear { touchEnded() }
             .accessibilityElement()
-            .accessibilityLabel("Coach")
+            .accessibilityLabel("Ask your coach")
+            .accessibilityHint("Touch and hold to speak")
             .accessibilityAddTraits(.isButton)
             .accessibilityAction { onTap() }
-            .accessibilityAction(named: "Ask your coach") { onAskByTyping() }
-            .accessibilityIdentifier("coach-orb")
+            .accessibilityIdentifier("hold-to-talk")
     }
 
     private func touchBegan() {
@@ -85,7 +59,6 @@ struct CoachOrb: View {
         holdTimer = Task {
             guard (try? await Task.sleep(for: Self.holdThreshold)) != nil else { return }
             holding = true
-            hasHeld = true
             onHoldBegan()
         }
     }

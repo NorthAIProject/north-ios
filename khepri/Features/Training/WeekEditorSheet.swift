@@ -11,7 +11,7 @@ import SwiftUI
 struct WeekEditorSheet: View {
     let store: TrainingStore
 
-    @State private var nextWeek = false
+    @State private var nextWeek: Bool
     @State private var weekdays: Set<String> = []
     @State private var sourcePlanID: String?
     /// Days pinned to a specific session, by weekday.
@@ -21,6 +21,11 @@ struct WeekEditorSheet: View {
     @State private var error: String?
     @State private var saving = false
     @Environment(\.dismiss) private var dismiss
+
+    init(store: TrainingStore, nextWeek: Bool = false) {
+        self.store = store
+        _nextWeek = State(initialValue: nextWeek)
+    }
 
     static let allWeekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 
@@ -101,7 +106,7 @@ struct WeekEditorSheet: View {
     private func sessionRow(_ session: WeekSession) -> some View {
         if session.completed {
             LabeledContent(WeekdayName.display(session.weekday)) {
-                Label(session.focus, systemImage: "checkmark.circle.fill")
+                Label(session.displayName, systemImage: "checkmark.circle.fill")
             }
         } else {
             Picker(WeekdayName.display(session.weekday), selection: sessionBinding(session.weekday)) {

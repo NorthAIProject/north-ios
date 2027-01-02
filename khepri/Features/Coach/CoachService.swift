@@ -12,9 +12,15 @@ enum CoachEvent: Sendable, Equatable {
     case done(messageID: String?)
 }
 
+typealias ConversationPage = Components.Schemas.ConversationList
+
 /// The coach, over the generated client. Stateless: the stores hold state.
 protocol CoachServicing: Sendable {
-    func conversations() async throws -> [ConversationSummary]
+    /// A page of chats, newest first: every one, or those whose title or
+    /// messages contain `query`. `before` is an earlier page's `nextBefore`;
+    /// the server takes a `limit` of up to 100.
+    func conversations(matching query: String, before: String?, limit: Int) async throws -> ConversationPage
+    func rename(_ id: String, to title: String) async throws -> ConversationSummary
     func start(reflection: Bool) async throws -> ConversationSummary
     func conversation(_ id: String) async throws -> ConversationDetail
     func delete(_ id: String) async throws
@@ -37,8 +43,16 @@ struct CoachService: CoachServicing {
     var generation: Client = API.generation
     var exercises = ExerciseCache.shared
 
-    func conversations() async throws -> [ConversationSummary] {
-        try await NorthAPI.call { try await api.listConversations().ok.body.json.conversations }
+    func conversations(matching query: String, before: String?, limit: Int) async throws -> ConversationPage {
+        try await NorthAPI.call {
+            try await api.listConversations(query: .init(q: query.isEmpty ? nil : query, before: before, limit: limit)).ok.body.json
+        }
+    }
+
+    func rename(_ id: String, to title: String) async throws -> ConversationSummary {
+        try await NorthAPI.call {
+            try await api.renameConversation(path: .init(id: id), body: .json(.init(title: title))).ok.body.json
+        }
     }
 
     func start(reflection: Bool) async throws -> ConversationSummary {

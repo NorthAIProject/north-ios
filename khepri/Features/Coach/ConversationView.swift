@@ -13,21 +13,22 @@ struct ConversationView: View {
     @State private var attaching = false
     /// The moment after a reply ends, while the header says so.
     @State private var flash: CoachActivity.Flash?
-    /// Whether the person stopped the reply, which earns no "is done".
+    /// Whether the person stopped the reply, which earns no "Finished".
     @State private var stopped = false
     @FocusState private var composing: Bool
-    @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
     @Environment(AppRouter.self) private var router
 
     /// Starts another conversation or reflection from the header.
     private let onNew: (_ reflection: Bool) -> Void
+    private let isReflection: Bool
 
     /// `draft` starts in the composer, unsent.
     init(summary: ConversationSummary, coach: CoachServicing, draft: String = "", onNew: @escaping (_ reflection: Bool) -> Void = { _ in }) {
         _store = State(initialValue: ConversationStore(conversationID: summary.id, title: summary.title, coach: coach))
         _draft = State(initialValue: draft)
         self.onNew = onNew
+        isReflection = summary.kind == .reflection
     }
 
     var body: some View {
@@ -84,8 +85,11 @@ struct ConversationView: View {
             case .failed(let message):
                 ContentUnavailableView("Could not open this conversation", systemImage: "wifi.exclamationmark", description: Text(message))
             default:
-                if store.messages.isEmpty, store.phase == .ready {
-                    ContentUnavailableView("Ask anything", systemImage: "bubble.left", description: Text("Try “How do I do a push-up?”"))
+                if store.messages.isEmpty, store.phase == .ready, !store.ended {
+                    NewChatView(isReflection: isReflection) { prompt in
+                        stopped = false
+                        store.send(prompt)
+                    }
                 }
             }
         }
@@ -125,18 +129,6 @@ struct ConversationView: View {
                     .background(.bar)
             }
         }
-        // Rumosol's mark in place of the navigation bar: its ring and status
-        // say whether the coach is thinking, writing or listening.
-        .safeAreaInset(edge: .top, spacing: 0) {
-            CoachHeader(
-                activity: .resolve(store, flash: flash, isListening: composing || dictating),
-                leadingSystemImage: "chevron.left",
-                leadingLabel: "Back",
-                newIdentifier: "thread-new-conversation",
-                onLeading: { dismiss() },
-                onNew: onNew
-            )
-        }
         .onChange(of: store.phase) { old, new in
             if let earned = CoachActivity.flash(
                 from: old, to: new,
@@ -152,8 +144,15 @@ struct ConversationView: View {
         .coachFlash($flash)
         .reviewPrompt()
         .navigationTitle(store.title)
-        .toolbarVisibility(.hidden, for: .navigationBar)
-        .interactivePopEnabled()
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .principal) {
+                CoachTitle(title: store.title, activity: .resolve(store, flash: flash, isListening: composing || dictating))
+            }
+            ToolbarItem(placement: .primaryAction) {
+                NewChatButton(identifier: "thread-new-conversation", onNew: onNew)
+            }
+        }
         // A thread is a place to write, as in Messages: the tab bar would
         // crowd the composer.
         .toolbar(.hidden, for: .tabBar)
@@ -286,55 +285,5 @@ private struct TypingIndicator: View {
             .foregroundStyle(.secondary)
             .symbolEffect(.variableColor.iterative, options: .repeating)
             .accessibilityLabel("Coach is writing")
-    }
-}
-
-/// The coach wants to change something and waits for a yes.
-struct ApprovalCard: View {
-    let approval: ToolApproval
-    /// The answer is on its way; both buttons wait until it lands.
-    let isBusy: Bool
-    let onDecide: (Bool) -> Void
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            // A plate is an answer to their photo, so it isn't put as a request.
-            if !approval.isMeal {
-                Label("Your coach wants to", systemImage: "hand.raised")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(NorthColor.agent)
-            }
-            ForEach(approval.calls, id: \.summary) { call in
-                if let meal = call.meal {
-                    MealEstimateSummary(meal: meal)
-                } else {
-                    Text(call.summary)
-                        .font(.subheadline)
-                }
-            }
-            if approval.isMeal {
-                Text("Something off? Say so, like “the rice was 200 g”.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-            HStack {
-                Button("Not Now") { onDecide(false) }
-                    .buttonStyle(.bordered)
-                Button { onDecide(true) } label: {
-                    if isBusy {
-                        ProgressView().accessibilityLabel(approval.isMeal ? "Adding…" : "Allowing")
-                    } else {
-                        Text(approval.isMeal ? "Add to Today" : "Allow")
-                    }
-                }
-                .northProminentButton()
-            }
-            .disabled(isBusy)
-        }
-        .northCard()
-        .overlay {
-            RoundedRectangle(cornerRadius: NorthRadius.medium)
-                .strokeBorder(NorthColor.agent.opacity(0.3), lineWidth: 1)
-        }
     }
 }

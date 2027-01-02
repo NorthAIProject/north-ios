@@ -9,7 +9,8 @@ import Testing
 @MainActor
 struct SetRetryTests {
     /// Answers each `log` with the next scripted error, then succeeds.
-    actor ScriptedLifts: LiftServicing {
+    @MainActor
+    final class ScriptedLifts: LiftServicing {
         private var failures: [any Error]
         private(set) var sent: [Components.Schemas.LiftSetInput] = []
 

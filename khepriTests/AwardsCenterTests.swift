@@ -8,7 +8,8 @@ import Testing
 /// what is owed after a failed call.
 @MainActor
 struct AwardsCenterTests {
-    private actor FakeAwards: AwardsServicing {
+    @MainActor
+    private final class FakeAwards: AwardsServicing {
         private var unseenList: [Award]
         private(set) var marked: [String] = []
         private var failing: Set<String> = []

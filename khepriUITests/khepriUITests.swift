@@ -62,9 +62,9 @@ final class FirstRunUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Next"].waitForExistence(timeout: 15), "tour did not start")
         snapshot(app, "08-tour-today")
         tap(app.buttons["Next"])
-        snapshot(app, "09-tour-coach")
+        snapshot(app, "09-tour-plan")
         tap(app.buttons["Next"])
-        snapshot(app, "10-tour-training")
+        snapshot(app, "10-tour-coach")
         tap(app.buttons["Done"])
 
         tap(app.tabBars.buttons["Today"])

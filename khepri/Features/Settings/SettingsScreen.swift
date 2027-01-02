@@ -198,7 +198,7 @@ struct Loaded<Value: Equatable, Content: View>: View {
 
 // MARK: - Profile
 
-private struct ProfileSettings: View {
+struct ProfileSettings: View {
     let service: SettingsServicing
     @State private var profile = Editable<SettingsModel.Profile>()
 
@@ -349,7 +349,7 @@ private struct CoachingSettings: View {
 
 // MARK: - Preferences
 
-private struct PreferenceSettings: View {
+struct PreferenceSettings: View {
     let service: SettingsServicing
     @State private var preferences = Editable<SettingsModel.Preferences>()
 
@@ -419,7 +419,7 @@ private struct DietSettings: View {
 
 // MARK: - Notifications
 
-private struct NotificationSettings: View {
+struct NotificationSettings: View {
     let service: SettingsServicing
     @State private var settings = Editable<SettingsModel.NotificationSettings>()
     @Environment(NotificationAccess.self) private var access

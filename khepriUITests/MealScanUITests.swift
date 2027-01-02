@@ -17,10 +17,7 @@ final class MealScanUITests: XCTestCase {
     @MainActor
     func testScanFromNutritionWithACorrectedWeight() throws {
         let (app, token) = try signedIn()
-        openTab(app, "More")
-        let nutrition = app.buttons["Nutrition"]
-        for _ in 0..<6 where !nutrition.isHittable { app.swipeUp() }
-        tap(nutrition)
+        openPlan(app, "Meals")
         tap(app.buttons["nutrition-scan-meal"])
         XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH 'Sends the photo to'")).firstMatch
             .waitForExistence(timeout: 15), "the provider is not named before a photo is sent")
@@ -64,7 +61,7 @@ final class MealScanUITests: XCTestCase {
 
         let add = app.buttons["Add to Today"]
         XCTAssertTrue(add.waitForExistence(timeout: 30), "no meal card")
-        XCTAssertFalse(app.staticTexts["Your coach wants to"].exists)
+        XCTAssertFalse(app.staticTexts["Your coach suggests"].exists)
         XCTAssertEqual(try calories(token), 0)
         attach(app, "04-card")
         // Typing past it is how a plate is corrected: a new card takes its place.

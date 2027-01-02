@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""A stand-in for Anthropic's Messages API that reads every photo as one salmon bowl.
+"""A stand-in for Anthropic's Messages API: every photo is one salmon bowl, and a
+missed session goes to Sunday.
 
-For MealScanUITests and ProgressCheckUITests: the server's own fake model
-never calls tools. Nothing
+For MealScanUITests, ProgressCheckUITests and PlanUITests: the server's own
+fake model never calls tools. Nothing
 leaves this machine and no key is used. Run the local server against it:
 
     python3 scripts/stub-meal-ai.py &
@@ -12,10 +13,13 @@ leaves this machine and no key is used. Run the local server against it:
 A request with a response schema gets the plate as JSON (Scan Meal), or for a
 progress check (PROGRESS_BODY_FAT_PHOTOS=true on the server) a body fat range.
 Two photos or more are refused, so both answers can be tested. A chat
-message with the word "plate" in it gets a log_meal_estimate call. Anything
-else gets a sentence.
+message with the word "plate" in it gets a log_meal_estimate call. "I missed X
+this week", which Rebalance with Coach writes, gets a move_training_session call
+from yesterday to Sunday. Anything else gets a sentence.
 """
+import datetime
 import json
+import re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 PLATE = {
@@ -58,6 +62,12 @@ def answer(body):
     if "log_meal_estimate" in tools and "plate" in last_said(body["messages"]).lower():
         return [{"type": "text", "text": "That looks like a salmon bowl with rice."},
                 {"type": "tool_use", "id": "toolu_stub", "name": "log_meal_estimate", "input": PLATE}]
+    missed = re.search(r"I missed (.+?) this week", last_said(body["messages"]))
+    if "move_training_session" in tools and missed:
+        yesterday = datetime.date.today() - datetime.timedelta(days=1)
+        return [{"type": "text", "text": "Sunday is free, so it fits there."},
+                {"type": "tool_use", "id": "toolu_move", "name": "move_training_session",
+                 "input": {"session": missed.group(1), "from": yesterday.strftime("%A"), "to": "Sunday"}}]
     return [{"type": "text", "text": "This is the stub model."}]
 
 

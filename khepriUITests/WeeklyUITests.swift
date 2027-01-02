@@ -18,8 +18,8 @@ final class WeeklyUITests: XCTestCase {
         try Server.post("/api/v1/goals", token: token, body: ["title": "Run a half marathon", "category": "fitness"])
         let app = launchSignedIn(email: email, password: password)
 
-        openTab(app, "More")
-        tap(app.buttons["Plan the Week"])
+        openPlan(app, "Week")
+        tap(app.buttons["plan-the-week"])
         XCTAssertTrue(app.navigationBars["The Week"].waitForExistence(timeout: 15), "the review did not open")
         attach(app, "01-week")
 

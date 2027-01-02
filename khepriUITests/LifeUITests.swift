@@ -18,8 +18,7 @@ final class LifeUITests: XCTestCase {
         let app = launchSignedIn(email: email, password: password)
 
         // Care: a glass of water and a habit done today.
-        openTab(app, "More")
-        tap(app.buttons["Care"])
+        openRow(app, "More", "more-care")
         tap(app.buttons["+250 ml"])
         wait(for: [serverSays(token, "/api/v1/care") { ($0["water"] as? [String: Any])?["totalMl"] as? Int == 250 }], timeout: 20)
         tap(app.buttons["Add a Habit"])
@@ -35,14 +34,14 @@ final class LifeUITests: XCTestCase {
         app.navigationBars.buttons.element(boundBy: 0).tap()
 
         // Nutrition: an ingredient of one's own, then logged.
-        tap(app.buttons["Nutrition"])
-        tap(app.segmentedControls.buttons["Ingredients"])
+        openPlan(app, "Meals")
+        tap(app.buttons["meals-ingredients"])
         tap(app.navigationBars.buttons["Add Ingredient"])
         type(app.textFields["Name"], "Test oats")
         type(app.textFields["Calories (kcal)"], "380")
         type(app.textFields["Protein (g)"], "13")
         tap(app.navigationBars.buttons["Save"])
-        tap(app.segmentedControls.buttons["Today"])
+        app.navigationBars.buttons.element(boundBy: 0).tap()
         tap(app.buttons["Log Food"])
         type(app.searchFields.firstMatch, "Test oats")
         tap(app.buttons.containing(NSPredicate(format: "label BEGINSWITH 'Test oats'")).firstMatch)
@@ -52,10 +51,9 @@ final class LifeUITests: XCTestCase {
             return (totals?["calories"] as? Double).map { abs($0 - 380) < 1 } ?? false
         }], timeout: 20)
         attach(app, "02-nutrition")
-        app.navigationBars.buttons.element(boundBy: 0).tap()
 
         // The journal.
-        tap(app.buttons["Mind"])
+        openRow(app, "More", "more-mind")
         tap(app.navigationBars.buttons["Write"])
         type(app.textViews.firstMatch.exists ? app.textViews.firstMatch : app.textFields["What's on your mind?"], "Hard week, good long run.")
         tap(app.navigationBars.buttons["Save"])
@@ -64,7 +62,7 @@ final class LifeUITests: XCTestCase {
         app.navigationBars.buttons.element(boundBy: 0).tap()
 
         // A decision.
-        tap(app.buttons["Decisions"])
+        openRow(app, "More", "more-decisions")
         tap(app.navigationBars.buttons["New Decision"])
         type(app.textViews.firstMatch.exists ? app.textViews.firstMatch : app.textFields["What are you deciding?"], "December or March")
         tap(app.navigationBars.buttons["Save"])
