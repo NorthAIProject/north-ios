@@ -94,8 +94,7 @@ final class ProgressCheckUITests: XCTestCase {
             throw XCTSkip("run the server against scripts/stub-meal-ai.py and pass TEST_RUNNER_PROGRESS_PHOTOS=1")
         }
         let (app, token) = try signedInAdult()
-        openTab(app, "More")
-        tap(app.buttons["Progress check"].firstMatch)
+        openRow(app, "Progress", "progress-progress-check")
         startCheck(app)
         type(app.textFields["progress-waist"], "89")
         typeInNextField(app, "progress-neck", "39.5")
