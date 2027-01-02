@@ -113,7 +113,7 @@ Cool white and deep navy ink, with ocean blue as the accent and one hue per area
 
 ### Primary / Accent
 
-- **Ocean** (Color Sets: `AccentColor`, `Signal`, `Ring`; dark variant: yes): links, the Next badge, eyebrow highlights, progress gauges, the prominent button fill. Controls only; training data is Training Teal.
+- **Ocean** (Color Sets: `AccentColor`, `Signal`, `Ring`; dark variant: yes): links, the Next badge, progress gauges, the prominent button fill. Controls only; training data is Training Teal.
 - **Coach Violet** (Color Set: `Agent`; dark variant: yes): anything the coach says or does. Never used for user content.
 - **Training Teal** (Color Set: `Train`; dark variant: yes): sets, volume, sessions and records, and the body figure's heat ramp (`HeatLow` to `HeatHigh`). A mark colour at 3:1; words take `TrainText`.
 - **Ember** (Color Set: `Ember`; dark variant: yes): the ribbon's hot pink, for streaks, effort and runs.
@@ -121,8 +121,8 @@ Cool white and deep navy ink, with ocean blue as the accent and one hue per area
 
 ### Background / Surface
 
-- **Cool White / Night** (Color Set: `Background`): brand backdrop for brand moments. Product screens use `Color(.systemBackground)` and the grouped backgrounds.
-- **Card** (Color Sets: `Card`, `Surface`): brand card fill. Product cards use `Color(.secondarySystemBackground)` through `northSurfaceCard()` and `northCard()`.
+- **Cool White / Night** (Color Set: `Background`): the page behind every screen, brand and product. In Dark it is navy, never pure black (owner, 2027-01-02: the UI rules in `AGENTS.md`; the code follows in UIX-206).
+- **Card** (Color Sets: `Card`, `Surface`): brand card fill. Product cards use it through `northSurfaceCard()` and `northCard()` (`Color(.secondarySystemBackground)` in the code until UIX-206).
 - **Hairline** (Color Set: `Hairline`): the 0.5pt edge that holds a card apart from the page in Dark.
 
 ### Label / Text
@@ -163,7 +163,7 @@ Cool white and deep navy ink, with ocean blue as the accent and one hue per area
 - **Briefing** (Geist medium, `title3`, line spacing 2): the coach's line for the day.
 - **Body** (Geist regular or medium, `body`): row titles and prose. Cap prose at about 70 characters.
 - **Supporting** (Geist regular, `subheadline` and `caption`, `.secondary`): details under a title.
-- **Eyebrow** (Geist medium, `caption`, uppercase, tracking 1.5): `northEyebrow()`, the label above a value, a card or a group.
+- **Label** (Geist medium, `caption`, sentence case, no tracking, `.secondary`): `northEyebrow()`, the quiet label beside a value or above a group. Never in capitals (owner, 2027-01-02: the UI rules in `AGENTS.md`; the code follows in UIX-202).
 - **Number** (Geist semibold `largeTitle` or `title` via `NorthBigValue`; Geist light via `northDisplayNumber`): the figure a card is about, with tabular digits and `.contentTransition(.numericText())`.
 
 ### Named Rules
@@ -202,9 +202,9 @@ This system is flat by design. Depth comes from tone: a card is one grouped-back
 
 ### Cards / Containers
 
-- **Surface card:** `northSurfaceCard(padding:)`. Generous continuous corners (16pt), `secondarySystemBackground`, hairline stroke, 20pt padding (16pt for dense tiles).
+- **Surface card:** `northSurfaceCard(padding:)`. Generous continuous corners (16pt), `Card` fill, hairline stroke, 20pt padding (16pt for dense tiles).
 - **Standalone card:** `northCard()`. Tighter corners (10pt), 16pt padding, no stroke.
-- **Card header:** `NorthCardHeader`, an eyebrow with optional detail and a trailing action.
+- **Card header:** `NorthCardHeader`, a sentence-case title with optional detail and a trailing action.
 - **Inset list:** `NorthInsetList`, rows on a darker inset (12pt corners) with hairline dividers that start at the text.
 - **Big value:** `NorthBigValue`, the number with its unit small beside it.
 - **Nesting:** a card may hold one inset list. A card inside a card is prohibited.
@@ -219,7 +219,7 @@ This system is flat by design. Depth comes from tone: a card is one grouped-back
 
 - `TabView` with five tabs (Today, Coach, Training, Progress, More), each a `NavigationStack`. Large titles on roots, inline titles on pushed screens.
 - Secondary actions live in a toolbar `Menu` (`ellipsis.circle`). Creation flows are sheets; a live workout is a full-screen cover.
-- Loading, failed and empty states: `ProgressView`, then `ContentUnavailableView` with `wifi.exclamationmark` and a Try Again button, or a `ContentUnavailableView` that names the first action.
+- Loading: `ProgressView`. Offline: the last saved content under an "Offline" indicator with Try Again (UIX-201; not built yet). Any other failure: `ContentUnavailableView` with the reason and a Try Again button. Empty: a `ContentUnavailableView` that names the first action.
 - Session rows: `TrainingSessionRow`, weekday and badge leading, reminder time and count trailing; the trailing column moves under the text at accessibility sizes.
 
 ### SF Symbols usage
@@ -227,7 +227,7 @@ This system is flat by design. Depth comes from tone: a card is one grouped-back
 - **Rendering mode:** monochrome, tinted by the surrounding foreground style. Filled variants mark state (`checkmark.circle.fill`, `flame.fill`); outline variants mark actions.
 - **Weight matching:** symbols take a text style and weight through `.font()`, so they scale and match adjacent text.
 - **Recurring set:** `plus`, `trash`, `square.and.arrow.up`, `chevron.right`, `ellipsis.circle`, `sparkles` (AI), `figure.strengthtraining.traditional`, `figure.run`, `target`, `exclamationmark.triangle`, `wifi.exclamationmark`.
-- **Badge:** `IconBadge`, a 44pt circle of `tertiarySystemFill` behind a semibold symbol, for timeline and fitness rows.
+- **Row symbol:** a semibold symbol in the row's foreground style with no filled shape behind it, and a 44pt hit area when it is a control. `IconBadge` still draws a 44pt circle; don't use it on new rows.
 
 ### Coach Orb
 
@@ -241,7 +241,7 @@ Both are flat art. `NorthBrand.mark` is the Rumosol emblem, `markSmall` its cut 
 
 ### Do:
 
-- **Do** build a new card with `northSurfaceCard()`, `NorthCardHeader` and `northEyebrow()` before writing a background by hand.
+- **Do** build a new card with `northSurfaceCard()` and `NorthCardHeader` before writing a background by hand.
 - **Do** take radii from `NorthRadius` (`small` 6, `medium` 10, `control` 12, `large` 16) and spacing from the 4 / 8 / 12 / 16 / 20 / 24 scale.
 - **Do** use `.north(_:)` for every text inside a card and stock text styles inside `List` and `Form`.
 - **Do** format numbers, times and durations with `FormatStyle`, add `.monospacedDigit()`, and pluralise through the String Catalog.
