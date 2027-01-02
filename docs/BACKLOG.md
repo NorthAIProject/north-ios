@@ -91,9 +91,9 @@ Five onboarding steps, the dictation prompt and Find Contacts all say Continue, 
 
 **Needs:** #127 merged, because it changes the same code.
 
-DESIGN.md puts product screens on the system backgrounds and no List hides its scroll background, so in Dark the page behind lists and cards is the system pure black, while the brand dark tokens (and the Android and web apps) step through navy. Not seen on a device; the owner may accept the stock grey-on-black steps. Rule: True dark mode. Severity: tokens and consistency.
+Product screens use the system backgrounds and no List hides its scroll background, so in Dark the page behind lists and cards is the system pure black, while the brand dark tokens (and the Android and web apps) step through navy. `DESIGN.md` asked for the system backgrounds until 2027-01-02 and now asks for navy. Not seen on a device; the owner may still choose the stock grey-on-black steps. Rule: True dark mode. Severity: tokens and consistency.
 
-**Evidence:** `DESIGN.md:124`, `NorthKit/Sources/NorthKit/Theme/NorthCards.swift:12`, `khepri/Features/Coach/CoachHeader.swift:14`.
+**Evidence:** `NorthKit/Sources/NorthKit/Theme/NorthCards.swift:12`, `khepri/Features/Coach/CoachHeader.swift:14`.
 
 **Done when:** In Dark, tab roots and pushed screens sit on NorthColor.background with cards on NorthColor.card; no product screen shows #000000 behind content.
 
